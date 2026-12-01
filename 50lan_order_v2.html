@@ -6,385 +6,232 @@
   <title>跨部門團購點餐系統</title>
   <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%20%3Cpath%20d%3D%22M35%203%20L43%205%20L39%2019%20C47%2020%2053%2024%2054%2029%20L56%2029%20C58%2029%2059%2031%2059%2033%20C59%2035%2057%2036%2055%2036%20L51%2056%20C50%2060%2046%2062%2041%2062%20L23%2062%20C18%2062%2014%2060%2013%2056%20L9%2036%20C7%2036%205%2035%205%2033%20C5%2031%206%2029%208%2029%20L10%2029%20C11%2023%2018%2018%2028%2018%20L31%205%20Z%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22/%3E%20%3Cpath%20d%3D%22M13%2028%20C13%2017%2021%2012%2032%2012%20C43%2012%2051%2017%2051%2028%20Z%22%20fill%3D%22%23fff8e7%22%20stroke%3D%22%233b1e0a%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22/%3E%20%3Cpath%20d%3D%22M34%205%20L41%206.5%20L35%2028%20L28%2026.5%20Z%22%20fill%3D%22%23ff7b54%22%20stroke%3D%22%233b1e0a%22%20stroke-width%3D%223.2%22%20stroke-linejoin%3D%22round%22/%3E%20%3Cpath%20d%3D%22M13%2031%20L51%2031%20L47.5%2054.5%20C47%2058%2043.5%2060%2039%2060%20L25%2060%20C20.5%2060%2017%2058%2016.5%2054.5%20Z%22%20fill%3D%22%23f3a65e%22%20stroke%3D%22%233b1e0a%22%20stroke-width%3D%223.5%22%20stroke-linejoin%3D%22round%22/%3E%20%3Cpath%20d%3D%22M18%2035%20L20.5%2052%22%20stroke%3D%22%23ffe5c2%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%20%3Crect%20x%3D%228.5%22%20y%3D%2226.5%22%20width%3D%2247%22%20height%3D%226.5%22%20rx%3D%223.2%22%20fill%3D%22%23fff8e7%22%20stroke%3D%22%233b1e0a%22%20stroke-width%3D%223.5%22/%3E%20%3Ccircle%20cx%3D%2224%22%20cy%3D%2253.5%22%20r%3D%224.2%22%20fill%3D%22%233b1e0a%22/%3E%20%3Ccircle%20cx%3D%2232.5%22%20cy%3D%2255%22%20r%3D%224.2%22%20fill%3D%22%233b1e0a%22/%3E%20%3Ccircle%20cx%3D%2240.5%22%20cy%3D%2253.5%22%20r%3D%224.2%22%20fill%3D%22%233b1e0a%22/%3E%20%3Ccircle%20cx%3D%2223.5%22%20cy%3D%2241.5%22%20r%3D%222.6%22%20fill%3D%22%233b1e0a%22/%3E%20%3Ccircle%20cx%3D%2240.5%22%20cy%3D%2241.5%22%20r%3D%222.6%22%20fill%3D%22%233b1e0a%22/%3E%20%3Cpath%20d%3D%22M29%2042.5%20Q32%2046%2035%2042.5%22%20fill%3D%22none%22%20stroke%3D%22%233b1e0a%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%20%3Cellipse%20cx%3D%2219%22%20cy%3D%2244.5%22%20rx%3D%222.8%22%20ry%3D%221.8%22%20fill%3D%22%23ff6b8b%22/%3E%20%3Cellipse%20cx%3D%2245%22%20cy%3D%2244.5%22%20rx%3D%222.8%22%20ry%3D%221.8%22%20fill%3D%22%23ff6b8b%22/%3E%20%3C/svg%3E" />
   <style>
-    :root { --primary: #005eb8; --accent: #ffd100; --bg: #f4f6f9; --card: #ffffff; --text: #222; --danger: #dc3545; --success: #198754; }
-    body { font-family: "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; }
+    :root {
+      --primary: #005eb8; --primary-strong: #004b93; --primary-soft: #eef6fd;
+      --text: #1f2937; --muted: #6b7280; --border: #e5e7eb; --bg: #f7f8fa;
+      --card: #ffffff; --danger: #c62828; --success: #16803c;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: "Segoe UI", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 24px; font-size: 14px; line-height: 1.5; }
     .container { max-width: 1080px; margin: auto; }
-    .header { background: linear-gradient(135deg, #005eb8, #003f7d); color: #fff; padding: 22px; border-radius: 12px; margin-bottom: 20px; border-bottom: 5px solid var(--accent); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
-    .header h1 { margin: 0 0 6px 0; font-size: 24px; }
-    .header p { margin: 0; font-size: 14px; opacity: 0.9; }
-    .deadline-box { background: rgba(0, 0, 0, 0.25); padding: 10px 16px; border-radius: 10px; text-align: right; border: 1px solid rgba(255,255,255,0.2); }
-    .deadline-box .status-tag { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: bold; background: var(--accent); color: #000; margin-bottom: 4px; }
-    .deadline-box.closed .status-tag { background: var(--danger); color: #fff; }
-    .deadline-box .timer { font-size: 15px; font-weight: bold; }
-    .card { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); margin-bottom: 20px; }
+    .header { background: #fff; color: var(--text); padding: 24px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(15,23,42,.04); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .header h1 { margin: 0 0 4px; font-size: 22px; line-height: 1.3; letter-spacing: -.01em; }
+    .header p { margin: 0; color: var(--muted); font-size: 13px; }
+    .deadline-box { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--text); white-space: nowrap; }
+    .deadline-box .status-tag { display: inline-flex; align-items: center; gap: 8px; padding: 0; font-size: 13px; font-weight: 600; background: none; color: var(--text); }
+    .deadline-box .status-tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 3px rgba(22,128,60,.10); }
+    .deadline-box.closed .status-tag::before { background: #9ca3af; box-shadow: none; }
+    .deadline-box .timer { display: none; }
+    .card { background: var(--card); padding: 20px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(15,23,42,.035); margin-bottom: 16px; }
+    h3 { font-size: 16px; color: var(--text); }
+    .section-title { margin: 0 0 12px; font-size: 13px; font-weight: 700; color: var(--text); letter-spacing: .02em; }
+    .section-title + .grid { margin-bottom: 20px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-    label { display: block; font-size: 12px; font-weight: bold; color: #555; margin-bottom: 4px; }
-    input, select, button, textarea { padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-size: 14px; width: 100%; box-sizing: border-box; font-family: inherit; }
-    button { background: var(--primary); color: #fff; border: none; font-weight: bold; cursor: pointer; transition: 0.2s; }
-    button:hover:not(:disabled) { opacity: 0.9; }
-    button:disabled { background: #adb5bd !important; cursor: not-allowed; opacity: 0.7; }
-    button.secondary { background: #6c757d; }
-    button.copy-btn { background: var(--success); width: auto; padding: 6px 10px; font-size: 12px; white-space: nowrap; }
-    button.del-btn { background: var(--danger); width: auto; padding: 6px 10px; font-size: 12px; white-space: nowrap; }
-    button.pdf-btn { background: #0d6efd; width: auto; padding: 8px 14px; font-size: 13px; }
-    button.outline-btn { background: #fff; color: var(--primary); border: 1px solid var(--primary); width: auto; padding: 6px 12px; font-size: 12px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input, select, button, textarea { padding: 10px 12px; border-radius: 8px; border: 1px solid #d1d5db; font-size: 14px; width: 100%; font-family: inherit; color: var(--text); background: #fff; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0,94,184,.10); }
+    button { background: var(--primary); color: #fff; border: 1px solid var(--primary); font-weight: 600; cursor: pointer; transition: border-color .16s, background .16s, color .16s, opacity .16s; }
+    button:hover:not(:disabled) { background: var(--primary-strong); border-color: var(--primary-strong); }
+    button:focus-visible { outline: 3px solid rgba(0,94,184,.2); outline-offset: 2px; }
+    button:disabled { background: #e5e7eb !important; color: #9ca3af !important; border-color: #e5e7eb !important; cursor: not-allowed; opacity: 1; }
+    button.secondary, button.pdf-btn, button.outline-btn { background: #fff; color: var(--text); border: 1px solid #d1d5db; }
+    button.secondary:hover:not(:disabled), button.pdf-btn:hover:not(:disabled), button.outline-btn:hover:not(:disabled) { background: #f9fafb; color: var(--primary); border-color: var(--primary); }
+    button.secondary { width: auto; min-width: 140px; }
+    button.pdf-btn { width: auto; padding: 8px 12px; font-size: 13px; }
+    button.outline-btn { width: auto; padding: 7px 10px; font-size: 13px; white-space: nowrap; }
+    .button-row { margin-top: 16px; display: flex; gap: 8px; }
+    .icon { width: 16px; height: 16px; display: inline-block; vertical-align: -3px; margin-right: 6px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .table-wrap { width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
-    th, td { border-bottom: 1px solid #eee; padding: 10px 8px; text-align: left; vertical-align: middle; }
-    th { background: #f1f3f5; white-space: nowrap; }
+    th, td { border-bottom: 1px solid var(--border); padding: 12px 8px; text-align: left; vertical-align: middle; }
+    th { background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
+    tbody tr { transition: background .15s; }
+    tbody tr:hover { background: #f8fbfe; }
+    td:nth-last-child(-n+4), th:nth-last-child(-n+4), .num { font-variant-numeric: tabular-nums; }
     .nowrap { white-space: nowrap; }
-    .action-btns { display: inline-flex; gap: 6px; align-items: center; flex-wrap: nowrap; }
-    tfoot td { background: #f8f9fa; font-weight: bold; font-size: 15px; border-top: 2px solid #dee2e6; white-space: nowrap; }
-    .tabs { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; align-items: center; }
-    .tab-btn { background: #e9ecef; color: #333; width: auto; padding: 10px 18px; }
-    .tab-btn.active { background: var(--primary); color: #fff; }
-    .tab-btn.admin-btn { margin-left: auto; background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
-    .tab-btn.admin-btn.active { background: #ffc107; color: #000; }
-    .badge { display: inline-block; white-space: nowrap; background: #e7f1ff; color: var(--primary); padding: 4px 10px; border-radius: 12px; font-weight: bold; }
-    .badge-total { display: inline-block; white-space: nowrap; background: var(--danger); color: #fff; padding: 5px 12px; border-radius: 12px; font-weight: bold; }
-    .notice { font-size: 12px; color: #666; margin-top: 8px; line-height: 1.5; }
-    .closed-banner { display: none; background: #fff3cd; color: #856404; border: 1px solid #ffeeba; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-weight: bold; text-align: center; }
-    .qr-section { display: flex; gap: 20px; align-items: center; background: #f8f9fa; padding: 16px; border-radius: 10px; border: 2px dashed #005eb8; margin-top: 18px; flex-wrap: wrap; }
-    .qr-section img { width: 170px; height: 170px; object-fit: contain; border-radius: 8px; border: 1px solid #ddd; background: #fff; padding: 6px; }
+    .action-btns { display: inline-flex; gap: 4px; align-items: center; flex-wrap: nowrap; }
+    button.copy-btn, button.del-btn { width: 32px; height: 32px; padding: 7px; display: inline-grid; place-items: center; border-radius: 8px; background: transparent; color: #9ca3af; border: 1px solid transparent; }
+    button.copy-btn:hover:not(:disabled) { color: var(--primary); background: var(--primary-soft); border-color: #d7e9f8; }
+    button.del-btn:hover:not(:disabled) { color: var(--danger); background: #fff2f2; border-color: #f4d4d4; }
+    button.copy-btn .icon, button.del-btn .icon { margin: 0; width: 17px; height: 17px; }
+    tfoot td { background: #fafafa; font-weight: 700; font-size: 14px; border-top: 1px solid #d1d5db; white-space: nowrap; }
+    tfoot .total-value { font-size: 16px; font-weight: 700; color: var(--text); }
+    .tabs { display: flex; align-items: flex-end; gap: 24px; margin: 0 0 16px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .tab-btn { background: transparent; color: var(--muted); width: auto; padding: 10px 2px 9px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; font-size: 14px; }
+    .tab-btn:hover:not(:disabled) { background: transparent; color: var(--primary); border-color: transparent; }
+    .tab-btn.active { background: transparent; color: var(--primary); border-bottom-color: var(--primary); }
+    .tab-btn.admin-btn { margin-left: auto; color: var(--muted); }
+    .tab-btn.admin-btn.active { color: var(--primary); background: transparent; }
+    .badge { display: inline-block; white-space: nowrap; background: var(--primary-soft); color: var(--primary); padding: 3px 8px; border-radius: 8px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .badge-total { display: inline-block; white-space: nowrap; background: transparent; color: var(--text); padding: 0; border-radius: 0; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .person-cell strong { display: block; color: var(--text); font-weight: 600; }
+    .person-cell span { display: block; color: var(--muted); font-size: 13px; margin-top: 1px; }
+    .notice { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+    .closed-banner { display: none; background: #f3f4f6; color: var(--muted); border: 1px solid var(--border); padding: 10px 12px; border-radius: 8px; margin-bottom: 16px; font-size: 13px; text-align: left; }
+    details.rule-details { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+    details.rule-details summary { cursor: pointer; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .qr-section { display: flex; gap: 20px; align-items: center; background: #fff; padding: 16px; border-radius: 12px; border: 1px solid var(--border); margin-top: 18px; flex-wrap: wrap; }
+    .qr-section img { width: 154px; height: 154px; object-fit: contain; border-radius: 8px; border: 1px solid var(--border); background: #fff; padding: 6px; }
+    .qr-copy-btn { margin-top: 10px; }
     .flex-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-
-    /* 看圖點餐：菜單圖片展示區與放大燈箱 */
-    .menu-img-card { display: none; text-align: center; background: #fff; border: 2px solid #e7f1ff; }
-    .menu-img-card img { max-width: 100%; max-height: 460px; border-radius: 8px; border: 1px solid #ddd; cursor: zoom-in; object-fit: contain; }
-    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 9999; justify-content: center; align-items: center; padding: 20px; cursor: zoom-out; }
-    .modal-overlay img { max-width: 95vw; max-height: 92vh; border-radius: 8px; box-shadow: 0 4px 24px rgba(0,0,0,0.5); background: #fff; }
-
-    /* 後台區塊樣式 */
-    .admin-subbox { background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 10px; padding: 14px; margin-top: 14px; }
-    .admin-subbox h4 { margin: 0 0 8px 0; color: var(--primary); font-size: 14px; }
-
-
-    /* 全畫面資料同步遮罩與動畫 (防止重複點擊與誤判開團狀態) */
-    .loading-overlay { display: flex; position: fixed; inset: 0; background: rgba(0, 25, 55, 0.68); backdrop-filter: blur(2px); z-index: 10000; justify-content: center; align-items: center; flex-direction: column; padding: 20px; }
-    .loading-box { background: #fff; color: #222; padding: 26px 34px; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); text-align: center; max-width: 420px; width: 100%; border-top: 6px solid var(--primary); }
-    .spinner { width: 44px; height: 44px; border: 5px solid #e9ecef; border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 14px auto; }
+    .form-section { padding-top: 4px; }
+    .form-section + .form-section { border-top: 1px solid var(--border); padding-top: 20px; margin-top: 4px; }
+    .chip-source { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; min-height: 40px; align-items: center; }
+    .chip { width: auto; padding: 7px 11px; border-radius: 8px; background: #fff; border: 1px solid #d1d5db; color: var(--muted); font-weight: 500; font-size: 13px; }
+    .chip:hover:not(:disabled) { color: var(--primary); background: var(--primary-soft); border-color: #a9cfee; }
+    .chip.active { color: var(--primary); background: var(--primary-soft); border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+    .price-shell { display: flex; align-items: center; min-height: 42px; }
+    .price-prefix { display: none; font-size: 20px; font-weight: 700; color: var(--text); }
+    .price-shell.display-mode .price-prefix { display: inline; }
+    #price.price-display { border: 0; padding: 1px 0; width: auto; min-width: 0; background: transparent; color: var(--text); font-size: 20px; font-weight: 700; box-shadow: none; font-variant-numeric: tabular-nums; }
+    .menu-img-card { display: none; text-align: center; background: #fff; border: 1px solid var(--border); }
+    .menu-img-card img { max-width: 100%; max-height: 460px; border-radius: 8px; border: 1px solid var(--border); cursor: zoom-in; object-fit: contain; }
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(17,24,39,.88); z-index: 9999; justify-content: center; align-items: center; padding: 20px; cursor: zoom-out; }
+    .modal-overlay img { max-width: 95vw; max-height: 92vh; border-radius: 8px; box-shadow: 0 20px 50px rgba(0,0,0,.35); background: #fff; }
+    .admin-subbox { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 16px; }
+    .admin-subbox h4 { margin: 0 0 12px; color: var(--text); font-size: 14px; }
+    .loading-overlay { display: flex; position: fixed; inset: 0; background: rgba(31,41,55,.46); backdrop-filter: blur(2px); z-index: 10000; justify-content: center; align-items: center; padding: 20px; }
+    .loading-box { background: #fff; color: var(--text); padding: 24px; border-radius: 12px; box-shadow: 0 20px 45px rgba(15,23,42,.20); text-align: center; max-width: 440px; width: 100%; border: 1px solid var(--border); }
+    .spinner { width: 32px; height: 32px; border: 3px solid #e5e7eb; border-top-color: var(--primary); border-radius: 50%; animation: spin .75s linear infinite; margin: 0 auto 12px; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .loading-title { font-size: 17px; font-weight: bold; color: var(--primary); margin-bottom: 6px; }
-    .loading-sub { font-size: 13px; color: #555; line-height: 1.5; }
-
-    /* 右上角 / 頂部成功提示 Toast */
-    .toast-msg { display: none; position: fixed; top: 22px; left: 50%; transform: translateX(-50%); background: #198754; color: #fff; padding: 12px 24px; border-radius: 30px; font-size: 15px; font-weight: bold; box-shadow: 0 6px 20px rgba(0,0,0,0.25); z-index: 10001; text-align: center; }
-
-    /* 列印 / 匯出 PDF 專用樣式（確保 QR Code 清楚印在明細下方） */
+    .loading-title { display: inline; font-size: 14px; font-weight: 600; color: var(--text); }
+    .loading-sub { display: inline; font-size: 14px; color: var(--muted); line-height: 1.5; }
+    .loading-sub::before { content: " "; }
+    .toast-msg { display: none; position: fixed; right: 22px; bottom: 22px; max-width: min(420px, calc(100vw - 32px)); background: #fff; color: var(--text); padding: 12px 16px 12px 18px; border-radius: 8px; border: 1px solid var(--border); border-left: 4px solid var(--toast-accent, var(--success)); font-size: 14px; font-weight: 600; box-shadow: 0 12px 30px rgba(15,23,42,.16); z-index: 10001; }
+    @media (max-width: 700px) {
+      body { padding: 12px; }
+      .header, .card { padding: 16px; }
+      .header { align-items: flex-start; }
+      .tabs { gap: 14px; }
+      .tab-btn.admin-btn { margin-left: 0; }
+      .button-row { flex-direction: column; }
+      button.secondary { width: 100%; }
+      .qr-section { align-items: flex-start; }
+    }
     @media print {
       body { background: #fff; padding: 0; color: #000; }
       .no-print, .loading-overlay, .toast-msg, .tabs, #orderFormCard, #menuImgCard, #tab-summary, #tab-split, #tab-admin, .action-col { display: none !important; }
-      #tab-detail { display: block !important; box-shadow: none; padding: 0; }
-      .header { background: none !important; color: #000 !important; border-bottom: 2px solid #000; padding: 0 0 10px 0; margin-bottom: 15px; }
+      #tab-detail { display: block !important; box-shadow: none; padding: 0; border: 0; }
+      .header { background: none !important; color: #000 !important; border: 0; border-bottom: 2px solid #000; padding: 0 0 10px; margin-bottom: 15px; box-shadow: none; }
       .deadline-box { border: 1px solid #000; color: #000; background: none !important; }
-      .deadline-box .status-tag { border: 1px solid #000; }
+      .deadline-box .status-tag::before { background: #000; box-shadow: none; }
       table, th, td { border: 1px solid #999; }
-      .qr-section { page-break-inside: avoid; border: 2px solid #000; background: #fff !important; margin-top: 20px; }
+      .qr-section { page-break-inside: avoid; border: 1px solid #000; background: #fff !important; margin-top: 20px; }
       .qr-section img { width: 160px; height: 160px; border: 1px solid #000; }
     }
   </style>
 </head>
 <body>
-<!-- 全畫面資料讀取/傳送遮罩 -->
 <div class="loading-overlay" id="loadingOverlay">
   <div class="loading-box">
     <div class="spinner"></div>
-    <div class="loading-title" id="loadingTitle">⏳ 正在連線讀取最新團購狀態...</div>
-    <div class="loading-sub" id="loadingSub">正在從雲端 Excel 同步開團設定、截止時間與點餐明細，請稍候（約 2~5 秒）</div>
+    <div class="loading-title" id="loadingTitle">正在連線讀取最新團購狀態...</div>
+    <div class="loading-sub" id="loadingSub">正在同步開團設定、截止時間與點餐明細，請稍候</div>
   </div>
 </div>
-
-<!-- 操作完成浮動提示 -->
-<div class="toast-msg" id="toastMsg">✅ 操作成功！</div>
+<div class="toast-msg" id="toastMsg">操作成功</div>
 
 <div class="container">
-  <!-- 頂部開團資訊與截止倒數 -->
-  <div class="header">
+  <header class="header">
     <div>
-      <h1 id="storeTitle">🥤 50嵐 (基隆廟口店) 團購點餐系統</h1>
-      <p id="storeDesc">📍 基隆市仁愛區愛四路1號 ｜ 已內建精準中/大杯價差與免費加料邏輯</p>
+      <h1 id="storeTitle">50嵐 (基隆廟口店) 團購點餐系統</h1>
+      <p id="storeDesc">基隆市仁愛區愛四路1號 ｜ 已內建精準中/大杯價差與免費加料邏輯</p>
     </div>
     <div class="deadline-box" id="deadlineBox">
-      <div class="status-tag" id="statusTag">⏳ 正在同步狀態...</div>
+      <div class="status-tag" id="statusTag">正在同步狀態</div>
       <div class="timer" id="timerText">讀取截止時間中...</div>
     </div>
-  </div>
+  </header>
 
-  <!-- 菜單圖片預覽區（有設定菜單圖片時自動顯示，點擊可放大） -->
-  <div class="card menu-img-card no-print" id="menuImgCard">
+  <section class="card menu-img-card no-print" id="menuImgCard">
     <div class="flex-between" style="margin-bottom: 10px;">
-      <h3 style="margin:0;">🖼️ 本次團購菜單圖片（點擊圖片可放大檢視）</h3>
-      <button class="outline-btn" onclick="toggleMenuImage()">👁️ 顯示 / 隱藏菜單圖</button>
+      <h3 style="margin:0;">本次團購菜單</h3>
+      <button class="outline-btn" onclick="toggleMenuImage()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>顯示／隱藏菜單</button>
     </div>
-    <div id="menuImgWrap">
-      <img id="displayMenuImg" src="" alt="團購菜單圖片" onclick="openImageModal(this.src)" />
-    </div>
-  </div>
+    <div id="menuImgWrap"><img id="displayMenuImg" src="" alt="團購菜單圖片" onclick="openImageModal(this.src)" /></div>
+  </section>
 
-  <!-- 點餐表單區 -->
-  <div class="card" id="orderFormCard">
-    <h3 style="margin-top:0;">➕ 我要點餐</h3>
-    <div class="closed-banner" id="closedBanner">⛔ 本次團購已截止收單！如需加點或修改請直接聯繫主揪。</div>
-    <div class="grid">
-      <div>
-        <label>選擇部門 *</label>
-        <select id="deptSelect" required></select>
-      </div>
-      <div>
-        <label>訂購人姓名 *</label>
-        <input type="text" id="userName" placeholder="例: 小王" required />
-      </div>
+  <section class="card" id="orderFormCard">
+    <h3 style="margin-top:0;">我要點餐</h3>
+    <div class="closed-banner" id="closedBanner">本次團購已截止收單，如需加點或修改請直接聯繫主揪。</div>
 
-      <!-- 下拉選單模式欄位 -->
-      <div class="menu-mode-field">
-        <label>系列分類 *</label>
-        <select id="categorySelect" onchange="updateDrinkList()"></select>
-      </div>
-      <div class="menu-mode-field">
-        <label>選擇品項 *</label>
-        <select id="drinkSelect" onchange="updateSizeAndPrice()"></select>
-      </div>
-      <div class="menu-mode-field">
-        <label>容量 / 規格 *</label>
-        <select id="sizeSelect" onchange="updatePrice()"></select>
-      </div>
-
-      <!-- 自由手打模式欄位 -->
-      <div class="free-mode-field" style="display:none; grid-column: span 2;">
-        <label>手打品項名稱 *（請參考上方菜單圖片輸入）</label>
-        <input type="text" id="freeItemInput" placeholder="例: 招牌珍奶(大) / 脆皮雞排 / 排骨便當" />
-      </div>
-
-      <div>
-        <label>甜度</label>
-        <select id="sugarSelect">
-          <option value="微糖">微糖 (3分)</option>
-          <option value="半糖">半糖 (5分)</option>
-          <option value="少糖">少糖 (7分)</option>
-          <option value="正常甜">正常甜</option>
-          <option value="一分糖">一分糖</option>
-          <option value="無糖">無糖</option>
-          <option value="免填">不適用 / 免填</option>
-        </select>
-      </div>
-      <div>
-        <label>冰塊</label>
-        <select id="iceSelect">
-          <option value="微冰">微冰</option>
-          <option value="少冰">少冰</option>
-          <option value="正常冰">正常冰</option>
-          <option value="去冰">去冰</option>
-          <option value="完全去冰">完全去冰</option>
-          <option value="常溫">常溫</option>
-          <option value="熱飲">熱飲</option>
-          <option value="免填">不適用 / 免填</option>
-        </select>
-      </div>
-      <div class="menu-mode-field">
-        <label>加料選擇 (自動算價)</label>
-        <select id="toppingSelect" onchange="updatePrice()"></select>
-      </div>
-      <div>
-        <label>單價 (元) *</label>
-        <input type="number" id="price" min="0" placeholder="請輸入單價" />
-      </div>
-      <div>
-        <label>杯數 / 份數</label>
-        <input type="number" id="qty" value="1" min="1" />
+    <div class="form-section">
+      <div class="section-title">我是誰</div>
+      <div class="grid">
+        <div><label>選擇部門 *</label><select id="deptSelect" required></select></div>
+        <div><label>訂購人姓名 *</label><input type="text" id="userName" placeholder="例：小王" required /></div>
       </div>
     </div>
-    <div style="margin-top: 12px;">
-      <label>其他客製備註（選填）</label>
-      <input type="text" id="extraNote" placeholder="例: 茶味重一點 / 不要辣 / 加梅粉" />
-    </div>
-    <div style="margin-top: 14px; display: flex; gap: 10px;">
-      <button onclick="submitOrder()" id="submitBtn" disabled>⏳ 讀取狀態中...</button>
-      <button class="secondary" id="refreshBtn" onclick="loadOrders(true)" style="width: 150px;">🔄 重新整理清單</button>
-    </div>
-    <div class="notice" id="storeRuleNotice"></div>
-  </div>
 
-  <!-- 頁籤切換 -->
-  <div class="tabs no-print">
-    <button class="tab-btn active" onclick="switchTab('detail', this)">📋 所有人點餐明細 (可跟單/刪除)</button>
-    <button class="tab-btn" onclick="switchTab('summary', this)">🛒 主揪下單合併清單</button>
-    <button class="tab-btn" onclick="switchTab('split', this)">💰 跨部門分帳＆付款碼</button>
-    <button class="tab-btn admin-btn" onclick="unlockAdminTab(this)">🔒 主揪開團設定</button>
-  </div>
+    <div class="form-section">
+      <div class="section-title">點什麼</div>
+      <div class="grid">
+        <div class="menu-mode-field"><label>系列分類 *</label><select id="categorySelect" onchange="updateDrinkList()"></select></div>
+        <div class="menu-mode-field"><label>選擇品項 *</label><select id="drinkSelect" onchange="updateSizeAndPrice()"></select></div>
+        <div class="free-mode-field" style="display:none; grid-column: span 2;"><label>手打品項名稱 *</label><input type="text" id="freeItemInput" placeholder="例：招牌珍奶(大) / 脆皮雞排 / 排骨便當" /></div>
+        <div class="menu-mode-field"><label>容量／規格 *</label><select id="sizeSelect" class="chip-source" onchange="updatePrice()"></select><div class="chip-group" id="sizeChips" aria-label="容量或規格"></div></div>
+        <div><label>甜度</label><select id="sugarSelect" class="chip-source"><option value="微糖">微糖 (3分)</option><option value="半糖">半糖 (5分)</option><option value="少糖">少糖 (7分)</option><option value="正常甜">正常甜</option><option value="一分糖">一分糖</option><option value="無糖">無糖</option><option value="免填">不適用 / 免填</option></select><div class="chip-group" id="sugarChips" aria-label="甜度"></div></div>
+        <div><label>冰塊</label><select id="iceSelect" class="chip-source"><option value="微冰">微冰</option><option value="少冰">少冰</option><option value="正常冰">正常冰</option><option value="去冰">去冰</option><option value="完全去冰">完全去冰</option><option value="常溫">常溫</option><option value="熱飲">熱飲</option><option value="免填">不適用 / 免填</option></select><div class="chip-group" id="iceChips" aria-label="冰塊"></div></div>
+        <div class="menu-mode-field"><label>加料選擇（自動算價）</label><select id="toppingSelect" onchange="updatePrice()"></select></div>
+        <div><label>單價（元）*</label><div class="price-shell display-mode"><span class="price-prefix" aria-hidden="true">$</span><input type="number" id="price" class="price-display" min="0" placeholder="請輸入單價" readonly /></div></div>
+        <div><label>杯數／份數</label><input type="number" id="qty" value="1" min="1" /></div>
+      </div>
+      <div style="margin-top:12px;"><label>其他客製備註（選填）</label><input type="text" id="extraNote" placeholder="例：茶味重一點 / 不要辣 / 加梅粉" /></div>
+    </div>
 
-  <!-- 1. 所有人點餐明細 (含編號、收款 QR Code 與 PDF下載) -->
-  <div id="tab-detail" class="card">
+    <div class="button-row">
+      <button onclick="submitOrder()" id="submitBtn" disabled>讀取狀態中...</button>
+      <button class="secondary" id="refreshBtn" onclick="loadOrders(true)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>重新整理</button>
+    </div>
+    <details class="rule-details"><summary>計價說明</summary><div class="notice" id="storeRuleNotice"></div></details>
+  </section>
+
+  <nav class="tabs no-print" aria-label="訂單檢視">
+    <button class="tab-btn active" onclick="switchTab('detail', this)">明細</button>
+    <button class="tab-btn" onclick="switchTab('summary', this)">合併下單</button>
+    <button class="tab-btn" onclick="switchTab('split', this)">分帳</button>
+    <button class="tab-btn admin-btn" onclick="unlockAdminTab(this)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>主揪設定</button>
+  </nav>
+
+  <section id="tab-detail" class="card">
     <div class="flex-between">
-      <h3 style="margin:0;">📋 目前大家點的品項明細</h3>
-      <button class="pdf-btn no-print" onclick="downloadDetailPDF()">📄 下載明細與付款碼 PDF (可列印)</button>
+      <h3 style="margin:0;">目前點餐明細</h3>
+      <button class="pdf-btn no-print" onclick="downloadDetailPDF()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5M9 15h6M9 18h6"/></svg>下載 PDF</button>
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th style="width: 46px;">編號</th>
-            <th style="min-width: 135px;">部門 / 姓名</th>
-            <th style="min-width: 135px;">品項名稱</th>
-            <th>規格備註</th>
-            <th style="width: 58px;">單價</th>
-            <th style="width: 68px;">數量</th>
-            <th style="width: 72px;">小計</th>
-            <th class="action-col no-print" style="width: 145px;">操作</th>
-          </tr>
-        </thead>
-        <tbody id="detailBody"></tbody>
-        <tfoot id="detailFoot"></tfoot>
-      </table>
-    </div>
-
-    <!-- 明細底部也直接附上主揪收款 QR Code，印出 PDF 時大家可直接掃描付款 -->
+    <div class="table-wrap"><table><thead><tr><th style="width:46px;">編號</th><th style="min-width:135px;">訂購人</th><th style="min-width:135px;">品項名稱</th><th>規格備註</th><th style="width:58px; text-align:right;">單價</th><th style="width:68px; text-align:right;">數量</th><th style="width:72px; text-align:right;">小計</th><th class="action-col no-print" style="width:84px;">操作</th></tr></thead><tbody id="detailBody"></tbody><tfoot id="detailFoot"></tfoot></table></div>
     <div class="qr-section">
       <img class="qrCodeImg" src="" alt="台北富邦收款 QR Code" />
-      <div>
-        <h4 style="margin: 0 0 6px 0; color: var(--primary); font-size: 16px;">📲 主揪收款資訊 / 轉帳 QR Code（列印傳閱可直接掃碼）</h4>
-        <p class="paymentNoteText" style="margin: 0; font-size: 14px; line-height: 1.6; white-space: pre-line; font-weight: bold;"></p>
-      </div>
+      <div><h4 style="margin:0 0 6px; color:var(--text); font-size:16px;">主揪收款資訊</h4><p class="paymentNoteText" style="margin:0; font-size:14px; line-height:1.6; white-space:pre-line; font-weight:600;"></p><button type="button" class="outline-btn qr-copy-btn no-print" onclick="copyPaymentInfo(this)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>複製帳號</button></div>
     </div>
-  </div>
+  </section>
 
-  <!-- 2. 主揪下單合併清單 (含總杯數與金額小計) -->
-  <div id="tab-summary" class="card" style="display:none;">
-    <h3 style="margin-top:0;">🛒 主揪下單統計（相同品項＋規格已自動合併）</h3>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th style="width: 48px;">編號</th><th>品項名稱</th><th>規格備註</th><th style="width: 82px;">總數量</th><th style="width: 65px;">單價</th><th style="width: 85px;">小計</th></tr>
-        </thead>
-        <tbody id="summaryBody"></tbody>
-        <tfoot id="summaryFoot"></tfoot>
-      </table>
-    </div>
-  </div>
+  <section id="tab-summary" class="card" style="display:none;">
+    <h3 style="margin-top:0;">主揪下單統計</h3>
+    <div class="table-wrap"><table><thead><tr><th style="width:48px;">編號</th><th>品項名稱</th><th>規格備註</th><th style="width:82px; text-align:right;">總數量</th><th style="width:65px; text-align:right;">單價</th><th style="width:85px; text-align:right;">小計</th></tr></thead><tbody id="summaryBody"></tbody><tfoot id="summaryFoot"></tfoot></table></div>
+  </section>
 
-  <!-- 3. 跨部門分帳計算 & QR Code 付款碼 -->
-  <div id="tab-split" class="card" style="display:none;">
-    <h3 style="margin-top:0;">💰 運費與折扣分攤計算（可切換依個人或依部門彙總）</h3>
-    <div class="grid" style="margin-bottom: 12px;">
-      <div>
-        <label>外送費＋包裝費總額 (人數平分，預設包裝費2元)</label>
-        <input type="number" id="deliveryFee" value="2" min="0" oninput="renderAll()" />
-      </div>
-      <div>
-        <label>優惠券折抵 (按金額比例折抵)</label>
-        <input type="number" id="discount" value="0" min="0" oninput="renderAll()" />
-      </div>
-      <div>
-        <label>分帳檢視模式</label>
-        <select id="splitModeSelect" onchange="renderAll()">
-          <option value="person">👤 依個人明細分帳 (部門 + 姓名)</option>
-          <option value="dept">🏢 依部門總額彙總 (方便各部門代表收齊)</option>
-        </select>
-      </div>
+  <section id="tab-split" class="card" style="display:none;">
+    <h3 style="margin-top:0;">運費與折扣分攤</h3>
+    <div class="grid" style="margin-bottom:12px;">
+      <div><label>外送費＋包裝費總額</label><input type="number" id="deliveryFee" value="2" min="0" oninput="renderAll()" /></div>
+      <div><label>優惠券折抵</label><input type="number" id="discount" value="0" min="0" oninput="renderAll()" /></div>
+      <div><label>分帳檢視模式</label><select id="splitModeSelect" onchange="renderAll()"><option value="person">依個人明細分帳（部門＋姓名）</option><option value="dept">依部門總額彙總</option></select></div>
     </div>
+    <div class="qr-section" style="margin-top:0; margin-bottom:16px;"><img class="qrCodeImg" src="" alt="台北富邦收款 QR Code" /><div><h4 style="margin:0 0 6px; color:var(--text); font-size:16px;">主揪收款資訊</h4><p class="paymentNoteText" style="margin:0; font-size:14px; line-height:1.6; white-space:pre-line; font-weight:600;"></p><button type="button" class="outline-btn qr-copy-btn no-print" onclick="copyPaymentInfo(this)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>複製帳號</button></div></div>
+    <div class="table-wrap"><table><thead><tr><th style="width:48px;">編號</th><th>部門／對象</th><th style="width:82px; text-align:right;">總數量</th><th style="text-align:right;">商品原價</th><th style="text-align:right;">分攤運費／包裝</th><th style="text-align:right;">分攤折扣</th><th style="width:105px; text-align:right;">應付總金額</th></tr></thead><tbody id="splitBody"></tbody></table></div>
+  </section>
 
-    <!-- 主揪 QR Code 收款區 -->
-    <div class="qr-section" style="margin-top: 0; margin-bottom: 16px;">
-      <img class="qrCodeImg" src="" alt="台北富邦收款 QR Code" />
-      <div>
-        <h4 style="margin: 0 0 6px 0; color: var(--primary); font-size: 16px;">📲 主揪收款資訊 / 轉帳 QR Code</h4>
-        <p class="paymentNoteText" style="margin: 0; font-size: 14px; line-height: 1.6; white-space: pre-line; font-weight: bold;"></p>
-      </div>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th style="width: 48px;">編號</th><th>部門 / 對象</th><th style="width: 82px;">總數量</th><th>商品原價</th><th>分攤運費/包裝</th><th>分攤折扣</th><th style="width: 105px;">應付總金額</th></tr>
-        </thead>
-        <tbody id="splitBody"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- 4. 主揪後台設定 (需驗證密碼才可開啟與儲存) -->
-  <div id="tab-admin" class="card" style="display:none;">
-    <h3 style="margin-top:0;">⚙️ 主揪開團設定（已受密碼保護，儲存後將同步給所有人）</h3>
-    <div class="grid">
-      <div style="grid-column: span 2;">
-        <label>選擇開團店家 / 運作模式（內建 12 大連鎖品牌 ＋ 自建菜單 ＋ 自由手打看圖模式）</label>
-        <select id="adminStoreSelect" onchange="loadStoreTemplateToAdmin()"></select>
-      </div>
-      <div>
-        <label>訂單截止時間 (留空代表不限時)</label>
-        <input type="datetime-local" id="adminDeadline" />
-      </div>
-      <div>
-        <label>預設外送＋包裝費 ($)</label>
-        <input type="number" id="adminDeliveryFee" value="2" min="0" />
-      </div>
-    </div>
-
-    <div class="grid" style="margin-top: 12px;">
-      <div>
-        <label>自訂開團標題名稱</label>
-        <input type="text" id="adminTitle" placeholder="例: 🥤 50嵐 (基隆廟口店) 團購" />
-      </div>
-      <div>
-        <label>店家地址與公告說明</label>
-        <input type="text" id="adminDesc" placeholder="例: 📍 基隆市仁愛區愛四路1號 ｜ 每筆訂單另收包裝費 $2" />
-      </div>
-    </div>
-
-    <!-- 方案 A：菜單圖片網址 / 上傳（適用於自由手打模式，或任何店家想附圖時） -->
-    <div class="admin-subbox">
-      <h4>🖼️ 附加菜單圖片（選填；選用「✍️ 自由手打模式」時強烈建議附上，同事可直接看圖點餐！）</h4>
-      <div class="grid">
-        <div style="grid-column: span 2;">
-          <label>貼上菜單圖片網址（最推薦，不佔 Excel 字數空間，例如網路圖片右鍵「複製圖片位址」）</label>
-          <input type="text" id="adminMenuImgUrl" placeholder="https://... (留空則不顯示菜單圖)" />
-        </div>
-        <div>
-          <label>或直接從電腦上傳菜單圖檔（自動壓縮）</label>
-          <input type="file" accept="image/*" onchange="handleMenuImgUpload(event)" />
-        </div>
-      </div>
-      <div class="notice" id="menuImgStatus">※ 提示：若使用「上傳圖片」會自動壓縮存入 Excel 單一儲存格；為避免超過 Excel 32,000 字上限，超高解析度長菜單建議優先貼上網路圖片網址！</div>
-    </div>
-
-    <!-- 方案 B：簡易菜單產生器（選用 custom_builder 時顯示） -->
-    <div class="admin-subbox" id="customBuilderBox" style="display:none; border-color: #005eb8; background: #f0f7ff;">
-      <div class="flex-between" style="margin-bottom: 8px;">
-        <h4 style="margin:0;">🛠️ 簡易菜單產生器（免寫程式！一行一筆自動轉成下拉選單）</h4>
-        <button type="button" class="outline-btn" onclick="fillCustomMenuExample()">📝 帶入範例格式</button>
-      </div>
-      <label>格式：<b>系列名稱, 品項名稱, 中杯價, 大杯價</b>（也支援直接從 Excel 複製 3~4 欄貼上；單一規格或無中杯時，中杯價填 0 或只填 3 欄）</label>
-      <textarea id="adminCustomMenuText" rows="8" oninput="previewCustomMenuCount()" placeholder="原茶系列, 招牌紅茶, 30, 35&#10;原茶系列, 四季青茶, 30, 35&#10;鮮奶系列, 紅茶拿鐵, 55, 65&#10;點心便當, 招牌排骨飯, 110"></textarea>
-      <div class="notice" id="customMenuPreviewInfo" style="color: #005eb8; font-weight: bold;">目前尚未輸入自建菜單內容</div>
-    </div>
-
-    <!-- 收款資訊與 QR Code -->
-    <div class="admin-subbox">
-      <h4>📲 主揪收款設定（已預設寫死您的台北富邦帳號與 QR Code，平時不用修改）</h4>
-      <div class="grid">
-        <div>
-          <label>收款說明</label>
-          <textarea id="adminPayInfo" rows="3"></textarea>
-        </div>
-        <div>
-          <label>臨時更換收款 QR Code（留空即使用內建富邦 QR Code）</label>
-          <input type="text" id="adminQrUrl" placeholder="留空即自動使用內建的台北富邦 QR Code" style="margin-bottom: 6px;" />
-          <input type="file" accept="image/*" onchange="handleQrUpload(event)" />
-        </div>
-      </div>
-    </div>
-
-    <div style="margin-top: 14px; display: flex; gap: 10px;">
-      <button onclick="saveAdminConfig()">💾 儲存並同步開團設定至 Excel</button>
-    </div>
-    <div class="notice">※ 提示：按下儲存後，系統會將開團設定寫入 Excel（ID 為 CFG_ 開頭的系統列），所有同事重新整理網頁即可立即看到新店家、新菜單與截止時間！</div>
-  </div>
+  <section id="tab-admin" class="card" style="display:none;">
+    <h3 style="margin-top:0;">主揪開團設定</h3>
+    <div class="admin-subbox"><h4>店家與時間</h4><div class="grid"><div style="grid-column:span 2;"><label>選擇開團店家／運作模式</label><select id="adminStoreSelect" onchange="loadStoreTemplateToAdmin()"></select></div><div><label>訂單截止時間（留空代表不限時）</label><input type="datetime-local" id="adminDeadline" /></div><div><label>預設外送＋包裝費（元）</label><input type="number" id="adminDeliveryFee" value="2" min="0" /></div><div><label>自訂開團標題名稱</label><input type="text" id="adminTitle" placeholder="例：50嵐（基隆廟口店）團購" /></div><div><label>店家地址與公告說明</label><input type="text" id="adminDesc" placeholder="例：基隆市仁愛區愛四路1號" /></div></div></div>
+    <div class="admin-subbox"><h4>菜單</h4><div class="grid"><div style="grid-column:span 2;"><label>菜單圖片網址</label><input type="text" id="adminMenuImgUrl" placeholder="https://...（留空則不顯示菜單圖）" /></div><div><label>或上傳菜單圖檔（自動壓縮）</label><input type="file" accept="image/*" onchange="handleMenuImgUpload(event)" /></div></div><div class="notice" id="menuImgStatus">上傳圖片會自動壓縮；超高解析度長菜單建議優先使用網路圖片網址。</div><div class="admin-subbox" id="customBuilderBox" style="display:none;"><div class="flex-between" style="margin-bottom:8px;"><h4 style="margin:0;">簡易菜單產生器</h4><button type="button" class="outline-btn" onclick="fillCustomMenuExample()">帶入範例</button></div><label>格式：<b>系列名稱, 品項名稱, 中杯價, 大杯價</b></label><textarea id="adminCustomMenuText" rows="8" oninput="previewCustomMenuCount()" placeholder="原茶系列, 招牌紅茶, 30, 35&#10;原茶系列, 四季青茶, 30, 35&#10;鮮奶系列, 紅茶拿鐵, 55, 65&#10;點心便當, 招牌排骨飯, 110"></textarea><div class="notice" id="customMenuPreviewInfo">目前尚未輸入自建菜單內容</div></div></div>
+    <div class="admin-subbox"><h4>收款</h4><div class="grid"><div><label>收款說明</label><textarea id="adminPayInfo" rows="3"></textarea></div><div><label>臨時更換收款 QR Code</label><input type="text" id="adminQrUrl" placeholder="留空即使用內建 QR Code" style="margin-bottom:6px;" /><input type="file" accept="image/*" onchange="handleQrUpload(event)" /></div></div></div>
+    <div class="button-row"><button onclick="saveAdminConfig()">儲存並同步設定</button></div>
+    <div class="notice">儲存後會將開團設定寫入 Excel，所有同事重新整理網頁即可看到最新內容。</div>
+  </section>
 </div>
-
-<!-- 圖片放大燈箱 -->
-<div class="modal-overlay" id="imgModal" onclick="this.style.display='none'">
-  <img id="modalImg" src="" alt="放大菜單預覽" />
-</div>
-
+<div class="modal-overlay" id="imgModal" onclick="this.style.display='none'"><img id="modalImg" src="" alt="放大菜單預覽" /></div>
 <script>
   const POST_URL = "https://default9f27a705ed52469595ee8681e5196c.18.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/03/workflows/200e9c1c16974d19b1ec00fa261356d4/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=NjVDUtCbCdw4IWw_E49XxhPw7dinqCrlTsE6r0wykrc";
   const GET_URL  = "https://default9f27a705ed52469595ee8681e5196c.18.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/06/workflows/7076c942691449e6842348e6b81e5f41/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=laCkbaJQO5BdEao0iT9eYIPcuVmyquXozCK2eMdQFc4";
@@ -916,8 +763,8 @@
 
   function showLoading(title, sub) {
     isBusy = true;
-    document.getElementById("loadingTitle").innerText = title || "⏳ 資料同步處理中...";
-    document.getElementById("loadingSub").innerText = sub || "請稍候，切勿重複點擊或關閉網頁...";
+    document.getElementById("loadingTitle").innerText = stripDecorativeEmoji(title || "資料同步處理中...");
+    document.getElementById("loadingSub").innerText = stripDecorativeEmoji(sub || "請稍候，切勿重複點擊或關閉網頁...");
     document.getElementById("loadingOverlay").style.display = "flex";
     const submitBtn = document.getElementById("submitBtn");
     const refreshBtn = document.getElementById("refreshBtn");
@@ -936,8 +783,8 @@
 
   function showToast(msg, bgColor = "#198754") {
     const t = document.getElementById("toastMsg");
-    t.innerText = msg;
-    t.style.background = bgColor;
+    t.innerText = stripDecorativeEmoji(msg);
+    t.style.setProperty("--toast-accent", bgColor);
     t.style.display = "block";
     clearTimeout(window._toastTimer);
     window._toastTimer = setTimeout(() => {
@@ -951,6 +798,59 @@
   }
   function escJs(s) {
     return String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;").replace(/\n/g, " ");
+  }
+
+  // v12 presentation helpers: stored values stay untouched; decorative emoji are removed only when displayed.
+  function stripDecorativeEmoji(value) {
+    return String(value ?? "")
+      .replace(/[\p{Extended_Pictographic}\uFE0F]/gu, "")
+      .replace(/^[\s·｜|—–-]+/, "")
+      .replace(/[ \t]{2,}/g, " ")
+      .trim();
+  }
+
+  function renderSelectChips(selectId, chipBoxId) {
+    const select = document.getElementById(selectId);
+    const box = document.getElementById(chipBoxId);
+    if (!select || !box) return;
+    box.innerHTML = "";
+    Array.from(select.options).forEach(option => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "chip" + (option.value === select.value ? " active" : "");
+      chip.textContent = option.textContent;
+      chip.setAttribute("aria-pressed", option.value === select.value ? "true" : "false");
+      chip.addEventListener("click", () => {
+        select.value = option.value;
+        select.dispatchEvent(new Event("change", { bubbles: true }));
+        renderSelectChips(selectId, chipBoxId);
+      });
+      box.appendChild(chip);
+    });
+  }
+
+  function renderChoiceChips() {
+    renderSelectChips("sizeSelect", "sizeChips");
+    renderSelectChips("sugarSelect", "sugarChips");
+    renderSelectChips("iceSelect", "iceChips");
+  }
+
+  function formatPersonCell(fullName) {
+    const value = String(fullName || "").trim();
+    const parts = value.split(/\s+/);
+    if (parts.length < 2) return `<div class="person-cell"><strong>${escHtml(value)}</strong></div>`;
+    const name = parts.pop();
+    return `<div class="person-cell"><strong>${escHtml(name)}</strong><span>${escHtml(parts.join(" "))}</span></div>`;
+  }
+
+  async function copyPaymentInfo() {
+    const value = (appConfig.payInfo || DEFAULT_PAY_INFO || "").trim();
+    try {
+      await navigator.clipboard.writeText(value);
+      showToast("收款資訊已複製", "#16803c");
+    } catch (err) {
+      showToast("無法自動複製，請手動選取收款資訊", "#c62828");
+    }
   }
 
   // =========================================================================
@@ -1019,10 +919,11 @@
     Object.keys(STORES_DB).forEach(k => {
       const opt = document.createElement("option");
       opt.value = k;
-      opt.innerText = STORES_DB[k].title;
+      opt.innerText = stripDecorativeEmoji(STORES_DB[k].title);
       adminStoreSelect.appendChild(opt);
     });
 
+    renderChoiceChips();
     applyConfigToUI();
     loadOrders();
     setInterval(updateCountdown, 1000);
@@ -1034,12 +935,12 @@
     const isFreeMode = (appConfig.storeKey === "custom_free");
 
     const finalTitle = appConfig.title || store.title;
-    document.getElementById("storeTitle").innerText = finalTitle;
-    document.title = finalTitle;
+    document.getElementById("storeTitle").innerText = stripDecorativeEmoji(finalTitle);
+    document.title = stripDecorativeEmoji(finalTitle);
 
-    document.getElementById("storeDesc").innerText = appConfig.desc || store.desc;
+    document.getElementById("storeDesc").innerText = stripDecorativeEmoji(appConfig.desc || store.desc);
     document.getElementById("deliveryFee").value = appConfig.deliveryFee ?? 2;
-    document.getElementById("storeRuleNotice").innerHTML = store.ruleText || "";
+    document.getElementById("storeRuleNotice").innerHTML = stripDecorativeEmoji(store.ruleText || "");
 
     // 切換「下拉選單模式」vs「自由手打模式」表單顯示
     document.querySelectorAll(".menu-mode-field").forEach(el => {
@@ -1048,8 +949,12 @@
     document.querySelectorAll(".free-mode-field").forEach(el => {
       el.style.display = isFreeMode ? "block" : "none";
     });
+    const priceInput = document.getElementById("price");
+    priceInput.readOnly = !isFreeMode;
+    priceInput.classList.toggle("price-display", !isFreeMode);
+    priceInput.parentElement.classList.toggle("display-mode", !isFreeMode);
     if (isFreeMode) {
-      document.getElementById("price").value = "";
+      priceInput.value = "";
     }
 
     // 菜單圖片顯示控制（點擊可放大）
@@ -1065,7 +970,7 @@
     // 收款資訊與 QR Code
     const finalPayText = appConfig.payInfo || DEFAULT_PAY_INFO;
     const finalQrSrc = appConfig.qrUrl || DEFAULT_QR_BASE64;
-    document.querySelectorAll(".paymentNoteText").forEach(el => { el.innerText = finalPayText; });
+    document.querySelectorAll(".paymentNoteText").forEach(el => { el.innerText = stripDecorativeEmoji(finalPayText); });
     document.querySelectorAll(".qrCodeImg").forEach(img => { img.src = finalQrSrc; img.style.display = "block"; });
 
     // 同步填入主揪後台欄位
@@ -1083,6 +988,7 @@
     previewCustomMenuCount();
 
     if (!isFreeMode) initMenu();
+    renderChoiceChips();
     updateCountdown();
   }
 
@@ -1113,20 +1019,20 @@
 
     if (!isInitialLoaded) {
       box.classList.remove("closed");
-      tag.innerText = "⏳ 正在同步開團狀態...";
-      timerText.innerText = "正在從雲端讀取截止時間...";
+      tag.innerText = "正在同步狀態";
+      timerText.innerText = "正在從雲端讀取截止時間";
       submitBtn.disabled = true;
-      submitBtn.innerText = "⏳ 讀取開團狀態中...";
+      submitBtn.innerText = "讀取狀態中...";
       return;
     }
 
     if (!appConfig.deadline) {
       box.classList.remove("closed");
-      tag.innerText = "🟢 開放點餐中";
+      tag.innerText = "開放中・不限時";
       timerText.innerText = "截止時間：未設定";
       if (!isBusy) {
         submitBtn.disabled = false;
-        submitBtn.innerText = "✅ 送出訂單";
+        submitBtn.innerText = "送出訂單";
       }
       closedBanner.style.display = "none";
       return;
@@ -1138,22 +1044,23 @@
 
     if (diff <= 0) {
       box.classList.add("closed");
-      tag.innerText = "🔴 已截止收單";
+      tag.innerText = "已截止";
       timerText.innerText = `已於 ${formattedDL} 截止`;
       submitBtn.disabled = true;
-      submitBtn.innerText = "⛔ 已截止收單";
+      submitBtn.innerText = "已截止收單";
       closedBanner.style.display = "block";
       document.querySelectorAll(".copy-btn").forEach(b => b.disabled = true);
     } else {
       box.classList.remove("closed");
-      tag.innerText = "🟢 開放點餐中";
       const hrs = Math.floor(diff / 3600000);
       const mins = Math.floor((diff % 3600000) / 60000);
       const secs = Math.floor((diff % 60000) / 1000);
-      timerText.innerText = `截止：${formattedDL} (剩 ${hrs}時${mins}分${secs}秒)`;
+      const remaining = `${hrs}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+      tag.innerText = `開放中・剩 ${remaining}`;
+      timerText.innerText = `截止：${formattedDL}`;
       if (!isBusy) {
         submitBtn.disabled = false;
-        submitBtn.innerText = "✅ 送出訂單";
+        submitBtn.innerText = "送出訂單";
       }
       closedBanner.style.display = "none";
     }
@@ -1247,6 +1154,7 @@
     });
 
     updatePrice();
+    renderSelectChips("sizeSelect", "sizeChips");
   }
 
   function updatePrice() {
@@ -1536,16 +1444,16 @@
       return `
         <tr>
           <td class="nowrap"><b>#${idx + 1}</b></td>
-          <td class="nowrap"><b>${escHtml(o.deptName)}</b></td>
+          <td class="nowrap">${formatPersonCell(o.deptName)}</td>
           <td>${escHtml(o.item)}</td>
           <td>${escHtml(o.note) || "-"}</td>
-          <td class="nowrap">$${o.price}</td>
-          <td class="nowrap">${o.qty}</td>
-          <td class="nowrap">$${sub}</td>
+          <td class="nowrap num" style="text-align:right;">$${o.price}</td>
+          <td class="nowrap num" style="text-align:right;">${o.qty}</td>
+          <td class="nowrap num" style="text-align:right;">$${sub}</td>
           <td class="action-col no-print nowrap">
             <div class="action-btns">
-              <button class="copy-btn" onclick="followOrder('${escJs(o.item)}', '${escJs(o.note)}', ${o.price})" ${closed ? "disabled" : ""}>+1 跟單</button>
-              <button class="del-btn" onclick="deleteOrder('${escJs(o.id)}', '${escJs(o.deptName)}', '${escJs(o.item)}')">🗑️ 刪除</button>
+              <button class="copy-btn" title="跟單" aria-label="跟單" onclick="followOrder('${escJs(o.item)}', '${escJs(o.note)}', ${o.price})" ${closed ? "disabled" : ""}><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              <button class="del-btn" title="刪除" aria-label="刪除" onclick="deleteOrder('${escJs(o.id)}', '${escJs(o.deptName)}', '${escJs(o.item)}')"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg></button>
             </div>
           </td>
         </tr>
@@ -1554,9 +1462,9 @@
 
     document.getElementById("detailFoot").innerHTML = orders.length ? `
       <tr>
-        <td colspan="5" style="text-align:right;">📊 點餐明細總計（共 ${orders.length} 筆）：</td>
-        <td><span class="badge">${totalCups} 份</span></td>
-        <td><span class="badge-total">$${totalFoodMoney}</span></td>
+        <td colspan="5" style="text-align:right;">點餐明細總計（共 ${orders.length} 筆）</td>
+        <td style="text-align:right;"><span class="total-value">${totalCups} 份</span></td>
+        <td style="text-align:right;"><span class="badge-total">$${totalFoodMoney}</span></td>
         <td class="action-col no-print"></td>
       </tr>
     ` : `<tr><td colspan="8" style="text-align:center; color:#888;">目前尚無點餐紀錄</td></tr>`;
@@ -1574,18 +1482,18 @@
         <td><b>#${idx + 1}</b></td>
         <td><b>${escHtml(s.item)}</b></td>
         <td>${escHtml(s.note) || "-"}</td>
-        <td><span class="badge">${s.qty} 份</span></td>
-        <td>$${s.price}</td>
-        <td>$${s.price * s.qty}</td>
+        <td class="num" style="text-align:right;"><span class="badge">${s.qty} 份</span></td>
+        <td class="num" style="text-align:right;">$${s.price}</td>
+        <td class="num" style="text-align:right;">$${s.price * s.qty}</td>
       </tr>
     `).join("");
 
     document.getElementById("summaryFoot").innerHTML = summaryList.length ? `
       <tr>
-        <td colspan="3" style="text-align:right;">🛒 主揪下單總計：</td>
-        <td><span class="badge">${totalCups} 份</span></td>
-        <td>-</td>
-        <td><span class="badge-total">$${totalFoodMoney} 元</span></td>
+        <td colspan="3" style="text-align:right;">主揪下單總計</td>
+        <td style="text-align:right;"><span class="total-value">${totalCups} 份</span></td>
+        <td style="text-align:right;">-</td>
+        <td style="text-align:right;"><span class="badge-total">$${totalFoodMoney} 元</span></td>
       </tr>
     ` : `<tr><td colspan="6" style="text-align:center; color:#888;">目前尚無合併資料</td></tr>`;
 
@@ -1619,11 +1527,11 @@
         <tr>
           <td><b>#${idx + 1}</b></td>
           <td><b>${escHtml(label)}</b></td>
-          <td>${g.cups} 份</td>
-          <td>$${g.rawMoney}</td>
-          <td>+$${Math.round(groupFee)}</td>
-          <td>-$${Math.round(groupDisc)}</td>
-          <td><span class="badge">$${finalPay}</span></td>
+          <td class="num" style="text-align:right;">${g.cups} 份</td>
+          <td class="num" style="text-align:right;">$${g.rawMoney}</td>
+          <td class="num" style="text-align:right;">+$${Math.round(groupFee)}</td>
+          <td class="num" style="text-align:right;">-$${Math.round(groupDisc)}</td>
+          <td class="num" style="text-align:right;"><span class="badge">$${finalPay}</span></td>
         </tr>
       `;
     }).join("");
@@ -1642,7 +1550,7 @@
         return;
       }
       isAdminUnlocked = true;
-      btn.innerText = "⚙️ 主揪開團設定 (已解鎖)";
+      btn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>主揪設定（已解鎖）';
     }
     switchTab("admin", btn);
   }
@@ -1651,8 +1559,8 @@
     const key = document.getElementById("adminStoreSelect").value;
     const store = STORES_DB[key];
     if (store) {
-      document.getElementById("adminTitle").value = store.title;
-      document.getElementById("adminDesc").value = store.desc;
+      document.getElementById("adminTitle").value = stripDecorativeEmoji(store.title);
+      document.getElementById("adminDesc").value = stripDecorativeEmoji(store.desc);
     }
     document.getElementById("customBuilderBox").style.display = (key === "custom_builder") ? "block" : "none";
     previewCustomMenuCount();
@@ -1675,7 +1583,7 @@
     const parsed = parseCustomMenuText(text);
     const infoEl = document.getElementById("customMenuPreviewInfo");
     if (parsed.itemCount > 0) {
-      infoEl.innerText = `✅ 已成功解析：共 ${parsed.catCount} 個系列、${parsed.itemCount} 個品項（按下方「儲存並同步」後即套用至下拉選單！）`;
+      infoEl.innerText = `已成功解析：共 ${parsed.catCount} 個系列、${parsed.itemCount} 個品項（按下方「儲存並同步」後即套用至下拉選單）`;
     } else {
       infoEl.innerText = "目前尚未輸入有效菜單列（格式：系列, 品項, 中杯價, 大杯價）";
     }
@@ -1710,7 +1618,7 @@
           return;
         }
         document.getElementById("adminMenuImgUrl").value = dataUrl;
-        document.getElementById("menuImgStatus").innerText = `✅ 已壓縮菜單圖片（約 ${dataUrl.length} 字元，符合 Excel 同步限制），請記得點下方儲存！`;
+        document.getElementById("menuImgStatus").innerText = `已壓縮菜單圖片（約 ${dataUrl.length} 字元，符合 Excel 同步限制），請記得點下方儲存。`;
       };
       img.src = e.target.result;
     };

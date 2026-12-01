@@ -430,6 +430,20 @@
       { name: "加布丁", price: 15, type: "paid" },
       { name: "加雙Q(珍珠+芋圓)", price: 15, type: "paid" }
     ],
+    "truedan": [
+      { name: "不加料", price: 0, type: "none" },
+      { name: "加黑糖珍珠", price: 10, type: "paid" },
+      { name: "加鮮檸檬", price: 10, type: "paid" },
+      { name: "加滑嫩仙草", price: 10, type: "paid" },
+      { name: "加Q彈椰果", price: 10, type: "paid" },
+      { name: "加手作豆花 (北區限定)", price: 10, type: "paid" },
+      { name: "加綿密芋泥", price: 15, type: "paid" },
+      { name: "加秘製芋圓", price: 15, type: "paid" },
+      { name: "加桂花茶凍", price: 15, type: "paid" },
+      { name: "加黑糖粉粿", price: 15, type: "paid" },
+      { name: "加黑糖海鹽奶蓋", price: 20, type: "paid" },
+      { name: "加黑糖布蕾", price: 20, type: "paid" }
+    ],
     "general": [
       { name: "不加料", price: 0, type: "none" },
       { name: "加珍珠 / 波霸", price: 10, type: "paid" },
@@ -764,24 +778,67 @@
       }
     },
     "truedan": {
-      title: "🟤 珍煮丹 TRUEDAN (北部價目) 團購點餐系統",
-      desc: "📍 黑糖珍珠鮮奶始祖 ｜ 黑糖珍珠鮮奶、泰泰鮮奶茶、山茶花採蜜青茶",
-      toppingKey: "general",
-      ruleText: "💡 <b>珍煮丹</b>：黑糖系列多提供中杯/大杯，純茶與果茶以大杯為主。",
+      title: "🟤 珍煮丹 TRUEDAN (2026最新完整菜單＋秋季蕎麥新品)",
+      desc: "📍 匠心職人黑糖 ｜ 完整收錄最新常態全系列＋秋季整包蕎麥新品，支援口感堆疊加料",
+      toppingKey: "truedan",
+      ruleText: "💡 <b>珍煮丹計價與規則說明</b>：① 已完整收錄最新一般門市價目（<b>世界茶光譜</b>的「L / 瓶」價格請選<b>中杯=L大杯價、大杯=瓶裝價</b>）；② <b>手熬黑糖冬瓜茶、黑糖檸檬冬瓜、蜂蜜菊花茶、十份芋芋鮮奶、一包蕎麥</b>為<b>甜度固定</b>；③ <b>島嶼果茶系列</b>與<b>黑糖海鹽麥麥</b>等標註冷飲品項僅限冷飲；④ 加料選單已內建「口感堆疊 +$10 / +$15 / +$20」全品項（含北區限定手作豆花）。",
       menu: {
-        "黑糖系列": [
-          { name: "黑糖珍珠鮮奶", m: 65, l: 85, freeTop: false }, { name: "黑糖珍珠厚鮮奶", m: 70, l: 90, freeTop: false },
-          { name: "黑糖冬瓜茶", m: null, l: 45, freeTop: false }, { name: "黑糖仙草鮮奶", m: 65, l: 85, freeTop: false },
-          { name: "黑糖檸檬冬瓜", m: null, l: 55, freeTop: false }
+        "🍂 秋季限定・一包蕎麥新品 (10/15-1/5)": [
+          { name: "黑糖海鹽麥麥 (無咖啡因)", m: 60, l: 70, freeTop: false },
+          { name: "蕎麥咖啡凍奶茶", m: 65, l: 75, freeTop: false },
+          { name: "可可蕎麥奶", m: 65, l: 75, freeTop: false }
         ],
-        "職人奶茶 / 鮮奶": [
-          { name: "泰泰鮮奶茶", m: 65, l: 75, freeTop: false }, { name: "黑糖珍珠奶茶", m: 55, l: 65, freeTop: false },
-          { name: "十份芋芋鮮奶", m: 75, l: null, freeTop: false }, { name: "手熬黑糖紅茶拿鐵", m: 60, l: 70, freeTop: false }
+        "🖤 匠心職人黑糖 (喝鮮奶)": [
+          { name: "黑糖珍珠鮮奶", m: 60, l: 80, freeTop: false },
+          { name: "黑糖珍珠厚鮮奶", m: 65, l: 85, freeTop: false },
+          { name: "黑糖布蕾珍珠鮮奶", m: 75, l: 95, freeTop: false },
+          { name: "黑糖綿芋鮮奶", m: 65, l: 85, freeTop: false },
+          { name: "黑糖鮮奶", m: 55, l: 75, freeTop: false },
+          { name: "黑糖粉粿鮮奶", m: 65, l: 85, freeTop: false },
+          { name: "黑糖仙草鮮奶", m: 55, l: 75, freeTop: false }
         ],
-        "嚴選原茶 / 果茶": [
-          { name: "不知春青茶", m: null, l: 35, freeTop: false }, { name: "奇萊烏龍", m: null, l: 35, freeTop: false },
-          { name: "山茶花採蜜青茶", m: null, l: 50, freeTop: false }, { name: "蜂蜜菊花茶", m: null, l: 55, freeTop: false },
-          { name: "鮮榨檸檬綠", m: null, l: 55, freeTop: false }
+        "🖤 匠心職人黑糖 (喝黑糖)": [
+          { name: "手熬黑糖檸檬 (可加話梅)", m: null, l: 50, freeTop: false },
+          { name: "手熬黑糖冬瓜茶 (甜度固定/無咖啡因)", m: null, l: 40, freeTop: false },
+          { name: "黑糖檸檬冬瓜 (甜度固定)", m: null, l: 45, freeTop: false },
+          { name: "黑糖珍珠豆花 (北區限定)", m: 55, l: 65, freeTop: false }
+        ],
+        "🍵 世界茶光譜 (中杯=L大杯 / 大杯=瓶裝)": [
+          { name: "不知春", m: 40, l: 60, freeTop: false },
+          { name: "蜜夏紅", m: 40, l: 60, freeTop: false },
+          { name: "雲霧烏龍", m: 40, l: 60, freeTop: false },
+          { name: "復刻紅茶", m: 35, l: 55, freeTop: false },
+          { name: "木梨茉莉", m: 35, l: 55, freeTop: false },
+          { name: "一包蕎麥-復刻紅茶 (甜度固定)", m: 55, l: 75, freeTop: false },
+          { name: "一包蕎麥-黑糖冬瓜茶 (甜度固定)", m: 55, l: 75, freeTop: false },
+          { name: "焙香蕎麥 (無咖啡因)", m: 50, l: 70, freeTop: false },
+          { name: "山茶花採蜜青茶", m: 60, l: 80, freeTop: false }
+        ],
+        "🍉 島嶼果茶 (多數僅限冷飲)": [
+          { name: "西瓜烏龍 (僅限冷飲)", m: null, l: 70, freeTop: false },
+          { name: "水蜜桃烏龍 (僅限冷飲)", m: null, l: 75, freeTop: false },
+          { name: "多多綠 (僅限冷飲)", m: null, l: 55, freeTop: false },
+          { name: "熟梅冰茶 (僅限冷飲)", m: null, l: 55, freeTop: false },
+          { name: "蜂蜜菊花茶 (甜度固定)", m: null, l: 45, freeTop: false },
+          { name: "蜂蜜菊花茶＋檸檬 (甜度固定)", m: null, l: 50, freeTop: false },
+          { name: "青檸桂花釀粿粿 (僅限冷飲)", m: null, l: 70, freeTop: false },
+          { name: "山茶花採蜜檸檬桂花 (僅限冷飲)", m: null, l: 70, freeTop: false },
+          { name: "百香翡翠-青茶 (僅限冷飲)", m: null, l: 60, freeTop: false },
+          { name: "百香翡翠-綠茶 (僅限冷飲)", m: null, l: 60, freeTop: false },
+          { name: "百香雙響 (僅限冷飲)", m: null, l: 65, freeTop: false }
+        ],
+        "🧋 煮丹私房奶茶": [
+          { name: "珍珠奶茶", m: 45, l: 60, freeTop: false },
+          { name: "煮母奶茶", m: 40, l: 55, freeTop: false },
+          { name: "茉白奶綠", m: 40, l: 55, freeTop: false },
+          { name: "手採烏龍奶", m: 40, l: 55, freeTop: false },
+          { name: "芋珍雙Q奶茶", m: 55, l: 70, freeTop: false },
+          { name: "泰泰鮮奶茶", m: 55, l: 75, freeTop: false },
+          { name: "波波粿粿鮮奶茶", m: 65, l: 75, freeTop: false },
+          { name: "布蕾紅茶拿鐵", m: 75, l: 95, freeTop: false },
+          { name: "十份芋芋鮮奶 (甜度固定)", m: 70, l: 85, freeTop: false },
+          { name: "姍姍紅茶拿鐵", m: 50, l: 65, freeTop: false },
+          { name: "琥珀烏龍拿鐵", m: 50, l: 65, freeTop: false }
         ]
       }
     },

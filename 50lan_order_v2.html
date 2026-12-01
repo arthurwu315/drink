@@ -24,21 +24,24 @@
     button:hover:not(:disabled) { opacity: 0.9; }
     button:disabled { background: #adb5bd !important; cursor: not-allowed; opacity: 0.7; }
     button.secondary { background: #6c757d; }
-    button.copy-btn { background: var(--success); width: auto; padding: 6px 10px; font-size: 12px; }
-    button.del-btn { background: var(--danger); width: auto; padding: 6px 10px; font-size: 12px; margin-left: 4px; }
+    button.copy-btn { background: var(--success); width: auto; padding: 6px 10px; font-size: 12px; white-space: nowrap; }
+    button.del-btn { background: var(--danger); width: auto; padding: 6px 10px; font-size: 12px; white-space: nowrap; }
     button.pdf-btn { background: #0d6efd; width: auto; padding: 8px 14px; font-size: 13px; }
     button.outline-btn { background: #fff; color: var(--primary); border: 1px solid var(--primary); width: auto; padding: 6px 12px; font-size: 12px; }
+    .table-wrap { width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
-    th, td { border-bottom: 1px solid #eee; padding: 10px; text-align: left; }
-    th { background: #f1f3f5; }
-    tfoot td { background: #f8f9fa; font-weight: bold; font-size: 15px; border-top: 2px solid #dee2e6; }
+    th, td { border-bottom: 1px solid #eee; padding: 10px 8px; text-align: left; vertical-align: middle; }
+    th { background: #f1f3f5; white-space: nowrap; }
+    .nowrap { white-space: nowrap; }
+    .action-btns { display: inline-flex; gap: 6px; align-items: center; flex-wrap: nowrap; }
+    tfoot td { background: #f8f9fa; font-weight: bold; font-size: 15px; border-top: 2px solid #dee2e6; white-space: nowrap; }
     .tabs { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; align-items: center; }
     .tab-btn { background: #e9ecef; color: #333; width: auto; padding: 10px 18px; }
     .tab-btn.active { background: var(--primary); color: #fff; }
     .tab-btn.admin-btn { margin-left: auto; background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
     .tab-btn.admin-btn.active { background: #ffc107; color: #000; }
-    .badge { background: #e7f1ff; color: var(--primary); padding: 4px 10px; border-radius: 12px; font-weight: bold; }
-    .badge-total { background: var(--danger); color: #fff; padding: 5px 12px; border-radius: 12px; font-weight: bold; }
+    .badge { display: inline-block; white-space: nowrap; background: #e7f1ff; color: var(--primary); padding: 4px 10px; border-radius: 12px; font-weight: bold; }
+    .badge-total { display: inline-block; white-space: nowrap; background: var(--danger); color: #fff; padding: 5px 12px; border-radius: 12px; font-weight: bold; }
     .notice { font-size: 12px; color: #666; margin-top: 8px; line-height: 1.5; }
     .closed-banner { display: none; background: #fff3cd; color: #856404; border: 1px solid #ffeeba; padding: 12px; border-radius: 8px; margin-bottom: 15px; font-weight: bold; text-align: center; }
     .qr-section { display: flex; gap: 20px; align-items: center; background: #f8f9fa; padding: 16px; border-radius: 10px; border: 2px dashed #005eb8; margin-top: 18px; flex-wrap: wrap; }
@@ -215,22 +218,24 @@
       <h3 style="margin:0;">📋 目前大家點的品項明細</h3>
       <button class="pdf-btn no-print" onclick="downloadDetailPDF()">📄 下載明細與付款碼 PDF (可列印)</button>
     </div>
-    <table>
-      <thead>
-        <tr>
-          <th style="width: 48px;">編號</th>
-          <th>部門 / 姓名</th>
-          <th>品項名稱</th>
-          <th>規格備註</th>
-          <th>單價</th>
-          <th>數量</th>
-          <th>小計</th>
-          <th class="action-col no-print">操作</th>
-        </tr>
-      </thead>
-      <tbody id="detailBody"></tbody>
-      <tfoot id="detailFoot"></tfoot>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 46px;">編號</th>
+            <th style="min-width: 135px;">部門 / 姓名</th>
+            <th style="min-width: 135px;">品項名稱</th>
+            <th>規格備註</th>
+            <th style="width: 58px;">單價</th>
+            <th style="width: 68px;">數量</th>
+            <th style="width: 72px;">小計</th>
+            <th class="action-col no-print" style="width: 145px;">操作</th>
+          </tr>
+        </thead>
+        <tbody id="detailBody"></tbody>
+        <tfoot id="detailFoot"></tfoot>
+      </table>
+    </div>
 
     <!-- 明細底部也直接附上主揪收款 QR Code，印出 PDF 時大家可直接掃描付款 -->
     <div class="qr-section">
@@ -245,13 +250,15 @@
   <!-- 2. 主揪下單合併清單 (含總杯數與金額小計) -->
   <div id="tab-summary" class="card" style="display:none;">
     <h3 style="margin-top:0;">🛒 主揪下單統計（相同品項＋規格已自動合併）</h3>
-    <table>
-      <thead>
-        <tr><th style="width: 48px;">編號</th><th>品項名稱</th><th>規格備註</th><th>總數量</th><th>單價</th><th>小計</th></tr>
-      </thead>
-      <tbody id="summaryBody"></tbody>
-      <tfoot id="summaryFoot"></tfoot>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width: 48px;">編號</th><th>品項名稱</th><th>規格備註</th><th style="width: 82px;">總數量</th><th style="width: 65px;">單價</th><th style="width: 85px;">小計</th></tr>
+        </thead>
+        <tbody id="summaryBody"></tbody>
+        <tfoot id="summaryFoot"></tfoot>
+      </table>
+    </div>
   </div>
 
   <!-- 3. 跨部門分帳計算 & QR Code 付款碼 -->
@@ -284,12 +291,14 @@
       </div>
     </div>
 
-    <table>
-      <thead>
-        <tr><th style="width: 48px;">編號</th><th>部門 / 對象</th><th>總數量</th><th>商品原價</th><th>分攤運費/包裝</th><th>分攤折扣</th><th>應付總金額</th></tr>
-      </thead>
-      <tbody id="splitBody"></tbody>
-    </table>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width: 48px;">編號</th><th>部門 / 對象</th><th style="width: 82px;">總數量</th><th>商品原價</th><th>分攤運費/包裝</th><th>分攤折扣</th><th style="width: 105px;">應付總金額</th></tr>
+        </thead>
+        <tbody id="splitBody"></tbody>
+      </table>
+    </div>
   </div>
 
   <!-- 4. 主揪後台設定 (需驗證密碼才可開啟與儲存) -->
@@ -1526,16 +1535,18 @@
       totalFoodMoney += sub;
       return `
         <tr>
-          <td><b>#${idx + 1}</b></td>
-          <td><b>${escHtml(o.deptName)}</b></td>
+          <td class="nowrap"><b>#${idx + 1}</b></td>
+          <td class="nowrap"><b>${escHtml(o.deptName)}</b></td>
           <td>${escHtml(o.item)}</td>
           <td>${escHtml(o.note) || "-"}</td>
-          <td>$${o.price}</td>
-          <td>${o.qty}</td>
-          <td>$${sub}</td>
-          <td class="action-col no-print">
-            <button class="copy-btn" onclick="followOrder('${escJs(o.item)}', '${escJs(o.note)}', ${o.price})" ${closed ? "disabled" : ""}>+1 跟單</button>
-            <button class="del-btn" onclick="deleteOrder('${escJs(o.id)}', '${escJs(o.deptName)}', '${escJs(o.item)}')">🗑️ 刪除</button>
+          <td class="nowrap">$${o.price}</td>
+          <td class="nowrap">${o.qty}</td>
+          <td class="nowrap">$${sub}</td>
+          <td class="action-col no-print nowrap">
+            <div class="action-btns">
+              <button class="copy-btn" onclick="followOrder('${escJs(o.item)}', '${escJs(o.note)}', ${o.price})" ${closed ? "disabled" : ""}>+1 跟單</button>
+              <button class="del-btn" onclick="deleteOrder('${escJs(o.id)}', '${escJs(o.deptName)}', '${escJs(o.item)}')">🗑️ 刪除</button>
+            </div>
           </td>
         </tr>
       `;

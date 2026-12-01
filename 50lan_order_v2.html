@@ -120,6 +120,43 @@
       .qr-section { page-break-inside: avoid; border: 1px solid #000; background: #fff !important; margin-top: 20px; }
       .qr-section img { width: 160px; height: 160px; border: 1px solid #000; }
     }
+
+    /* v13 multi-store additions; v12 visual tokens intentionally retained. */
+    .vendor-tabs { display:flex; gap:20px; margin:0 0 20px; border-bottom:1px solid var(--border); overflow-x:auto; }
+    .vendor-tab { width:auto; flex:0 0 auto; padding:9px 2px; border:0; border-bottom:2px solid transparent; border-radius:0; background:transparent; color:var(--muted); }
+    .vendor-tab:hover:not(:disabled), .vendor-tab.active { background:transparent; color:var(--primary); border-bottom-color:var(--primary); }
+    .custom-options-host { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:12px; }
+    .custom-option-group { border-top:1px solid var(--border); padding-top:12px; }
+    .store-filter { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+    .filter-chip { width:auto; padding:6px 10px; background:#fff; color:var(--muted); border-color:#d1d5db; font-size:13px; }
+    .filter-chip:hover:not(:disabled), .filter-chip.active { background:var(--primary-soft); color:var(--primary); border-color:var(--primary); }
+    .store-badge { display:inline-block; white-space:nowrap; padding:3px 8px; border-radius:999px; color:var(--primary); background:var(--primary-soft); font-size:12px; font-weight:600; }
+    .vendor-summary + .vendor-summary { border-top:1px solid var(--border); margin-top:22px; padding-top:18px; }
+    .vendor-summary-title { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .vendor-summary-title h4 { margin:0; font-size:15px; }
+    .vendor-summary-title span { color:var(--muted); font-size:13px; }
+    body:not(.multi-store) .vendor-summary-title { display:none; }
+    .fee-editor-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; }
+    .fee-card { border:1px solid var(--border); border-radius:12px; padding:14px; background:#fafafa; }
+    .fee-card > strong { display:block; margin-bottom:10px; }
+    .th-sub { font-size:11px; font-weight:400; color:#9ca3af; }
+    .split-store-total { font-weight:700; font-variant-numeric:tabular-nums; }
+    .split-store-meta { color:var(--muted); font-size:11px; white-space:nowrap; }
+    .vendor-admin-card { border:1px solid var(--border); border-radius:12px; padding:16px; margin-top:14px; background:#fafafa; }
+    .vendor-admin-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+    .vendor-actions { display:flex; flex-wrap:wrap; gap:6px; }
+    .vendor-actions button { min-width:0; }
+    .danger-outline { color:var(--danger) !important; }
+    .va-menu-wrap, .va-options-wrap { margin-top:12px; }
+    .va-options-wrap label { margin-bottom:6px; }
+    @media (max-width:700px) { .vendor-admin-head { align-items:flex-start; flex-direction:column; } .custom-options-host { grid-template-columns:1fr; } }
+    @media print {
+      .vendor-tabs, .store-filter, #storeFeeEditors { display:none !important; }
+      body.multi-store #tab-summary { display:block !important; box-shadow:none; padding:0; border:0; }
+      body.multi-store #tab-detail .table-wrap, body.multi-store #tab-detail > .flex-between { display:none !important; }
+      body.multi-store .vendor-summary { page-break-inside:avoid; margin-bottom:18px; }
+      body.multi-store .vendor-summary-title { display:flex !important; }
+    }
   </style>
 </head>
 <body>
@@ -134,101 +171,65 @@
 
 <div class="container">
   <header class="header">
-    <div>
-      <h1 id="storeTitle">50嵐 (基隆廟口店) 團購點餐系統</h1>
-      <p id="storeDesc">基隆市仁愛區愛四路1號 ｜ 已內建精準中/大杯價差與免費加料邏輯</p>
-    </div>
-    <div class="deadline-box" id="deadlineBox">
-      <div class="status-tag" id="statusTag">正在同步狀態</div>
-      <div class="timer" id="timerText">讀取截止時間中...</div>
-    </div>
+    <div><h1 id="storeTitle">跨店團購點餐系統</h1><p id="storeDesc">飲料與炸物可在同一團分店點餐、一次分帳</p></div>
+    <div class="deadline-box" id="deadlineBox"><div class="status-tag" id="statusTag">正在同步狀態</div><div class="timer" id="timerText">讀取截止時間中...</div></div>
   </header>
 
   <section class="card menu-img-card no-print" id="menuImgCard">
-    <div class="flex-between" style="margin-bottom: 10px;">
-      <h3 style="margin:0;">本次團購菜單</h3>
-      <button class="outline-btn" onclick="toggleMenuImage()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>顯示／隱藏菜單</button>
-    </div>
+    <div class="flex-between" style="margin-bottom:10px;"><h3 style="margin:0;">本次團購菜單</h3><button class="outline-btn" onclick="toggleMenuImage()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>顯示／隱藏菜單</button></div>
     <div id="menuImgWrap"><img id="displayMenuImg" src="" alt="團購菜單圖片" onclick="openImageModal(this.src)" /></div>
   </section>
 
   <section class="card" id="orderFormCard">
     <h3 style="margin-top:0;">我要點餐</h3>
+    <div class="vendor-tabs" id="vendorTabs" aria-label="店家切換"></div>
     <div class="closed-banner" id="closedBanner">本次團購已截止收單，如需加點或修改請直接聯繫主揪。</div>
-
-    <div class="form-section">
-      <div class="section-title">我是誰</div>
-      <div class="grid">
-        <div><label>選擇部門 *</label><select id="deptSelect" required></select></div>
-        <div><label>訂購人姓名 *</label><input type="text" id="userName" placeholder="例：小王" required /></div>
-      </div>
-    </div>
-
+    <div class="form-section"><div class="section-title">我是誰</div><div class="grid"><div><label>選擇部門 *</label><select id="deptSelect" required></select></div><div><label>訂購人姓名 *</label><input type="text" id="userName" placeholder="例：小王" required /></div></div></div>
     <div class="form-section">
       <div class="section-title">點什麼</div>
       <div class="grid">
         <div class="menu-mode-field"><label>系列分類 *</label><select id="categorySelect" onchange="updateDrinkList()"></select></div>
         <div class="menu-mode-field"><label>選擇品項 *</label><select id="drinkSelect" onchange="updateSizeAndPrice()"></select></div>
-        <div class="free-mode-field" style="display:none; grid-column: span 2;"><label>手打品項名稱 *</label><input type="text" id="freeItemInput" placeholder="例：招牌珍奶(大) / 脆皮雞排 / 排骨便當" /></div>
-        <div class="menu-mode-field"><label>容量／規格 *</label><select id="sizeSelect" class="chip-source" onchange="updatePrice()"></select><div class="chip-group" id="sizeChips" aria-label="容量或規格"></div></div>
-        <div><label>甜度</label><select id="sugarSelect" class="chip-source"><option value="微糖">微糖 (3分)</option><option value="半糖">半糖 (5分)</option><option value="少糖">少糖 (7分)</option><option value="正常甜">正常甜</option><option value="一分糖">一分糖</option><option value="無糖">無糖</option><option value="免填">不適用 / 免填</option></select><div class="chip-group" id="sugarChips" aria-label="甜度"></div></div>
-        <div><label>冰塊</label><select id="iceSelect" class="chip-source"><option value="微冰">微冰</option><option value="少冰">少冰</option><option value="正常冰">正常冰</option><option value="去冰">去冰</option><option value="完全去冰">完全去冰</option><option value="常溫">常溫</option><option value="熱飲">熱飲</option><option value="免填">不適用 / 免填</option></select><div class="chip-group" id="iceChips" aria-label="冰塊"></div></div>
-        <div class="menu-mode-field"><label>加料選擇（自動算價）</label><select id="toppingSelect" onchange="updatePrice()"></select></div>
+        <div class="free-mode-field" style="display:none;grid-column:span 2;"><label>手打品項名稱 *</label><input type="text" id="freeItemInput" placeholder="例：招牌珍奶 / 脆皮雞排 / 排骨便當" /></div>
+        <div class="menu-mode-field" id="sizeField"><label>容量／規格 *</label><select id="sizeSelect" class="chip-source" onchange="updatePrice()"></select><div class="chip-group" id="sizeChips" aria-label="容量或規格"></div></div>
+        <div class="drink-option-field"><label>甜度</label><select id="sugarSelect" class="chip-source"><option value="微糖">微糖 (3分)</option><option value="半糖">半糖 (5分)</option><option value="少糖">少糖 (7分)</option><option value="正常甜">正常甜</option><option value="一分糖">一分糖</option><option value="無糖">無糖</option><option value="免填">不適用 / 免填</option></select><div class="chip-group" id="sugarChips" aria-label="甜度"></div></div>
+        <div class="drink-option-field"><label>冰塊</label><select id="iceSelect" class="chip-source"><option value="微冰">微冰</option><option value="少冰">少冰</option><option value="正常冰">正常冰</option><option value="去冰">去冰</option><option value="完全去冰">完全去冰</option><option value="常溫">常溫</option><option value="熱飲">熱飲</option><option value="免填">不適用 / 免填</option></select><div class="chip-group" id="iceChips" aria-label="冰塊"></div></div>
+        <div class="menu-mode-field drink-option-field"><label>加料選擇（自動算價）</label><select id="toppingSelect" onchange="updatePrice()"></select></div>
         <div><label>單價（元）*</label><div class="price-shell display-mode"><span class="price-prefix" aria-hidden="true">$</span><input type="number" id="price" class="price-display" min="0" placeholder="請輸入單價" readonly /></div></div>
         <div><label>杯數／份數</label><input type="number" id="qty" value="1" min="1" /></div>
       </div>
-      <div style="margin-top:12px;"><label>其他客製備註（選填）</label><input type="text" id="extraNote" placeholder="例：茶味重一點 / 不要辣 / 加梅粉" /></div>
+      <div id="customOptionsHost" class="custom-options-host"></div>
+      <div style="margin-top:12px;"><label>其他客製備註（選填）</label><input type="text" id="extraNote" placeholder="例：茶味重一點 / 醬料分開" /></div>
     </div>
-
-    <div class="button-row">
-      <button onclick="submitOrder()" id="submitBtn" disabled>讀取狀態中...</button>
-      <button class="secondary" id="refreshBtn" onclick="loadOrders(true)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>重新整理</button>
-    </div>
+    <div class="button-row"><button onclick="submitOrder()" id="submitBtn" disabled>讀取狀態中...</button><button class="secondary" id="refreshBtn" onclick="loadOrders(true)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>重新整理</button></div>
     <details class="rule-details"><summary>計價說明</summary><div class="notice" id="storeRuleNotice"></div></details>
   </section>
 
-  <nav class="tabs no-print" aria-label="訂單檢視">
-    <button class="tab-btn active" onclick="switchTab('detail', this)">明細</button>
-    <button class="tab-btn" onclick="switchTab('summary', this)">合併下單</button>
-    <button class="tab-btn" onclick="switchTab('split', this)">分帳</button>
-    <button class="tab-btn admin-btn" onclick="unlockAdminTab(this)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>主揪設定</button>
-  </nav>
+  <nav class="tabs no-print" aria-label="訂單檢視"><button class="tab-btn active" onclick="switchTab('detail',this)">明細</button><button class="tab-btn" onclick="switchTab('summary',this)">合併下單</button><button class="tab-btn" onclick="switchTab('split',this)">分帳</button><button class="tab-btn admin-btn" onclick="unlockAdminTab(this)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>主揪設定</button></nav>
 
   <section id="tab-detail" class="card">
-    <div class="flex-between">
-      <h3 style="margin:0;">目前點餐明細</h3>
-      <button class="pdf-btn no-print" onclick="downloadDetailPDF()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5M9 15h6M9 18h6"/></svg>下載 PDF</button>
-    </div>
-    <div class="table-wrap"><table><thead><tr><th style="width:46px;">編號</th><th style="min-width:135px;">訂購人</th><th style="min-width:135px;">品項名稱</th><th>規格備註</th><th style="width:58px; text-align:right;">單價</th><th style="width:68px; text-align:right;">數量</th><th style="width:72px; text-align:right;">小計</th><th class="action-col no-print" style="width:84px;">操作</th></tr></thead><tbody id="detailBody"></tbody><tfoot id="detailFoot"></tfoot></table></div>
-    <div class="qr-section">
-      <img class="qrCodeImg" src="" alt="台北富邦收款 QR Code" />
-      <div><h4 style="margin:0 0 6px; color:var(--text); font-size:16px;">主揪收款資訊</h4><p class="paymentNoteText" style="margin:0; font-size:14px; line-height:1.6; white-space:pre-line; font-weight:600;"></p><button type="button" class="outline-btn qr-copy-btn no-print" onclick="copyPaymentInfo(this)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>複製帳號</button></div>
-    </div>
+    <div class="flex-between"><h3 style="margin:0;">目前點餐明細</h3><button class="pdf-btn no-print" onclick="downloadDetailPDF()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5M9 15h6M9 18h6"/></svg>下載 PDF</button></div>
+    <div class="store-filter no-print" id="detailStoreFilter"></div>
+    <div class="table-wrap"><table><thead id="detailHead"></thead><tbody id="detailBody"></tbody><tfoot id="detailFoot"></tfoot></table></div>
+    <div class="qr-section"><img class="qrCodeImg" src="" alt="收款 QR Code" /><div><h4 style="margin:0 0 6px;color:var(--text);font-size:16px;">主揪收款資訊</h4><p class="paymentNoteText" style="margin:0;font-size:14px;line-height:1.6;white-space:pre-line;font-weight:600;"></p><button type="button" class="outline-btn qr-copy-btn no-print" onclick="copyPaymentInfo()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>複製帳號</button></div></div>
   </section>
 
-  <section id="tab-summary" class="card" style="display:none;">
-    <h3 style="margin-top:0;">主揪下單統計</h3>
-    <div class="table-wrap"><table><thead><tr><th style="width:48px;">編號</th><th>品項名稱</th><th>規格備註</th><th style="width:82px; text-align:right;">總數量</th><th style="width:65px; text-align:right;">單價</th><th style="width:85px; text-align:right;">小計</th></tr></thead><tbody id="summaryBody"></tbody><tfoot id="summaryFoot"></tfoot></table></div>
-  </section>
+  <section id="tab-summary" class="card" style="display:none;"><h3 style="margin-top:0;">主揪下單統計</h3><div id="summarySections"></div></section>
 
   <section id="tab-split" class="card" style="display:none;">
-    <h3 style="margin-top:0;">運費與折扣分攤</h3>
-    <div class="grid" style="margin-bottom:12px;">
-      <div><label>外送費＋包裝費總額</label><input type="number" id="deliveryFee" value="2" min="0" oninput="renderAll()" /></div>
-      <div><label>優惠券折抵</label><input type="number" id="discount" value="0" min="0" oninput="renderAll()" /></div>
-      <div><label>分帳檢視模式</label><select id="splitModeSelect" onchange="renderAll()"><option value="person">依個人明細分帳（部門＋姓名）</option><option value="dept">依部門總額彙總</option></select></div>
-    </div>
-    <div class="qr-section" style="margin-top:0; margin-bottom:16px;"><img class="qrCodeImg" src="" alt="台北富邦收款 QR Code" /><div><h4 style="margin:0 0 6px; color:var(--text); font-size:16px;">主揪收款資訊</h4><p class="paymentNoteText" style="margin:0; font-size:14px; line-height:1.6; white-space:pre-line; font-weight:600;"></p><button type="button" class="outline-btn qr-copy-btn no-print" onclick="copyPaymentInfo(this)"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>複製帳號</button></div></div>
-    <div class="table-wrap"><table><thead><tr><th style="width:48px;">編號</th><th>部門／對象</th><th style="width:82px; text-align:right;">總數量</th><th style="text-align:right;">商品原價</th><th style="text-align:right;">分攤運費／包裝</th><th style="text-align:right;">分攤折扣</th><th style="width:105px; text-align:right;">應付總金額</th></tr></thead><tbody id="splitBody"></tbody></table></div>
+    <h3 style="margin-top:0;">各店費用與跨店分帳</h3><div id="storeFeeEditors" class="fee-editor-grid"></div>
+    <div class="grid" style="margin:12px 0;"><div><label>分帳檢視模式</label><select id="splitModeSelect" onchange="renderAll()"><option value="person">依個人明細分帳（部門＋姓名）</option><option value="dept">依部門總額彙總</option></select></div></div>
+    <div class="notice" style="margin-bottom:12px;">每家店的外送／包裝費只由有點該店的人平均分攤；折扣依該店商品金額比例分配。</div>
+    <div class="qr-section" style="margin-top:0;margin-bottom:16px;"><img class="qrCodeImg" src="" alt="收款 QR Code" /><div><h4 style="margin:0 0 6px;color:var(--text);font-size:16px;">主揪收款資訊</h4><p class="paymentNoteText" style="margin:0;font-size:14px;line-height:1.6;white-space:pre-line;font-weight:600;"></p><button type="button" class="outline-btn qr-copy-btn no-print" onclick="copyPaymentInfo()">複製帳號</button></div></div>
+    <div class="table-wrap"><table><thead id="splitHead"></thead><tbody id="splitBody"></tbody><tfoot id="splitFoot"></tfoot></table></div>
   </section>
 
   <section id="tab-admin" class="card" style="display:none;">
     <h3 style="margin-top:0;">主揪開團設定</h3>
-    <div class="admin-subbox"><h4>店家與時間</h4><div class="grid"><div style="grid-column:span 2;"><label>選擇開團店家／運作模式</label><select id="adminStoreSelect" onchange="loadStoreTemplateToAdmin()"></select></div><div><label>訂單截止時間（留空代表不限時）</label><input type="datetime-local" id="adminDeadline" /></div><div><label>預設外送＋包裝費（元）</label><input type="number" id="adminDeliveryFee" value="2" min="0" /></div><div><label>自訂開團標題名稱</label><input type="text" id="adminTitle" placeholder="例：50嵐（基隆廟口店）團購" /></div><div><label>店家地址與公告說明</label><input type="text" id="adminDesc" placeholder="例：基隆市仁愛區愛四路1號" /></div></div></div>
-    <div class="admin-subbox"><h4>菜單</h4><div class="grid"><div style="grid-column:span 2;"><label>菜單圖片網址</label><input type="text" id="adminMenuImgUrl" placeholder="https://...（留空則不顯示菜單圖）" /></div><div><label>或上傳菜單圖檔（自動壓縮）</label><input type="file" accept="image/*" onchange="handleMenuImgUpload(event)" /></div></div><div class="notice" id="menuImgStatus">上傳圖片會自動壓縮；超高解析度長菜單建議優先使用網路圖片網址。</div><div class="admin-subbox" id="customBuilderBox" style="display:none;"><div class="flex-between" style="margin-bottom:8px;"><h4 style="margin:0;">簡易菜單產生器</h4><button type="button" class="outline-btn" onclick="fillCustomMenuExample()">帶入範例</button></div><label>格式：<b>系列名稱, 品項名稱, 中杯價, 大杯價</b></label><textarea id="adminCustomMenuText" rows="8" oninput="previewCustomMenuCount()" placeholder="原茶系列, 招牌紅茶, 30, 35&#10;原茶系列, 四季青茶, 30, 35&#10;鮮奶系列, 紅茶拿鐵, 55, 65&#10;點心便當, 招牌排骨飯, 110"></textarea><div class="notice" id="customMenuPreviewInfo">目前尚未輸入自建菜單內容</div></div></div>
-    <div class="admin-subbox"><h4>收款</h4><div class="grid"><div><label>收款說明</label><textarea id="adminPayInfo" rows="3"></textarea></div><div><label>臨時更換收款 QR Code</label><input type="text" id="adminQrUrl" placeholder="留空即使用內建 QR Code" style="margin-bottom:6px;" /><input type="file" accept="image/*" onchange="handleQrUpload(event)" /></div></div></div>
+    <div class="admin-subbox"><h4>整團設定</h4><div class="grid"><div><label>團購標題</label><input type="text" id="adminGroupTitle" /></div><div><label>公告說明</label><input type="text" id="adminGroupDesc" /></div><div><label>全團統一截止時間（留空代表不限時）</label><input type="datetime-local" id="adminDeadline" /></div><div><label>收款說明</label><textarea id="adminPayInfo" rows="3"></textarea></div><div><label>收款 QR Code 網址／上傳</label><input type="text" id="adminQrUrl" placeholder="留空即使用內建 QR Code" style="margin-bottom:6px;" /><input type="file" accept="image/*" onchange="handleQrUpload(event)" /></div></div></div>
+    <div class="admin-subbox"><div class="flex-between"><div><h4 style="margin:0;">店家設定</h4><div class="notice">每家店可選飲料／食物／其他；食物預設含辣度、切、調味，也可用文字自訂選項群組。</div></div><button type="button" class="outline-btn" onclick="addVendorAdmin()">新增店家</button></div><div id="vendorAdminList"></div></div>
     <div class="button-row"><button onclick="saveAdminConfig()">儲存並同步設定</button></div>
-    <div class="notice">儲存後會將開團設定寫入 Excel，所有同事重新整理網頁即可看到最新內容。</div>
+    <div class="notice">v13 會將整團設定與每家店設定分列寫入 Excel；請先完成下方說明所列的 Excel／Power Automate 欄位調整。</div>
   </section>
 </div>
 <div class="modal-overlay" id="imgModal" onclick="this.style.display='none'"><img id="modalImg" src="" alt="放大菜單預覽" /></div>
@@ -742,24 +743,44 @@
     }
   };
 
-  // 系統預設設定
-  let appConfig = {
-    storeKey: "50lan_store",
-    title: STORES_DB["50lan_store"].title,
-    desc: STORES_DB["50lan_store"].desc,
+  // v13 multi-store architecture: one group, multiple vendors, one shared deadline.
+  const OPTION_PRESETS = {
+    food: [
+      { id: "spicy", label: "辣度", choices: ["不辣", "小辣", "中辣", "大辣"], multi: false },
+      { id: "cut", label: "切", choices: ["要切", "不切"], multi: false },
+      { id: "season", label: "調味", choices: ["胡椒", "梅粉", "辣粉"], multi: true }
+    ],
+    other: []
+  };
+  const DEFAULT_FOOD_MENU = `炸物, 脆皮雞排, 85
+炸物, 鹽酥雞, 65
+炸物, 甜不辣, 45
+炸物, 米血, 35`;
+  const DEFAULT_OPTION_TEXT = `辣度, 單選, 不辣, 小辣, 中辣, 大辣
+切, 單選, 要切, 不切
+調味, 多選, 胡椒, 梅粉, 辣粉`;
+
+  let groupConfig = {
+    version: 13,
+    title: "跨店團購｜飲料＋炸物",
+    desc: "同一團可向多家店點餐；全團使用同一截止時間",
     deadline: "",
-    deliveryFee: 2,
     payInfo: DEFAULT_PAY_INFO,
     qrUrl: DEFAULT_QR_BASE64,
-    menuImgUrl: "",
-    customMenuText: ""
+    vendors: ["50lan", "chicken"]
   };
-
+  let vendorConfigs = {
+    "50lan": { key: "50lan", name: "50嵐", type: "drink", menuSource: "builtin", storeTemplateKey: "50lan_store", menuText: "", menuImgUrl: "", fee: 2, discount: 0, optionGroups: [] },
+    "chicken": { key: "chicken", name: "雞排炸物", type: "food", menuSource: "custom", storeTemplateKey: "custom_builder", menuText: DEFAULT_FOOD_MENU, menuImgUrl: "", fee: 0, discount: 0, optionGroups: JSON.parse(JSON.stringify(OPTION_PRESETS.food)) }
+  };
   let orders = [];
   let configRowIds = [];
+  let activeVendorKey = "50lan";
+  let detailFilterKey = "all";
   let isAdminUnlocked = false;
   let isInitialLoaded = false;
   let isBusy = false;
+  let optionSelections = {};
 
   function showLoading(title, sub) {
     isBusy = true;
@@ -770,9 +791,8 @@
     const refreshBtn = document.getElementById("refreshBtn");
     if (submitBtn) submitBtn.disabled = true;
     if (refreshBtn) refreshBtn.disabled = true;
-    document.querySelectorAll(".copy-btn, .del-btn").forEach(b => b.disabled = true);
+    document.querySelectorAll(".copy-btn,.del-btn").forEach(b => b.disabled = true);
   }
-
   function hideLoading() {
     isBusy = false;
     document.getElementById("loadingOverlay").style.display = "none";
@@ -780,961 +800,231 @@
     if (refreshBtn) refreshBtn.disabled = false;
     updateCountdown();
   }
-
-  function showToast(msg, bgColor = "#198754") {
+  function showToast(msg, color = "#16803c") {
     const t = document.getElementById("toastMsg");
-    t.innerText = stripDecorativeEmoji(msg);
-    t.style.setProperty("--toast-accent", bgColor);
-    t.style.display = "block";
-    clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => {
-      t.style.display = "none";
-    }, 4000);
+    t.innerText = stripDecorativeEmoji(msg); t.style.setProperty("--toast-accent", color); t.style.display = "block";
+    clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => t.style.display = "none", 4000);
   }
+  function escHtml(s) { return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function escJs(s) { return String(s ?? "").replace(/\\/g,"\\\\").replace(/'/g,"\\'").replace(/"/g,"&quot;").replace(/\n/g," "); }
+  function stripDecorativeEmoji(value) { return String(value ?? "").replace(/[\p{Extended_Pictographic}\uFE0F]/gu,"").replace(/^[\s·｜|—–-]+/,"").replace(/[ \t]{2,}/g," ").trim(); }
+  function slug(value) { const s = String(value || "vendor").trim().toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g,"_").replace(/^_+|_+$/g,""); return s || `vendor_${Date.now()}`; }
+  function vendorKeys() { return (groupConfig.vendors || []).filter(k => vendorConfigs[k]); }
+  function firstVendorKey() { return vendorKeys()[0] || Object.keys(vendorConfigs)[0] || "50lan"; }
+  function getVendor(key = activeVendorKey) { return vendorConfigs[key] || vendorConfigs[firstVendorKey()]; }
+  function isSingleStore() { return vendorKeys().length <= 1; }
+  function clone(value) { return JSON.parse(JSON.stringify(value)); }
 
-  // HTML / JS 字串跳脫小工具，防止備註或品項輸入單引號破壞按鈕
-  function escHtml(s) {
-    return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-  function escJs(s) {
-    return String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;").replace(/\n/g, " ");
-  }
-
-  // v12 presentation helpers: stored values stay untouched; decorative emoji are removed only when displayed.
-  function stripDecorativeEmoji(value) {
-    return String(value ?? "")
-      .replace(/[\p{Extended_Pictographic}\uFE0F]/gu, "")
-      .replace(/^[\s·｜|—–-]+/, "")
-      .replace(/[ \t]{2,}/g, " ")
-      .trim();
-  }
-
-  function renderSelectChips(selectId, chipBoxId) {
-    const select = document.getElementById(selectId);
-    const box = document.getElementById(chipBoxId);
-    if (!select || !box) return;
-    box.innerHTML = "";
-    Array.from(select.options).forEach(option => {
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "chip" + (option.value === select.value ? " active" : "");
-      chip.textContent = option.textContent;
-      chip.setAttribute("aria-pressed", option.value === select.value ? "true" : "false");
-      chip.addEventListener("click", () => {
-        select.value = option.value;
-        select.dispatchEvent(new Event("change", { bubbles: true }));
-        renderSelectChips(selectId, chipBoxId);
-      });
-      box.appendChild(chip);
-    });
-  }
-
-  function renderChoiceChips() {
-    renderSelectChips("sizeSelect", "sizeChips");
-    renderSelectChips("sugarSelect", "sugarChips");
-    renderSelectChips("iceSelect", "iceChips");
-  }
-
-  function formatPersonCell(fullName) {
-    const value = String(fullName || "").trim();
-    const parts = value.split(/\s+/);
-    if (parts.length < 2) return `<div class="person-cell"><strong>${escHtml(value)}</strong></div>`;
-    const name = parts.pop();
-    return `<div class="person-cell"><strong>${escHtml(name)}</strong><span>${escHtml(parts.join(" "))}</span></div>`;
-  }
-
-  async function copyPaymentInfo() {
-    const value = (appConfig.payInfo || DEFAULT_PAY_INFO || "").trim();
-    try {
-      await navigator.clipboard.writeText(value);
-      showToast("收款資訊已複製", "#16803c");
-    } catch (err) {
-      showToast("無法自動複製，請手動選取收款資訊", "#c62828");
-    }
-  }
-
-  // =========================================================================
-  // 【方案 B 解析引擎】把主揪貼上的文字解析成下拉選單結構
-  // 格式支援：系列, 品項, 中杯價, 大杯價（逗號、全形逗號、Tab 皆可）
-  // =========================================================================
   function parseCustomMenuText(rawText) {
-    const menu = {};
-    let count = 0;
-    const lines = String(rawText || "").split(/\r?\n/);
-    for (const rawLine of lines) {
-      const line = rawLine.trim();
-      if (!line) continue;
-      // 支援逗號、全形逗號、Tab 分隔（方便直接從 Excel 複製貼上）
-      const parts = line.split(/[,，\t]+/).map(p => p.trim()).filter(p => p !== "");
-      if (parts.length < 2) continue;
-
+    const menu = {}; let count = 0;
+    for (const rawLine of String(rawText || "").split(/\r?\n/)) {
+      const line = rawLine.trim(); if (!line) continue;
+      const parts = line.split(/[,，\t]+/).map(p => p.trim()).filter(Boolean); if (parts.length < 2) continue;
       let cat = "精選品項", name = "", mPrice = null, lPrice = null;
-      if (parts.length === 2) {
-        // 簡寫：品項, 價格
-        name = parts[0];
-        lPrice = Number(parts[1]) || 0;
-      } else if (parts.length === 3) {
-        // 系列, 品項, 價格 (單一規格)
-        cat = parts[0];
-        name = parts[1];
-        lPrice = Number(parts[2]) || 0;
-      } else {
-        // 系列, 品項, 中杯價, 大杯價
-        cat = parts[0];
-        name = parts[1];
-        const mVal = parts[2];
-        const lVal = parts[3];
-        mPrice = (mVal === "-" || mVal === "0" || isNaN(Number(mVal))) ? null : Number(mVal);
-        lPrice = (lVal === "-" || lVal === "0" || isNaN(Number(lVal))) ? null : Number(lVal);
-        if (mPrice === null && lPrice === null) lPrice = 0;
-      }
-      if (!menu[cat]) menu[cat] = [];
-      menu[cat].push({ name, m: mPrice, l: lPrice, freeTop: false });
-      count++;
+      if (parts.length === 2) { name = parts[0]; lPrice = Number(parts[1]) || 0; }
+      else if (parts.length === 3) { cat = parts[0]; name = parts[1]; lPrice = Number(parts[2]) || 0; }
+      else { cat = parts[0]; name = parts[1]; const m = parts[2], l = parts[3]; mPrice = (m === "-" || m === "0" || isNaN(Number(m))) ? null : Number(m); lPrice = (l === "-" || l === "0" || isNaN(Number(l))) ? null : Number(l); if (mPrice === null && lPrice === null) lPrice = 0; }
+      if (!menu[cat]) menu[cat] = []; menu[cat].push({ name, m: mPrice, l: lPrice, freeTop: false }); count++;
     }
     return { menu, catCount: Object.keys(menu).length, itemCount: count };
   }
-
-  function getActiveMenu() {
-    if (appConfig.storeKey === "custom_builder") {
-      const parsed = parseCustomMenuText(appConfig.customMenuText);
-      if (parsed.itemCount > 0) return parsed.menu;
+  function optionGroupsToText(groups) {
+    return (groups || []).map(g => `${g.label}, ${g.multi ? "多選" : "單選"}, ${(g.choices || []).join(", ")}`).join("\n");
+  }
+  function parseOptionGroupsText(rawText) {
+    const groups = []; let n = 0;
+    for (const raw of String(rawText || "").split(/\r?\n/)) {
+      const parts = raw.split(/[,，\t]+/).map(x => x.trim()).filter(Boolean); if (parts.length < 3) continue;
+      const label = parts[0]; const mode = parts[1]; const choices = parts.slice(2); if (!label || !choices.length) continue;
+      groups.push({ id: `${slug(label)}_${n++}`, label, multi: /多|multi/i.test(mode), choices });
     }
-    const store = STORES_DB[appConfig.storeKey] || STORES_DB["50lan_store"];
-    return store.menu || {};
+    return groups;
+  }
+  function getActiveMenu(vendor = getVendor()) {
+    if (!vendor) return {};
+    if (vendor.menuSource === "builtin") return (STORES_DB[vendor.storeTemplateKey] || STORES_DB["50lan_store"]).menu || {};
+    if (vendor.menuSource === "custom") return parseCustomMenuText(vendor.menuText).menu;
+    return {};
+  }
+  function getRuleText(vendor = getVendor()) {
+    if (vendor.menuSource === "builtin") return (STORES_DB[vendor.storeTemplateKey] || STORES_DB["50lan_store"]).ruleText || "";
+    if (vendor.menuSource === "free") return "自由手打模式：請依店家菜單輸入品項與單價。";
+    return "自建菜單：品項與價格由主揪設定；客製選項依本店設定顯示。";
+  }
+
+  function renderSelectChips(selectId, boxId) {
+    const select = document.getElementById(selectId), box = document.getElementById(boxId); if (!select || !box) return;
+    box.innerHTML = "";
+    Array.from(select.options).forEach(option => { const b = document.createElement("button"); b.type = "button"; b.className = "chip" + (option.value === select.value ? " active" : ""); b.textContent = option.textContent; b.setAttribute("aria-pressed", option.value === select.value ? "true" : "false"); b.onclick = () => { select.value = option.value; select.dispatchEvent(new Event("change",{bubbles:true})); renderSelectChips(selectId,boxId); }; box.appendChild(b); });
+  }
+  function renderChoiceChips() { renderSelectChips("sizeSelect","sizeChips"); renderSelectChips("sugarSelect","sugarChips"); renderSelectChips("iceSelect","iceChips"); }
+  function renderCustomOptions() {
+    const host = document.getElementById("customOptionsHost"), vendor = getVendor(); host.innerHTML = ""; optionSelections = {};
+    const groups = vendor.optionGroups || [];
+    if (!groups.length || vendor.type === "drink") return;
+    groups.forEach((g, gi) => {
+      const id = g.id || `${slug(g.label)}_${gi}`; optionSelections[id] = new Set(g.multi ? [] : ((g.choices || []).slice(0,1)));
+      const block = document.createElement("div"); block.className = "custom-option-group";
+      const label = document.createElement("label"); label.textContent = `${g.label}${g.multi ? "（可複選）" : ""}`; block.appendChild(label);
+      const chips = document.createElement("div"); chips.className = "chip-group";
+      (g.choices || []).forEach(choice => { const b = document.createElement("button"); b.type = "button"; b.className = "chip" + (optionSelections[id].has(choice) ? " active" : ""); b.textContent = choice; b.setAttribute("aria-pressed", optionSelections[id].has(choice)); b.onclick = () => { if (g.multi) { optionSelections[id].has(choice) ? optionSelections[id].delete(choice) : optionSelections[id].add(choice); } else { optionSelections[id] = new Set([choice]); } Array.from(chips.children).forEach(x => { const on = optionSelections[id].has(x.textContent); x.classList.toggle("active",on); x.setAttribute("aria-pressed",on); }); }; chips.appendChild(b); });
+      block.appendChild(chips); host.appendChild(block);
+    });
+  }
+  function selectedOptionsText(vendor = getVendor()) {
+    const parts = []; (vendor.optionGroups || []).forEach((g, gi) => { const id = g.id || `${slug(g.label)}_${gi}`; const values = Array.from(optionSelections[id] || []); if (values.length) parts.push(`${g.label}=${values.join("+")}`); }); return parts.join(" / ");
   }
 
   function initSystem() {
-    const deptSelect = document.getElementById("deptSelect");
-    deptSelect.innerHTML = `<option value="">-- 請選擇部門 --</option>`;
-    ORG_LIST.forEach(org => {
-      const opt = document.createElement("option");
-      opt.value = org.name;
-      opt.innerText = `${org.id}. ${org.name}`;
-      deptSelect.appendChild(opt);
-    });
-
-    const adminStoreSelect = document.getElementById("adminStoreSelect");
-    adminStoreSelect.innerHTML = "";
-    Object.keys(STORES_DB).forEach(k => {
-      const opt = document.createElement("option");
-      opt.value = k;
-      opt.innerText = stripDecorativeEmoji(STORES_DB[k].title);
-      adminStoreSelect.appendChild(opt);
-    });
-
-    renderChoiceChips();
-    applyConfigToUI();
-    loadOrders();
-    setInterval(updateCountdown, 1000);
+    const dept = document.getElementById("deptSelect"); dept.innerHTML = `<option value="">-- 請選擇部門 --</option>`;
+    ORG_LIST.forEach(org => { const o = document.createElement("option"); o.value = org.name; o.textContent = `${org.id}. ${org.name}`; dept.appendChild(o); });
+    renderChoiceChips(); applyConfigToUI(); loadOrders(); setInterval(updateCountdown,1000);
   }
-
   function applyConfigToUI() {
-    if (appConfig.storeKey === "50lan") appConfig.storeKey = "50lan_store";
-    const store = STORES_DB[appConfig.storeKey] || STORES_DB["50lan_store"];
-    const isFreeMode = (appConfig.storeKey === "custom_free");
-
-    const finalTitle = appConfig.title || store.title;
-    document.getElementById("storeTitle").innerText = stripDecorativeEmoji(finalTitle);
-    document.title = stripDecorativeEmoji(finalTitle);
-
-    document.getElementById("storeDesc").innerText = stripDecorativeEmoji(appConfig.desc || store.desc);
-    document.getElementById("deliveryFee").value = appConfig.deliveryFee ?? 2;
-    document.getElementById("storeRuleNotice").innerHTML = stripDecorativeEmoji(store.ruleText || "");
-
-    // 切換「下拉選單模式」vs「自由手打模式」表單顯示
-    document.querySelectorAll(".menu-mode-field").forEach(el => {
-      el.style.display = isFreeMode ? "none" : "block";
-    });
-    document.querySelectorAll(".free-mode-field").forEach(el => {
-      el.style.display = isFreeMode ? "block" : "none";
-    });
-    const priceInput = document.getElementById("price");
-    priceInput.readOnly = !isFreeMode;
-    priceInput.classList.toggle("price-display", !isFreeMode);
-    priceInput.parentElement.classList.toggle("display-mode", !isFreeMode);
-    if (isFreeMode) {
-      priceInput.value = "";
-    }
-
-    // 菜單圖片顯示控制（點擊可放大）
-    const menuImgCard = document.getElementById("menuImgCard");
-    const displayMenuImg = document.getElementById("displayMenuImg");
-    if (appConfig.menuImgUrl && appConfig.menuImgUrl.trim()) {
-      displayMenuImg.src = appConfig.menuImgUrl.trim();
-      menuImgCard.style.display = "block";
-    } else {
-      menuImgCard.style.display = "none";
-    }
-
-    // 收款資訊與 QR Code
-    const finalPayText = appConfig.payInfo || DEFAULT_PAY_INFO;
-    const finalQrSrc = appConfig.qrUrl || DEFAULT_QR_BASE64;
-    document.querySelectorAll(".paymentNoteText").forEach(el => { el.innerText = stripDecorativeEmoji(finalPayText); });
-    document.querySelectorAll(".qrCodeImg").forEach(img => { img.src = finalQrSrc; img.style.display = "block"; });
-
-    // 同步填入主揪後台欄位
-    document.getElementById("adminStoreSelect").value = appConfig.storeKey;
-    document.getElementById("adminTitle").value = appConfig.title || store.title;
-    document.getElementById("adminDesc").value = appConfig.desc || store.desc;
-    document.getElementById("adminDeadline").value = appConfig.deadline || "";
-    document.getElementById("adminDeliveryFee").value = appConfig.deliveryFee ?? 2;
-    document.getElementById("adminPayInfo").value = finalPayText;
-    document.getElementById("adminQrUrl").value = (finalQrSrc === DEFAULT_QR_BASE64) ? "" : finalQrSrc;
-    document.getElementById("adminMenuImgUrl").value = appConfig.menuImgUrl || "";
-    document.getElementById("adminCustomMenuText").value = appConfig.customMenuText || "";
-
-    document.getElementById("customBuilderBox").style.display = (appConfig.storeKey === "custom_builder") ? "block" : "none";
-    previewCustomMenuCount();
-
-    if (!isFreeMode) initMenu();
-    renderChoiceChips();
-    updateCountdown();
+    if (!vendorConfigs[activeVendorKey]) activeVendorKey = firstVendorKey();
+    const single = isSingleStore(), vendor = getVendor();
+    document.body.classList.toggle("multi-store", !single);
+    const title = single ? (groupConfig.title || vendor.name) : (groupConfig.title || "跨店團購點餐系統");
+    document.getElementById("storeTitle").textContent = stripDecorativeEmoji(title); document.title = stripDecorativeEmoji(title);
+    document.getElementById("storeDesc").textContent = stripDecorativeEmoji(groupConfig.desc || (single ? getRuleText(vendor).replace(/<[^>]+>/g,"") : "多店團購"));
+    renderVendorTabs(); applyActiveVendorUI(); applyPaymentUI(); renderFeeEditors(); renderAdminUI(); updateCountdown(); renderAll();
   }
-
-  function toggleMenuImage() {
-    const wrap = document.getElementById("menuImgWrap");
-    wrap.style.display = (wrap.style.display === "none") ? "block" : "none";
+  function renderVendorTabs() {
+    const box = document.getElementById("vendorTabs"), keys = vendorKeys(); box.innerHTML = ""; box.style.display = keys.length > 1 ? "flex" : "none";
+    keys.forEach(k => { const b = document.createElement("button"); b.type = "button"; b.className = "vendor-tab" + (k === activeVendorKey ? " active" : ""); b.textContent = vendorConfigs[k].name; b.onclick = () => switchVendor(k); box.appendChild(b); });
   }
-
-  function openImageModal(src) {
-    if (!src) return;
-    document.getElementById("modalImg").src = src;
-    document.getElementById("imgModal").style.display = "flex";
+  function switchVendor(key) { if (!vendorConfigs[key]) return; activeVendorKey = key; renderVendorTabs(); applyActiveVendorUI(); }
+  function applyActiveVendorUI() {
+    const vendor = getVendor(); if (!vendor) return; const isFree = vendor.menuSource === "free", isDrink = vendor.type === "drink";
+    document.querySelectorAll(".menu-mode-field").forEach(el => el.style.display = isFree ? "none" : "block");
+    document.querySelectorAll(".free-mode-field").forEach(el => el.style.display = isFree ? "block" : "none");
+    document.querySelectorAll(".drink-option-field").forEach(el => el.style.display = (!isFree && isDrink) ? "block" : "none");
+    const price = document.getElementById("price"); price.readOnly = !isFree; price.classList.toggle("price-display",!isFree); price.parentElement.classList.toggle("display-mode",!isFree); if (isFree) price.value = "";
+    const imgCard = document.getElementById("menuImgCard"), img = document.getElementById("displayMenuImg"); if (vendor.menuImgUrl) { img.src = vendor.menuImgUrl; imgCard.style.display = "block"; } else imgCard.style.display = "none";
+    document.getElementById("storeRuleNotice").innerHTML = stripDecorativeEmoji(getRuleText(vendor));
+    if (!isFree) initMenu(); renderCustomOptions(); renderChoiceChips();
   }
+  function applyPaymentUI() { const pay = groupConfig.payInfo || DEFAULT_PAY_INFO, qr = groupConfig.qrUrl || DEFAULT_QR_BASE64; document.querySelectorAll(".paymentNoteText").forEach(el => el.textContent = stripDecorativeEmoji(pay)); document.querySelectorAll(".qrCodeImg").forEach(img => img.src = qr); }
+  async function copyPaymentInfo() { try { await navigator.clipboard.writeText(groupConfig.payInfo || DEFAULT_PAY_INFO); showToast("收款資訊已複製"); } catch { showToast("無法自動複製，請手動選取收款資訊","#c62828"); } }
+  function toggleMenuImage() { const el = document.getElementById("menuImgWrap"); el.style.display = el.style.display === "none" ? "block" : "none"; }
+  function openImageModal(src) { if (!src) return; document.getElementById("modalImg").src = src; document.getElementById("imgModal").style.display = "flex"; }
 
-  function isOrderClosed() {
-    if (!appConfig.deadline) return false;
-    const dl = new Date(appConfig.deadline).getTime();
-    if (isNaN(dl)) return false;
-    return Date.now() >= dl;
-  }
-
+  function isOrderClosed() { if (!groupConfig.deadline) return false; const t = new Date(groupConfig.deadline).getTime(); return !isNaN(t) && Date.now() >= t; }
   function updateCountdown() {
-    const box = document.getElementById("deadlineBox");
-    const tag = document.getElementById("statusTag");
-    const timerText = document.getElementById("timerText");
-    const submitBtn = document.getElementById("submitBtn");
-    const closedBanner = document.getElementById("closedBanner");
-
-    if (!isInitialLoaded) {
-      box.classList.remove("closed");
-      tag.innerText = "正在同步狀態";
-      timerText.innerText = "正在從雲端讀取截止時間";
-      submitBtn.disabled = true;
-      submitBtn.innerText = "讀取狀態中...";
-      return;
-    }
-
-    if (!appConfig.deadline) {
-      box.classList.remove("closed");
-      tag.innerText = "開放中・不限時";
-      timerText.innerText = "截止時間：未設定";
-      if (!isBusy) {
-        submitBtn.disabled = false;
-        submitBtn.innerText = "送出訂單";
-      }
-      closedBanner.style.display = "none";
-      return;
-    }
-
-    const dl = new Date(appConfig.deadline);
-    const diff = dl.getTime() - Date.now();
-    const formattedDL = `${dl.getMonth()+1}/${dl.getDate()} ${String(dl.getHours()).padStart(2,'0')}:${String(dl.getMinutes()).padStart(2,'0')}`;
-
-    if (diff <= 0) {
-      box.classList.add("closed");
-      tag.innerText = "已截止";
-      timerText.innerText = `已於 ${formattedDL} 截止`;
-      submitBtn.disabled = true;
-      submitBtn.innerText = "已截止收單";
-      closedBanner.style.display = "block";
-      document.querySelectorAll(".copy-btn").forEach(b => b.disabled = true);
-    } else {
-      box.classList.remove("closed");
-      const hrs = Math.floor(diff / 3600000);
-      const mins = Math.floor((diff % 3600000) / 60000);
-      const secs = Math.floor((diff % 60000) / 1000);
-      const remaining = `${hrs}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
-      tag.innerText = `開放中・剩 ${remaining}`;
-      timerText.innerText = `截止：${formattedDL}`;
-      if (!isBusy) {
-        submitBtn.disabled = false;
-        submitBtn.innerText = "送出訂單";
-      }
-      closedBanner.style.display = "none";
-    }
+    const box = document.getElementById("deadlineBox"), tag = document.getElementById("statusTag"), timer = document.getElementById("timerText"), btn = document.getElementById("submitBtn"), banner = document.getElementById("closedBanner");
+    if (!isInitialLoaded) { box.classList.remove("closed"); tag.textContent = "正在同步狀態"; timer.textContent = "正在讀取截止時間"; btn.disabled = true; btn.textContent = "讀取狀態中..."; return; }
+    if (!groupConfig.deadline) { box.classList.remove("closed"); tag.textContent = "開放中・不限時"; btn.disabled = isBusy; btn.textContent = "送出訂單"; banner.style.display = "none"; return; }
+    const dl = new Date(groupConfig.deadline), diff = dl.getTime() - Date.now(), formatted = `${dl.getMonth()+1}/${dl.getDate()} ${String(dl.getHours()).padStart(2,"0")}:${String(dl.getMinutes()).padStart(2,"0")}`;
+    if (diff <= 0) { box.classList.add("closed"); tag.textContent = "已截止"; timer.textContent = `已於 ${formatted} 截止`; btn.disabled = true; btn.textContent = "已截止收單"; banner.style.display = "block"; document.querySelectorAll(".copy-btn").forEach(b => b.disabled = true); }
+    else { const h = Math.floor(diff/3600000), m = Math.floor((diff%3600000)/60000), s = Math.floor((diff%60000)/1000); box.classList.remove("closed"); tag.textContent = `開放中・剩 ${h}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`; timer.textContent = `截止：${formatted}`; btn.disabled = isBusy; btn.textContent = "送出訂單"; banner.style.display = "none"; }
   }
 
-  function initMenu() {
-    const activeMenu = getActiveMenu();
-    const catSelect = document.getElementById("categorySelect");
-    catSelect.innerHTML = "";
-    Object.keys(activeMenu).forEach(cat => {
-      const opt = document.createElement("option");
-      opt.value = cat;
-      opt.innerText = cat;
-      catSelect.appendChild(opt);
-    });
-    updateDrinkList();
-  }
-
-  function updateDrinkList() {
-    const activeMenu = getActiveMenu();
-    const cat = document.getElementById("categorySelect").value;
-    const drinkSelect = document.getElementById("drinkSelect");
-    drinkSelect.innerHTML = "";
-    (activeMenu[cat] || []).forEach((d, idx) => {
-      const opt = document.createElement("option");
-      opt.value = idx;
-      let priceLabel = "";
-      if (d.m !== null && d.l !== null) priceLabel = `中$${d.m} / 大$${d.l}`;
-      else if (d.l !== null) priceLabel = `$${d.l}`;
-      else if (d.m !== null) priceLabel = `中$${d.m}`;
-      opt.innerText = `${d.name} (${priceLabel})`;
-      drinkSelect.appendChild(opt);
-    });
-    updateSizeAndPrice();
-  }
-
+  function initMenu() { const menu = getActiveMenu(), cat = document.getElementById("categorySelect"); cat.innerHTML = ""; Object.keys(menu).forEach(name => { const o = document.createElement("option"); o.value = name; o.textContent = name; cat.appendChild(o); }); updateDrinkList(); }
+  function updateDrinkList() { const menu = getActiveMenu(), cat = document.getElementById("categorySelect").value, sel = document.getElementById("drinkSelect"); sel.innerHTML = ""; (menu[cat] || []).forEach((d,i) => { const o = document.createElement("option"); o.value = i; let p = d.m !== null && d.l !== null ? `中$${d.m} / 大$${d.l}` : `$${d.l ?? d.m ?? 0}`; o.textContent = `${d.name} (${p})`; sel.appendChild(o); }); updateSizeAndPrice(); }
   function updateSizeAndPrice() {
-    const store = STORES_DB[appConfig.storeKey] || STORES_DB["50lan_store"];
-    const activeMenu = getActiveMenu();
-    const cat = document.getElementById("categorySelect").value;
-    const idx = document.getElementById("drinkSelect").value;
-    const itemObj = activeMenu[cat] && activeMenu[cat][idx];
-    if (!itemObj) return;
-
-    const sizeSelect = document.getElementById("sizeSelect");
-    const prevSize = sizeSelect.value;
-    sizeSelect.innerHTML = "";
-    if (itemObj.m !== null && itemObj.l !== null) {
-      const optM = document.createElement("option");
-      optM.value = "中杯";
-      optM.innerText = `中杯 ($${itemObj.m})`;
-      sizeSelect.appendChild(optM);
-
-      const optL = document.createElement("option");
-      optL.value = "大杯";
-      optL.innerText = `大杯 ($${itemObj.l} / +$${itemObj.l - itemObj.m})`;
-      sizeSelect.appendChild(optL);
-    } else if (itemObj.l !== null) {
-      const optL = document.createElement("option");
-      optL.value = "標準/大杯";
-      optL.innerText = `標準/大杯 ($${itemObj.l})`;
-      sizeSelect.appendChild(optL);
-    } else if (itemObj.m !== null) {
-      const optM = document.createElement("option");
-      optM.value = "中杯";
-      optM.innerText = `中杯 ($${itemObj.m})`;
-      sizeSelect.appendChild(optM);
-    }
-    if (prevSize && Array.from(sizeSelect.options).some(o => o.value === prevSize)) {
-      sizeSelect.value = prevSize;
-    }
-
-    const toppingSelect = document.getElementById("toppingSelect");
-    const rules = TOPPING_RULES[store.toppingKey] || TOPPING_RULES["general"];
-    toppingSelect.innerHTML = "";
-    rules.forEach((t, tIdx) => {
-      const opt = document.createElement("option");
-      opt.value = tIdx;
-      let actualAddPrice = t.price;
-      if (t.type === "freeable" && itemObj.freeTop) {
-        actualAddPrice = 0;
-        opt.innerText = `${t.name} (免費 $0)`;
-      } else if (t.type === "none") {
-        opt.innerText = t.name;
-      } else {
-        opt.innerText = `${t.name} (+$${actualAddPrice})`;
-      }
-      opt.dataset.addprice = actualAddPrice;
-      opt.dataset.topname = t.name;
-      toppingSelect.appendChild(opt);
-    });
-
-    updatePrice();
-    renderSelectChips("sizeSelect", "sizeChips");
+    const vendor = getVendor(), menu = getActiveMenu(vendor), cat = document.getElementById("categorySelect").value, idx = document.getElementById("drinkSelect").value, item = menu[cat] && menu[cat][idx]; if (!item) { document.getElementById("price").value = ""; return; }
+    const size = document.getElementById("sizeSelect"), previous = size.value; size.innerHTML = "";
+    const addOpt = (value,text) => { const o = document.createElement("option"); o.value = value; o.textContent = text; size.appendChild(o); };
+    if (item.m !== null && item.l !== null) { addOpt("中杯",`中杯 ($${item.m})`); addOpt("大杯",`大杯 ($${item.l} / +$${item.l-item.m})`); }
+    else { const p = item.l ?? item.m ?? 0; addOpt(vendor.type === "drink" ? "標準/大杯" : "標準", `${vendor.type === "drink" ? "標準/大杯" : "標準"} ($${p})`); }
+    if (previous && Array.from(size.options).some(o => o.value === previous)) size.value = previous;
+    const topping = document.getElementById("toppingSelect"); topping.innerHTML = "";
+    if (vendor.type === "drink") { const store = STORES_DB[vendor.storeTemplateKey] || STORES_DB["50lan_store"], rules = TOPPING_RULES[store.toppingKey] || TOPPING_RULES.general; rules.forEach((t,i) => { const o = document.createElement("option"); o.value = i; const add = t.type === "freeable" && item.freeTop ? 0 : t.price; o.dataset.addprice = add; o.dataset.topname = t.name; o.textContent = t.type === "none" ? t.name : `${t.name} (${add === 0 ? "免費 $0" : `+$${add}`})`; topping.appendChild(o); }); }
+    updatePrice(); renderSelectChips("sizeSelect","sizeChips");
   }
+  function updatePrice() { const vendor = getVendor(); if (!vendor || vendor.menuSource === "free") return; const menu = getActiveMenu(vendor), cat = document.getElementById("categorySelect").value, idx = document.getElementById("drinkSelect").value, item = menu[cat] && menu[cat][idx]; if (!item) return; const size = document.getElementById("sizeSelect").value; const base = size === "中杯" && item.m !== null ? item.m : (item.l ?? item.m ?? 0); let add = 0; if (vendor.type === "drink") { const top = document.getElementById("toppingSelect"), opt = top.options[top.selectedIndex]; add = opt ? Number(opt.dataset.addprice || 0) : 0; } document.getElementById("price").value = base + add; }
 
-  function updatePrice() {
-    if (appConfig.storeKey === "custom_free") return;
-    const activeMenu = getActiveMenu();
-    const cat = document.getElementById("categorySelect").value;
-    const idx = document.getElementById("drinkSelect").value;
-    const size = document.getElementById("sizeSelect").value;
-    const itemObj = activeMenu[cat] && activeMenu[cat][idx];
-    if (!itemObj) return;
-
-    const basePrice = (size === "中杯" && itemObj.m !== null) ? itemObj.m : (itemObj.l ?? itemObj.m ?? 0);
-    const topSelect = document.getElementById("toppingSelect");
-    const selectedTopOpt = topSelect.options[topSelect.selectedIndex];
-    const addPrice = selectedTopOpt ? Number(selectedTopOpt.dataset.addprice || 0) : 0;
-
-    document.getElementById("price").value = basePrice + addPrice;
+  function migrateLegacyConfig(parsed) {
+    const key = "main"; const storeKey = parsed.storeKey === "50lan" ? "50lan_store" : (parsed.storeKey || "50lan_store"); const template = STORES_DB[storeKey] || STORES_DB["50lan_store"];
+    groupConfig = { version:13, title:parsed.title || template.title, desc:parsed.desc || template.desc, deadline:parsed.deadline || "", payInfo:parsed.payInfo || DEFAULT_PAY_INFO, qrUrl:parsed.qrUrl || DEFAULT_QR_BASE64, vendors:[key] };
+    vendorConfigs = { [key]: { key, name:stripDecorativeEmoji(parsed.title || template.title).replace(/團購.*$/,""), type:"drink", menuSource:storeKey === "custom_free" ? "free" : (storeKey === "custom_builder" ? "custom" : "builtin"), storeTemplateKey:storeKey, menuText:parsed.customMenuText || "", menuImgUrl:parsed.menuImgUrl || "", fee:Number(parsed.deliveryFee) || 0, discount:0, optionGroups:[] } };
   }
-
-  async function loadOrders(isManualRefresh = false, silentAfterActionMsg = "") {
-    if (isManualRefresh) {
-      showLoading("🔄 正在重新整理清單...", "正在從雲端 Excel 同步最新點餐明細與開團狀態，請稍候...");
-    } else if (!isInitialLoaded) {
-      showLoading("⏳ 正在連線讀取最新團購狀態...", "首次開啟網頁需約 3~5 秒同步開團截止時間與最新菜單，請稍候...");
-    }
-
+  async function loadOrders(manual = false, after = "") {
+    if (manual) showLoading("正在重新整理清單...","正在同步最新點餐明細與開團設定"); else if (!isInitialLoaded) showLoading("正在連線讀取最新團購狀態...","首次開啟需同步設定與點餐明細");
     try {
-      const res = await fetch(GET_URL);
-      const data = await res.json();
-
-      // 1. 檢查是否有主揪同步設定列 (DeptName === "__SYS_CONFIG__")
-      const configRows = data.filter(row => row.DeptName === "__SYS_CONFIG__" && row.Status !== "已刪除");
-      configRowIds = configRows.map(r => String(r.ID || ""));
-      if (configRows.length > 0) {
-        const latestConfigRow = configRows[configRows.length - 1];
-        try {
-          const parsed = JSON.parse(latestConfigRow.Note);
-          appConfig = {
-            ...appConfig,
-            ...parsed,
-            payInfo: parsed.payInfo || DEFAULT_PAY_INFO,
-            qrUrl: parsed.qrUrl || DEFAULT_QR_BASE64
-          };
-        } catch (err) {
-          console.warn("解析系統設定失敗，使用預設設定");
-        }
-      }
-
-      isInitialLoaded = true;
-      applyConfigToUI();
-
-      // 2. 讀取一般點餐紀錄
-      orders = data
-        .filter(row => (row.DeptName || row.Item) && row.DeptName !== "__SYS_CONFIG__" && row.Status !== "已刪除")
-        .map(row => ({
-          id: String(row.ID || ""),
-          deptName: row.DeptName || "",
-          item: row.Item || "",
-          note: row.Note || "",
-          price: Number(row.Price) || 0,
-          qty: Number(row.Qty) || 1
-        }));
-      hideLoading();
-      renderAll();
-
-      if (silentAfterActionMsg) {
-        showToast(silentAfterActionMsg, "#198754");
-      } else if (isManualRefresh) {
-        showToast(`✅ 清單已更新！（目前共 ${orders.length} 筆點餐）`, "#005eb8");
-      }
-    } catch (e) {
-      isInitialLoaded = true;
-      hideLoading();
-      alert("讀取資料失敗，請確認 Power Automate 讀取流程是否已開啟。");
-    }
+      const res = await fetch(GET_URL), data = await res.json(); const configs = data.filter(r => r.DeptName === "__SYS_CONFIG__" && r.Status !== "已刪除"); configRowIds = configs.map(r => String(r.ID || ""));
+      let foundV13 = false, nextGroup = null, nextVendors = {};
+      configs.forEach(row => { try { const p = JSON.parse(row.Note || "{}"); if (p.version === 13 && (row.Item === "CFG_GROUP" || p.kind === "group")) { nextGroup = p; foundV13 = true; } else if (p.version === 13 && (String(row.Item || "").startsWith("CFG_") || p.kind === "vendor")) { const v = p.vendor || p; if (v.key) nextVendors[v.key] = v; foundV13 = true; } } catch {} });
+      if (foundV13 && nextGroup) { groupConfig = { ...groupConfig, ...nextGroup, payInfo:nextGroup.payInfo || DEFAULT_PAY_INFO, qrUrl:nextGroup.qrUrl || DEFAULT_QR_BASE64 }; vendorConfigs = nextVendors; }
+      else if (configs.length) { try { migrateLegacyConfig(JSON.parse(configs[configs.length-1].Note)); } catch {} }
+      if (!vendorKeys().length) groupConfig.vendors = Object.keys(vendorConfigs); activeVendorKey = vendorConfigs[activeVendorKey] ? activeVendorKey : firstVendorKey();
+      const fallback = firstVendorKey(); orders = data.filter(r => (r.DeptName || r.Item) && r.DeptName !== "__SYS_CONFIG__" && r.Status !== "已刪除").map(r => ({ id:String(r.ID || ""), deptName:r.DeptName || "", item:r.Item || "", note:r.Note || "", options:r.Options || "", store:(r.Store || "").trim() || fallback, price:Number(r.Price) || 0, qty:Number(r.Qty) || 1 }));
+      isInitialLoaded = true; applyConfigToUI(); hideLoading(); renderAll(); if (after) showToast(after); else if (manual) showToast(`清單已更新（目前共 ${orders.length} 筆點餐）`,"#005eb8");
+    } catch (e) { isInitialLoaded = true; hideLoading(); alert("讀取資料失敗，請確認 Power Automate 讀取流程與 v13 欄位映射。"); }
   }
 
   async function submitOrder(customData = null) {
-    if (isOrderClosed()) {
-      alert("⛔ 本次團購已超過截止時間，無法再新增訂單！如需加點請聯絡主揪。");
-      return;
-    }
-
-    let payload = customData;
+    if (isOrderClosed()) { alert("本次團購已超過統一截止時間，無法再新增訂單。"); return; }
+    const vendor = getVendor(); let payload = customData;
     if (!payload) {
-      const dept = document.getElementById("deptSelect").value.trim();
-      const uName = document.getElementById("userName").value.trim();
-      if (!dept || !uName) {
-        alert("請先選擇「部門」並填寫「訂購人姓名」！");
-        return;
-      }
-
-      const isFreeMode = (appConfig.storeKey === "custom_free");
-      const sugar = document.getElementById("sugarSelect").value;
-      const ice = document.getElementById("iceSelect").value;
-      const extra = document.getElementById("extraNote").value.trim();
-      const priceVal = Number(document.getElementById("price").value);
-      const qtyVal = Number(document.getElementById("qty").value);
-
-      let itemName = "";
-      let noteParts = [];
-
-      if (isFreeMode) {
-        itemName = document.getElementById("freeItemInput").value.trim();
-        if (!itemName) {
-          alert("請手打輸入「品項名稱」！");
-          return;
-        }
-        if (sugar && sugar !== "免填") noteParts.push(sugar);
-        if (ice && ice !== "免填") noteParts.push(ice);
-        if (extra) noteParts.push(extra);
-      } else {
-        const activeMenu = getActiveMenu();
-        const cat = document.getElementById("categorySelect").value;
-        const idx = document.getElementById("drinkSelect").value;
-        itemName = activeMenu[cat][idx].name;
-        const size = document.getElementById("sizeSelect").value;
-
-        const topSelect = document.getElementById("toppingSelect");
-        const selectedTopOpt = topSelect.options[topSelect.selectedIndex];
-        const topName = selectedTopOpt ? selectedTopOpt.dataset.topname : "不加料";
-        const topAddPrice = selectedTopOpt ? Number(selectedTopOpt.dataset.addprice || 0) : 0;
-        const topLabel = (topName && topName !== "不加料")
-          ? `${topName}${topAddPrice === 0 ? "(免費)" : `(+$${topAddPrice})`}`
-          : "";
-
-        noteParts.push(size);
-        if (sugar && sugar !== "免填") noteParts.push(sugar);
-        if (ice && ice !== "免填") noteParts.push(ice);
-        if (topLabel) noteParts.push(topLabel);
-        if (extra) noteParts.push(extra);
-      }
-
-      if (isNaN(priceVal) || priceVal < 0 || document.getElementById("price").value === "") {
-        alert("請填寫正確的「單價 (元)」！");
-        return;
-      }
-
-      payload = {
-        ID: Date.now().toString(),
-        DeptName: `${dept} ${uName}`,
-        Item: itemName,
-        Note: noteParts.join(" / "),
-        Price: priceVal,
-        Qty: qtyVal
-      };
+      const dept = document.getElementById("deptSelect").value.trim(), name = document.getElementById("userName").value.trim(); if (!dept || !name) { alert("請先選擇部門並填寫訂購人姓名。"); return; }
+      const isFree = vendor.menuSource === "free", price = Number(document.getElementById("price").value), qty = Number(document.getElementById("qty").value); let item = "", notes = [], options = "";
+      if (isFree) { item = document.getElementById("freeItemInput").value.trim(); if (!item) { alert("請輸入品項名稱。"); return; } }
+      else { const menu = getActiveMenu(vendor), cat = document.getElementById("categorySelect").value, idx = document.getElementById("drinkSelect").value, obj = menu[cat] && menu[cat][idx]; if (!obj) { alert("本店尚未設定有效菜單。"); return; } item = obj.name; const size = document.getElementById("sizeSelect").value; if (size) notes.push(size); }
+      if (vendor.type === "drink") { const sugar = document.getElementById("sugarSelect").value, ice = document.getElementById("iceSelect").value; if (sugar && sugar !== "免填") notes.push(sugar); if (ice && ice !== "免填") notes.push(ice); if (!isFree) { const top = document.getElementById("toppingSelect"), opt = top.options[top.selectedIndex]; if (opt && opt.dataset.topname !== "不加料") notes.push(`${opt.dataset.topname}${Number(opt.dataset.addprice || 0) === 0 ? "(免費)" : `(+${opt.dataset.addprice})`}`); } }
+      else { options = selectedOptionsText(vendor); if (options) notes.push(options); }
+      const extra = document.getElementById("extraNote").value.trim(); if (extra) notes.push(extra); if (isNaN(price) || price < 0 || document.getElementById("price").value === "") { alert("請填寫正確單價。"); return; }
+      payload = { ID:Date.now().toString(), DeptName:`${dept} ${name}`, Item:item, Note:notes.join(" / "), Price:price, Qty:qty, Store:vendor.key, Options:options };
     }
-
-    if (!payload.DeptName || !payload.Item || isNaN(payload.Price) || payload.Qty < 1) {
-      alert("請完整填寫部門、姓名、品項與數量！");
-      return;
-    }
-
-    if (isBusy) return;
-    const isFollow = Boolean(customData);
-    showLoading(
-      isFollow ? `➕ 正在為您 +1 跟單【${payload.Item}】...` : `🚀 正在送出訂單【${payload.Item}】...`,
-      `訂購人：${payload.DeptName}｜正在寫入雲端 Excel 並同步最新清單（約需 3 秒），請勿重複點擊或關閉畫面！`
-    );
-
-    try {
-      const res = await fetch(POST_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error("HTTP Error");
-
-      // 先立即加入前端畫面讓使用者馬上看到，並在 3.2 秒後向 Power Automate 同步正式清單
-      orders.push({
-        id: String(payload.ID),
-        deptName: payload.DeptName,
-        item: payload.Item,
-        note: payload.Note,
-        price: Number(payload.Price) || 0,
-        qty: Number(payload.Qty) || 1
-      });
-      renderAll();
-
-      if (!customData) {
-        document.getElementById("extraNote").value = "";
-        document.getElementById("freeItemInput").value = "";
-        document.getElementById("qty").value = 1;
-        if (appConfig.storeKey !== "custom_free") {
-          document.getElementById("toppingSelect").selectedIndex = 0;
-          updatePrice();
-        } else {
-          document.getElementById("price").value = "";
-        }
-      }
-      setTimeout(() => {
-        loadOrders(false, `🎉 已成功送出【${payload.DeptName} - ${payload.Item}】！`);
-      }, 3200);
-    } catch (e) {
-      hideLoading();
-      alert("送出失敗，請檢查 Power Automate 寫入網址與流程狀態。");
-    }
+    payload.Store = payload.Store || firstVendorKey(); payload.Options = payload.Options || ""; if (!payload.DeptName || !payload.Item || isNaN(payload.Price) || Number(payload.Qty) < 1) { alert("請完整填寫部門、姓名、品項與數量。"); return; } if (isBusy) return;
+    showLoading(customData ? `正在跟單【${payload.Item}】...` : `正在送出【${payload.Item}】...`,`訂購人：${payload.DeptName}｜正在寫入雲端 Excel`);
+    try { const res = await fetch(POST_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}); if (!res.ok) throw new Error(); orders.push({ id:String(payload.ID), deptName:payload.DeptName, item:payload.Item, note:payload.Note || "", options:payload.Options || "", store:payload.Store, price:Number(payload.Price)||0, qty:Number(payload.Qty)||1 }); renderAll(); if (!customData) { document.getElementById("extraNote").value = ""; document.getElementById("freeItemInput").value = ""; document.getElementById("qty").value = 1; if (vendor.menuSource === "free") document.getElementById("price").value = ""; else updateSizeAndPrice(); renderCustomOptions(); } setTimeout(() => loadOrders(false,`已成功送出【${payload.DeptName} - ${payload.Item}】`),3200); }
+    catch { hideLoading(); alert("送出失敗，請確認 Power Automate 已加入 Store 與 Options 欄位映射。"); }
   }
+  function followOrder(store,item,note,price,options) { if (isOrderClosed()) { alert("本次團購已截止，無法跟單。"); return; } let dept = document.getElementById("deptSelect").value.trim(), name = document.getElementById("userName").value.trim(), full = dept && name ? `${dept} ${name}` : ""; if (!full) { const p = prompt("請輸入您的「部門 姓名」："); if (!p || !p.trim()) return; full = p.trim(); } submitOrder({ ID:Date.now().toString(), DeptName:full, Item:item, Note:note, Price:price, Qty:1, Store:store, Options:options || "" }); }
+  async function deleteOrder(id,owner,item) { if (!id) { alert("此筆資料缺少 ID，無法從網頁刪除。"); return; } const closed = isOrderClosed(), input = prompt(closed ? `已截止，請輸入主揪密碼以刪除「${owner}」的【${item}】：` : `請輸入完整訂購人、姓名或主揪密碼以刪除【${item}】：`); if (input === null) return; const short = owner.trim().split(/\s+/).pop(), value = input.trim(); if ((closed && value !== ADMIN_PIN) || (!closed && value !== owner.trim() && value !== short && value !== ADMIN_PIN)) { alert("名稱或密碼不符，已取消刪除。"); return; } showLoading(`正在刪除【${owner} - ${item}】...`,"正在更新 Excel 狀態"); try { const res = await fetch(DEL_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ID:String(id)})}); if (!res.ok) throw new Error(); setTimeout(() => loadOrders(false,`已成功刪除【${owner} - ${item}】`),3000); } catch { hideLoading(); alert("刪除失敗，請確認刪除流程。"); } }
 
-  function followOrder(item, note, price) {
-    if (isOrderClosed()) {
-      alert("⛔ 本次團購已截止，無法跟單！");
-      return;
-    }
-    let dept = document.getElementById("deptSelect").value.trim();
-    let uName = document.getElementById("userName").value.trim();
-    let fullDeptName = (dept && uName) ? `${dept} ${uName}` : "";
-
-    if (!fullDeptName) {
-      const promptName = prompt("請先在上方選單選擇部門，或直接在此輸入您的「部門 姓名」（例：資訊部 小王）以跟單：");
-      if (!promptName || !promptName.trim()) return;
-      fullDeptName = promptName.trim();
-    }
-
-    submitOrder({
-      ID: Date.now().toString(),
-      DeptName: fullDeptName,
-      Item: item,
-      Note: note,
-      Price: price,
-      Qty: 1
-    });
-  }
-
-  async function deleteOrder(id, ownerName, itemName) {
-    if (!id) {
-      alert("此筆資料缺少 ID，無法從網頁刪除，請直接從 Excel 移除。");
-      return;
-    }
-    const closed = isOrderClosed();
-    const promptMsg = closed
-      ? `⛔ 目前已過截止時間，僅限主揪可刪除訂單！\n請輸入主揪管理密碼以刪除「${ownerName}」的【${itemName}】：`
-      : `確定要刪除「${ownerName}」的【${itemName}】嗎？\n\n為防止誤刪他人品項，請輸入完整訂購人「${ownerName}」（或只輸入姓名）或主揪密碼：`;
-
-    const input = prompt(promptMsg);
-    if (input === null) return;
-    const trimmedInput = input.trim();
-    const nameParts = ownerName.trim().split(/\s+/);
-    const shortUserName = nameParts[nameParts.length - 1];
-
-    if (closed && trimmedInput !== ADMIN_PIN) {
-      alert("已截止收單，僅主揪密碼可執行刪除！");
-      return;
-    }
-    if (!closed && trimmedInput !== ownerName.trim() && trimmedInput !== shortUserName && trimmedInput !== ADMIN_PIN) {
-      alert("名稱或密碼不符，已取消刪除！");
-      return;
-    }
-
-    showLoading(`🗑️ 正在刪除【${ownerName} - ${itemName}】...`, "正在通知 Power Automate 更新 Excel 狀態，約需 3 秒，請稍候...");
-    try {
-      const res = await fetch(DEL_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ID: String(id) })
-      });
-      if (!res.ok) throw new Error("Delete failed");
-      setTimeout(() => {
-        loadOrders(false, `🗑️ 已成功刪除【${ownerName} - ${itemName}】！`);
-      }, 3000);
-    } catch (e) {
-      hideLoading();
-      alert("刪除失敗，請確認刪除流程是否已開啟且 Excel 已有 Status 欄位。");
-    }
-  }
-
-  function extractDeptOnly(deptNameStr) {
-    const s = (deptNameStr || "").trim();
-    for (const org of ORG_LIST) {
-      if (s.startsWith(org.name)) return org.name;
-    }
-    const parts = s.split(/\s+/);
-    return parts.length > 1 ? parts[0] : s;
-  }
+  function formatPersonCell(value) { const parts = String(value || "").trim().split(/\s+/); if (parts.length < 2) return `<div class="person-cell"><strong>${escHtml(value)}</strong></div>`; const name = parts.pop(); return `<div class="person-cell"><strong>${escHtml(name)}</strong><span>${escHtml(parts.join(" "))}</span></div>`; }
+  function extractDeptOnly(value) { const s = String(value || "").trim(); for (const org of ORG_LIST) if (s.startsWith(org.name)) return org.name; const p = s.split(/\s+/); return p.length > 1 ? p[0] : s; }
+  function setDetailFilter(key) { detailFilterKey = key; renderAll(); }
+  function renderDetailFilters() { const box = document.getElementById("detailStoreFilter"), keys = vendorKeys(); box.innerHTML = ""; box.style.display = keys.length > 1 ? "flex" : "none"; [{key:"all",name:"全部"},...keys.map(k=>({key:k,name:vendorConfigs[k].name}))].forEach(x => { const b = document.createElement("button"); b.type="button"; b.className="filter-chip"+(detailFilterKey===x.key?" active":""); b.textContent=x.name; b.onclick=()=>setDetailFilter(x.key); box.appendChild(b); }); }
+  function renderFeeEditors() { const box = document.getElementById("storeFeeEditors"); if (!box) return; box.innerHTML = vendorKeys().map(k => { const v = vendorConfigs[k]; return `<div class="fee-card"><strong>${escHtml(v.name)}</strong><div class="grid"><div><label>外送＋包裝費</label><input type="number" min="0" value="${Number(v.fee)||0}" oninput="updateVendorCharge('${escJs(k)}','fee',this.value)"></div><div><label>優惠折抵</label><input type="number" min="0" value="${Number(v.discount)||0}" oninput="updateVendorCharge('${escJs(k)}','discount',this.value)"></div></div></div>`; }).join(""); }
+  function updateVendorCharge(key,field,value) { if (vendorConfigs[key]) { vendorConfigs[key][field] = Number(value)||0; renderAll(false); } }
 
   function renderAll() {
-    const closed = isOrderClosed();
-    let totalCups = 0;
-    let totalFoodMoney = 0;
-
-    // 1. 渲染所有人點餐明細
-    const detailBody = document.getElementById("detailBody");
-    detailBody.innerHTML = orders.map((o, idx) => {
-      const sub = o.price * o.qty;
-      totalCups += o.qty;
-      totalFoodMoney += sub;
-      return `
-        <tr>
-          <td class="nowrap"><b>#${idx + 1}</b></td>
-          <td class="nowrap">${formatPersonCell(o.deptName)}</td>
-          <td>${escHtml(o.item)}</td>
-          <td>${escHtml(o.note) || "-"}</td>
-          <td class="nowrap num" style="text-align:right;">$${o.price}</td>
-          <td class="nowrap num" style="text-align:right;">${o.qty}</td>
-          <td class="nowrap num" style="text-align:right;">$${sub}</td>
-          <td class="action-col no-print nowrap">
-            <div class="action-btns">
-              <button class="copy-btn" title="跟單" aria-label="跟單" onclick="followOrder('${escJs(o.item)}', '${escJs(o.note)}', ${o.price})" ${closed ? "disabled" : ""}><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-              <button class="del-btn" title="刪除" aria-label="刪除" onclick="deleteOrder('${escJs(o.id)}', '${escJs(o.deptName)}', '${escJs(o.item)}')"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg></button>
-            </div>
-          </td>
-        </tr>
-      `;
-    }).join("");
-
-    document.getElementById("detailFoot").innerHTML = orders.length ? `
-      <tr>
-        <td colspan="5" style="text-align:right;">點餐明細總計（共 ${orders.length} 筆）</td>
-        <td style="text-align:right;"><span class="total-value">${totalCups} 份</span></td>
-        <td style="text-align:right;"><span class="badge-total">$${totalFoodMoney}</span></td>
-        <td class="action-col no-print"></td>
-      </tr>
-    ` : `<tr><td colspan="8" style="text-align:center; color:#888;">目前尚無點餐紀錄</td></tr>`;
-
-    // 2. 渲染主揪下單合併清單
-    const summaryMap = {};
-    orders.forEach(o => {
-      const key = `${o.item}__${o.note}__${o.price}`;
-      if (!summaryMap[key]) summaryMap[key] = { item: o.item, note: o.note, price: o.price, qty: 0 };
-      summaryMap[key].qty += o.qty;
-    });
-    const summaryList = Object.values(summaryMap);
-    document.getElementById("summaryBody").innerHTML = summaryList.map((s, idx) => `
-      <tr>
-        <td><b>#${idx + 1}</b></td>
-        <td><b>${escHtml(s.item)}</b></td>
-        <td>${escHtml(s.note) || "-"}</td>
-        <td class="num" style="text-align:right;"><span class="badge">${s.qty} 份</span></td>
-        <td class="num" style="text-align:right;">$${s.price}</td>
-        <td class="num" style="text-align:right;">$${s.price * s.qty}</td>
-      </tr>
-    `).join("");
-
-    document.getElementById("summaryFoot").innerHTML = summaryList.length ? `
-      <tr>
-        <td colspan="3" style="text-align:right;">主揪下單總計</td>
-        <td style="text-align:right;"><span class="total-value">${totalCups} 份</span></td>
-        <td style="text-align:right;">-</td>
-        <td style="text-align:right;"><span class="badge-total">$${totalFoodMoney} 元</span></td>
-      </tr>
-    ` : `<tr><td colspan="6" style="text-align:center; color:#888;">目前尚無合併資料</td></tr>`;
-
-    // 3. 渲染跨部門分帳計算
-    const splitMode = document.getElementById("splitModeSelect").value;
-    const groupMap = {};
-    const personSet = new Set();
-
-    orders.forEach(o => {
-      personSet.add(o.deptName);
-      const key = (splitMode === "dept") ? extractDeptOnly(o.deptName) : o.deptName;
-      if (!groupMap[key]) groupMap[key] = { rawMoney: 0, cups: 0, peopleSet: new Set() };
-      groupMap[key].rawMoney += o.price * o.qty;
-      groupMap[key].cups += o.qty;
-      groupMap[key].peopleSet.add(o.deptName);
-    });
-
-    const totalPeopleCount = personSet.size;
-    const fee = Number(document.getElementById("deliveryFee").value) || 0;
-    const disc = Number(document.getElementById("discount").value) || 0;
-    const feePerPerson = totalPeopleCount ? (fee / totalPeopleCount) : 0;
-
-    const groupKeys = Object.keys(groupMap);
-    document.getElementById("splitBody").innerHTML = groupKeys.map((k, idx) => {
-      const g = groupMap[k];
-      const groupFee = feePerPerson * g.peopleSet.size;
-      const groupDisc = totalFoodMoney > 0 ? (g.rawMoney / totalFoodMoney) * disc : 0;
-      const finalPay = Math.round(g.rawMoney + groupFee - groupDisc);
-      const label = (splitMode === "dept") ? `${k} (${g.peopleSet.size}人)` : k;
-      return `
-        <tr>
-          <td><b>#${idx + 1}</b></td>
-          <td><b>${escHtml(label)}</b></td>
-          <td class="num" style="text-align:right;">${g.cups} 份</td>
-          <td class="num" style="text-align:right;">$${g.rawMoney}</td>
-          <td class="num" style="text-align:right;">+$${Math.round(groupFee)}</td>
-          <td class="num" style="text-align:right;">-$${Math.round(groupDisc)}</td>
-          <td class="num" style="text-align:right;"><span class="badge">$${finalPay}</span></td>
-        </tr>
-      `;
-    }).join("");
+    if (!document.getElementById("detailBody")) return; const keys = vendorKeys(), multi = keys.length > 1, closed = isOrderClosed(); renderDetailFilters();
+    document.getElementById("detailHead").innerHTML = `<tr><th>編號</th>${multi?"<th>店家</th>":""}<th>訂購人</th><th>品項名稱</th><th>規格備註</th><th style="text-align:right;">單價</th><th style="text-align:right;">數量</th><th style="text-align:right;">小計</th><th class="action-col no-print">操作</th></tr>`;
+    const visible = detailFilterKey === "all" ? orders : orders.filter(o => o.store === detailFilterKey); let cups=0,money=0;
+    document.getElementById("detailBody").innerHTML = visible.map((o,i) => { const sub=o.price*o.qty; cups+=o.qty; money+=sub; const v=vendorConfigs[o.store] || vendorConfigs[firstVendorKey()]; return `<tr><td><b>#${i+1}</b></td>${multi?`<td><span class="store-badge">${escHtml(v?.name || o.store)}</span></td>`:""}<td>${formatPersonCell(o.deptName)}</td><td>${escHtml(o.item)}</td><td>${escHtml(o.note)||"-"}</td><td class="num" style="text-align:right;">$${o.price}</td><td class="num" style="text-align:right;">${o.qty}</td><td class="num" style="text-align:right;">$${sub}</td><td class="action-col no-print"><div class="action-btns"><button class="copy-btn" title="跟單" onclick="followOrder('${escJs(o.store)}','${escJs(o.item)}','${escJs(o.note)}',${o.price},'${escJs(o.options)}')" ${closed?"disabled":""}><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="del-btn" title="刪除" onclick="deleteOrder('${escJs(o.id)}','${escJs(o.deptName)}','${escJs(o.item)}')"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg></button></div></td></tr>`; }).join("");
+    const span = multi ? 6 : 5; document.getElementById("detailFoot").innerHTML = visible.length ? `<tr><td colspan="${span}" style="text-align:right;">明細總計（${visible.length} 筆）</td><td style="text-align:right;"><span class="total-value">${cups} 份</span></td><td style="text-align:right;"><span class="badge-total">$${money}</span></td><td class="action-col no-print"></td></tr>` : `<tr><td colspan="${multi?9:8}" style="text-align:center;color:#888;">目前尚無點餐紀錄</td></tr>`;
+    renderSummary(); renderSplit();
+  }
+  function renderSummary() { const host = document.getElementById("summarySections"), keys = vendorKeys(); host.innerHTML = keys.map(k => { const v=vendorConfigs[k], map={}; let totalQty=0,total=0; orders.filter(o=>o.store===k).forEach(o=>{ const id=`${o.item}__${o.note}__${o.price}`; if(!map[id]) map[id]={item:o.item,note:o.note,price:o.price,qty:0}; map[id].qty+=o.qty; totalQty+=o.qty; total+=o.price*o.qty; }); const list=Object.values(map); return `<div class="vendor-summary"><div class="vendor-summary-title"><h4>${escHtml(v.name)}</h4><span>${list.length} 種品項</span></div><div class="table-wrap"><table><thead><tr><th>編號</th><th>品項名稱</th><th>規格備註</th><th style="text-align:right;">總數量</th><th style="text-align:right;">單價</th><th style="text-align:right;">小計</th></tr></thead><tbody>${list.map((s,i)=>`<tr><td><b>#${i+1}</b></td><td><b>${escHtml(s.item)}</b></td><td>${escHtml(s.note)||"-"}</td><td style="text-align:right;"><span class="badge">${s.qty} 份</span></td><td style="text-align:right;">$${s.price}</td><td style="text-align:right;">$${s.price*s.qty}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="3" style="text-align:right;">${list.length?"本店下單小計":"本店尚無訂單"}</td><td style="text-align:right;">${totalQty} 份</td><td></td><td style="text-align:right;"><span class="badge-total">$${total}</span></td></tr></tfoot></table></div></div>`; }).join(""); }
+  function renderSplit() {
+    const mode = document.getElementById("splitModeSelect").value, keys = vendorKeys(), groups={}, storeTotals={}, storePeople={}; keys.forEach(k=>{storeTotals[k]=0;storePeople[k]=new Set();});
+    orders.forEach(o=>{ const store=vendorConfigs[o.store]?o.store:firstVendorKey(), groupKey=mode==="dept"?extractDeptOnly(o.deptName):o.deptName; if(!groups[groupKey]) groups[groupKey]={qty:0,raw:{},peopleByStore:{}}; const g=groups[groupKey]; g.qty+=o.qty; g.raw[store]=(g.raw[store]||0)+o.price*o.qty; if(!g.peopleByStore[store]) g.peopleByStore[store]=new Set(); g.peopleByStore[store].add(o.deptName); storeTotals[store]=(storeTotals[store]||0)+o.price*o.qty; if(!storePeople[store]) storePeople[store]=new Set(); storePeople[store].add(o.deptName); });
+    document.getElementById("splitHead").innerHTML=`<tr><th>編號</th><th>部門／對象</th><th style="text-align:right;">總數量</th>${keys.map(k=>`<th style="text-align:right;">${escHtml(vendorConfigs[k].name)}<br><span class="th-sub">含費用／折扣</span></th>`).join("")}<th style="text-align:right;">應付總額</th></tr>`;
+    const rows=Object.keys(groups); let grand=0; document.getElementById("splitBody").innerHTML=rows.map((name,i)=>{ const g=groups[name]; let final=0; const cells=keys.map(k=>{ const raw=g.raw[k]||0, people=g.peopleByStore[k]?.size||0, all=storePeople[k]?.size||0, fee=all?(Number(vendorConfigs[k].fee)||0)/all*people:0, disc=storeTotals[k]?raw/storeTotals[k]*(Number(vendorConfigs[k].discount)||0):0, due=Math.round(raw+fee-disc); final+=due; return `<td style="text-align:right;"><div class="split-store-total">$${due}</div><div class="split-store-meta">$${raw} + ${Math.round(fee)} − ${Math.round(disc)}</div></td>`; }).join(""); grand+=final; const label=mode==="dept"?`${name} (${new Set(Object.values(g.peopleByStore).flatMap(s=>Array.from(s))).size}人)`:name; return `<tr><td><b>#${i+1}</b></td><td><b>${escHtml(label)}</b></td><td style="text-align:right;">${g.qty} 份</td>${cells}<td style="text-align:right;"><span class="badge">$${final}</span></td></tr>`; }).join("");
+    const col=3+keys.length; document.getElementById("splitFoot").innerHTML=rows.length?`<tr><td colspan="${col}" style="text-align:right;">全團應收總額</td><td style="text-align:right;"><span class="badge-total">$${grand}</span></td></tr>`:`<tr><td colspan="${col+1}" style="text-align:center;color:#888;">目前尚無分帳資料</td></tr>`;
   }
 
-  function downloadDetailPDF() {
-    window.print();
+  function downloadDetailPDF() { window.print(); }
+  function switchTab(tab,btn) { document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active")); btn.classList.add("active"); ["detail","summary","split","admin"].forEach(t=>document.getElementById("tab-"+t).style.display=t===tab?"block":"none"); if(tab==="admin") renderAdminUI(); }
+  function unlockAdminTab(btn) { if(!isAdminUnlocked){ const pin=prompt("此為主揪專用設定區，請輸入密碼："); if(pin===null)return; if(pin.trim()!==ADMIN_PIN){alert("密碼錯誤。");return;} isAdminUnlocked=true; btn.innerHTML='<svg class="icon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>主揪設定（已解鎖）';} switchTab("admin",btn); }
+
+  function renderAdminUI() {
+    document.getElementById("adminGroupTitle").value=groupConfig.title||""; document.getElementById("adminGroupDesc").value=groupConfig.desc||""; document.getElementById("adminDeadline").value=groupConfig.deadline||""; document.getElementById("adminPayInfo").value=groupConfig.payInfo||DEFAULT_PAY_INFO; document.getElementById("adminQrUrl").value=(groupConfig.qrUrl&&groupConfig.qrUrl!==DEFAULT_QR_BASE64)?groupConfig.qrUrl:"";
+    const templates=Object.keys(STORES_DB).filter(k=>!k.startsWith("custom_")).map(k=>`<option value="${escHtml(k)}">${escHtml(stripDecorativeEmoji(STORES_DB[k].title))}</option>`).join("");
+    document.getElementById("vendorAdminList").innerHTML=vendorKeys().map((k,i)=>{ const v=vendorConfigs[k], optText=optionGroupsToText(v.optionGroups); return `<div class="vendor-admin-card" data-vendor-index="${i}"><div class="vendor-admin-head"><strong>店家 ${i+1}</strong><div class="vendor-actions"><button type="button" class="outline-btn" onclick="moveVendorAdmin(${i},-1)" ${i===0?"disabled":""}>上移</button><button type="button" class="outline-btn" onclick="moveVendorAdmin(${i},1)" ${i===vendorKeys().length-1?"disabled":""}>下移</button><button type="button" class="outline-btn danger-outline" onclick="removeVendorAdmin(${i})" ${vendorKeys().length===1?"disabled":""}>刪除</button></div></div><div class="grid"><div><label>店家名稱</label><input class="va-name" value="${escHtml(v.name)}"></div><div><label>店家類型</label><select class="va-type" onchange="vendorAdminTypeChanged(${i},this.value)"><option value="drink" ${v.type==="drink"?"selected":""}>飲料</option><option value="food" ${v.type==="food"?"selected":""}>食物／炸物</option><option value="other" ${v.type==="other"?"selected":""}>其他</option></select></div><div><label>菜單來源</label><select class="va-source" onchange="vendorAdminSourceChanged(${i},this.value)"><option value="builtin" ${v.menuSource==="builtin"?"selected":""}>內建飲料店</option><option value="custom" ${v.menuSource==="custom"?"selected":""}>自建菜單</option><option value="free" ${v.menuSource==="free"?"selected":""}>自由手打</option></select></div><div class="va-template-wrap" style="${v.menuSource==="builtin"?"":"display:none;"}"><label>內建店家</label><select class="va-template">${templates}</select></div><div><label>外送＋包裝費</label><input type="number" min="0" class="va-fee" value="${Number(v.fee)||0}"></div><div><label>優惠折抵</label><input type="number" min="0" class="va-discount" value="${Number(v.discount)||0}"></div><div style="grid-column:span 2;"><label>菜單圖片網址</label><input class="va-image" value="${escHtml(v.menuImgUrl||"")}" placeholder="https://..."></div></div><div class="va-menu-wrap" style="${v.menuSource==="custom"?"":"display:none;"}"><label>自建菜單（系列, 品項, 價格；或系列, 品項, 中杯價, 大杯價）</label><textarea class="va-menu" rows="6">${escHtml(v.menuText||"")}</textarea></div><div class="va-options-wrap" style="${v.type!=="drink"?"":"display:none;"}"><div class="flex-between"><label>客製選項（每行：群組名稱, 單選/多選, 選項...）</label><button type="button" class="outline-btn" onclick="fillFoodOptionPreset(${i})">帶入辣度／切／調味</button></div><textarea class="va-options" rows="5">${escHtml(optText)}</textarea></div></div>`; }).join("");
+    vendorKeys().forEach((k,i)=>{ const card=document.querySelector(`[data-vendor-index="${i}"]`); if(card) card.querySelector(".va-template").value=vendorConfigs[k].storeTemplateKey||"50lan_store"; });
   }
+  function readAdminVendorCards() { const oldKeys=vendorKeys(), next={}, order=[]; document.querySelectorAll(".vendor-admin-card").forEach((card,i)=>{ const old=vendorConfigs[oldKeys[i]]||{}, name=card.querySelector(".va-name").value.trim()||`店家${i+1}`; let key=old.key||slug(name); while(next[key]) key=`${key}_${i+1}`; const type=card.querySelector(".va-type").value, source=card.querySelector(".va-source").value, groups=type==="drink"?[]:parseOptionGroupsText(card.querySelector(".va-options").value); next[key]={key,name,type,menuSource:source,storeTemplateKey:card.querySelector(".va-template").value||"50lan_store",menuText:card.querySelector(".va-menu").value.trim(),menuImgUrl:card.querySelector(".va-image").value.trim(),fee:Number(card.querySelector(".va-fee").value)||0,discount:Number(card.querySelector(".va-discount").value)||0,optionGroups:groups}; order.push(key); }); vendorConfigs=next; groupConfig.vendors=order; if(!vendorConfigs[activeVendorKey])activeVendorKey=firstVendorKey(); }
+  function addVendorAdmin() { readAdminVendorCards(); let key=`store_${Date.now()}`; vendorConfigs[key]={key,name:"新店家",type:"food",menuSource:"custom",storeTemplateKey:"custom_builder",menuText:DEFAULT_FOOD_MENU,menuImgUrl:"",fee:0,discount:0,optionGroups:clone(OPTION_PRESETS.food)}; groupConfig.vendors.push(key); renderAdminUI(); }
+  function removeVendorAdmin(i) { if(vendorKeys().length<=1)return; readAdminVendorCards(); const keys=vendorKeys(), key=keys[i]; groupConfig.vendors=keys.filter((_,idx)=>idx!==i); delete vendorConfigs[key]; renderAdminUI(); }
+  function moveVendorAdmin(i,delta) { readAdminVendorCards(); const a=groupConfig.vendors,j=i+delta;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];renderAdminUI(); }
+  function vendorAdminTypeChanged(i,type) { const card=document.querySelector(`[data-vendor-index="${i}"]`); card.querySelector(".va-options-wrap").style.display=type==="drink"?"none":"block"; if(type==="food"&&!card.querySelector(".va-options").value.trim())card.querySelector(".va-options").value=DEFAULT_OPTION_TEXT; }
+  function vendorAdminSourceChanged(i,source) { const card=document.querySelector(`[data-vendor-index="${i}"]`); card.querySelector(".va-template-wrap").style.display=source==="builtin"?"block":"none"; card.querySelector(".va-menu-wrap").style.display=source==="custom"?"block":"none"; }
+  function fillFoodOptionPreset(i) { const card=document.querySelector(`[data-vendor-index="${i}"]`); if(card)card.querySelector(".va-options").value=DEFAULT_OPTION_TEXT; }
 
-  function unlockAdminTab(btn) {
-    if (!isAdminUnlocked) {
-      const pin = prompt("🔒 此為【主揪專用】開團設定區，請輸入主揪密碼：");
-      if (pin === null) return;
-      if (pin.trim() !== ADMIN_PIN) {
-        alert("❌ 密碼錯誤！一般訂購人無法進入設定區。");
-        return;
-      }
-      isAdminUnlocked = true;
-      btn.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>主揪設定（已解鎖）';
-    }
-    switchTab("admin", btn);
-  }
-
-  function loadStoreTemplateToAdmin() {
-    const key = document.getElementById("adminStoreSelect").value;
-    const store = STORES_DB[key];
-    if (store) {
-      document.getElementById("adminTitle").value = stripDecorativeEmoji(store.title);
-      document.getElementById("adminDesc").value = stripDecorativeEmoji(store.desc);
-    }
-    document.getElementById("customBuilderBox").style.display = (key === "custom_builder") ? "block" : "none";
-    previewCustomMenuCount();
-  }
-
-  function fillCustomMenuExample() {
-    document.getElementById("adminCustomMenuText").value =
-`醇茶系列, 招牌紅茶, 30, 35
-醇茶系列, 四季春青茶, 30, 35
-醇茶系列, 炭焙烏龍, 35, 40
-鮮奶系列, 紅茶拿鐵, 55, 65
-鮮奶系列, 珍珠鮮奶茶, 65, 75
-下午茶點心, 招牌脆皮雞排, 85
-下午茶點心, 甜不辣, 45`;
-    previewCustomMenuCount();
-  }
-
-  function previewCustomMenuCount() {
-    const text = document.getElementById("adminCustomMenuText").value;
-    const parsed = parseCustomMenuText(text);
-    const infoEl = document.getElementById("customMenuPreviewInfo");
-    if (parsed.itemCount > 0) {
-      infoEl.innerText = `已成功解析：共 ${parsed.catCount} 個系列、${parsed.itemCount} 個品項（按下方「儲存並同步」後即套用至下拉選單）`;
-    } else {
-      infoEl.innerText = "目前尚未輸入有效菜單列（格式：系列, 品項, 中杯價, 大杯價）";
-    }
-  }
-
-  // 上傳菜單圖片並自動壓縮以符合 Excel 儲存格字數限制 (< 24,000 字元)
-  function handleMenuImgUpload(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      const img = new Image();
-      img.onload = function() {
-        const canvas = document.createElement("canvas");
-        let maxSize = 680;
-        let w = img.width, h = img.height;
-        if (w > h && w > maxSize) { h *= maxSize / w; w = maxSize; }
-        else if (h > maxSize) { w *= maxSize / h; h = maxSize; }
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, w, h);
-
-        let quality = 0.65;
-        let dataUrl = canvas.toDataURL("image/jpeg", quality);
-        while (dataUrl.length > 24000 && quality > 0.25) {
-          quality -= 0.1;
-          dataUrl = canvas.toDataURL("image/jpeg", quality);
-        }
-        if (dataUrl.length > 26000) {
-          alert("⚠️ 這張菜單圖片太大了（超過 Excel 單格字數限制），請改貼「網路圖片網址」或裁剪圖片後再試！");
-          return;
-        }
-        document.getElementById("adminMenuImgUrl").value = dataUrl;
-        document.getElementById("menuImgStatus").innerText = `已壓縮菜單圖片（約 ${dataUrl.length} 字元，符合 Excel 同步限制），請記得點下方儲存。`;
-      };
-      img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function handleQrUpload(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      const img = new Image();
-      img.onload = function() {
-        const canvas = document.createElement("canvas");
-        const maxSize = 220;
-        let w = img.width, h = img.height;
-        if (w > h && w > maxSize) { h *= maxSize / w; w = maxSize; }
-        else if (h > maxSize) { w *= maxSize / h; h = maxSize; }
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, w, h);
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.75);
-        document.getElementById("adminQrUrl").value = dataUrl;
-      };
-      img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-  }
-
+  function handleQrUpload(event) { const file=event.target.files[0]; if(!file)return; const reader=new FileReader(); reader.onload=e=>{ const img=new Image(); img.onload=()=>{ const c=document.createElement("canvas"),max=220; let w=img.width,h=img.height;if(w>h&&w>max){h*=max/w;w=max;}else if(h>max){w*=max/h;h=max;}c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);document.getElementById("adminQrUrl").value=c.toDataURL("image/jpeg",.75);};img.src=e.target.result;};reader.readAsDataURL(file); }
   async function saveAdminConfig() {
-    if (!isAdminUnlocked) {
-      const pin = prompt("請輸入主揪管理密碼以儲存設定：");
-      if (pin !== ADMIN_PIN) {
-        alert("密碼錯誤，已取消操作！");
-        return;
-      }
-      isAdminUnlocked = true;
-    }
-
-    const storeKey = document.getElementById("adminStoreSelect").value;
-    const customQr = document.getElementById("adminQrUrl").value.trim();
-    const menuImgUrl = document.getElementById("adminMenuImgUrl").value.trim();
-    const customMenuText = (storeKey === "custom_builder") ? document.getElementById("adminCustomMenuText").value.trim() : "";
-
-    if (storeKey === "custom_builder" && parseCustomMenuText(customMenuText).itemCount === 0) {
-      alert("您選擇了「主揪自建菜單模式」，請先在上方輸入至少一筆菜單資料！");
-      return;
-    }
-
-    const newConfig = {
-      storeKey: storeKey,
-      title: document.getElementById("adminTitle").value.trim(),
-      desc: document.getElementById("adminDesc").value.trim(),
-      deadline: document.getElementById("adminDeadline").value,
-      deliveryFee: Number(document.getElementById("adminDeliveryFee").value) || 0,
-      payInfo: document.getElementById("adminPayInfo").value.trim() || DEFAULT_PAY_INFO,
-      qrUrl: customQr || "",
-      menuImgUrl: menuImgUrl,
-      customMenuText: customMenuText
-    };
-
-    const noteJson = JSON.stringify(newConfig);
-    if (noteJson.length > 31500) {
-      alert(`⚠️ 設定總長度 (${noteJson.length} 字元) 超過 Excel 單一儲存格 32,767 字元上限！\n建議將「菜單圖片」或「自訂 QR Code」改為貼上網路圖片網址，即可解決。`);
-      return;
-    }
-
-    showLoading("💾 正在儲存並同步主揪開團設定...", "正在將最新店家、菜單與截止時間寫入雲端 Excel，請稍候...");
-    try {
-      for (const oldId of configRowIds) {
-        if (oldId) {
-          fetch(DEL_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ ID: oldId })
-          }).catch(() => {});
-        }
-      }
-
-      const payload = {
-        ID: "CFG_" + Date.now().toString(),
-        DeptName: "__SYS_CONFIG__",
-        Item: "系統開團設定(請勿手動刪除)",
-        Note: noteJson,
-        Price: 0,
-        Qty: 0
-      };
-
-      const res = await fetch(POST_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error("Save config failed");
-
-      appConfig = {
-        ...newConfig,
-        qrUrl: customQr || DEFAULT_QR_BASE64
-      };
-      applyConfigToUI();
-      setTimeout(() => {
-        loadOrders(false, "✅ 開團設定已成功更新並同步至雲端！");
-      }, 3200);
-    } catch (e) {
-      hideLoading();
-      alert("同步設定失敗，請檢查網路或 Power Automate 狀態。");
-    }
-  }
-
-  function switchTab(tab, btn) {
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    ["detail", "summary", "split", "admin"].forEach(t => {
-      document.getElementById("tab-" + t).style.display = (t === tab) ? "block" : "none";
-    });
+    if(!isAdminUnlocked){const pin=prompt("請輸入主揪密碼：");if(pin!==ADMIN_PIN){alert("密碼錯誤。");return;}isAdminUnlocked=true;}
+    readAdminVendorCards(); groupConfig={...groupConfig,version:13,kind:"group",title:document.getElementById("adminGroupTitle").value.trim(),desc:document.getElementById("adminGroupDesc").value.trim(),deadline:document.getElementById("adminDeadline").value,payInfo:document.getElementById("adminPayInfo").value.trim()||DEFAULT_PAY_INFO,qrUrl:document.getElementById("adminQrUrl").value.trim()||"",vendors:groupConfig.vendors};
+    for(const k of vendorKeys()){const v=vendorConfigs[k];if(v.menuSource==="custom"&&parseCustomMenuText(v.menuText).itemCount===0){alert(`店家「${v.name}」選擇自建菜單，但尚無有效品項。`);return;}}
+    const groupJson=JSON.stringify(groupConfig); const vendorJson=vendorKeys().map(k=>JSON.stringify({version:13,kind:"vendor",vendor:vendorConfigs[k]})); if([groupJson,...vendorJson].some(x=>x.length>31500)){alert("某一筆設定超過 Excel 單格 32,767 字元上限，請改用圖片網址或縮短菜單。");return;}
+    showLoading("正在儲存並同步主揪設定...","將整團與各店設定分列寫入 Excel");
+    try { for(const id of configRowIds) if(id) await fetch(DEL_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ID:id})}); const rows=[{ID:`CFG_GROUP_${Date.now()}`,DeptName:"__SYS_CONFIG__",Item:"CFG_GROUP",Note:groupJson,Price:0,Qty:0,Store:"__GROUP__",Options:""},...vendorKeys().map((k,i)=>({ID:`CFG_${k}_${Date.now()+i+1}`,DeptName:"__SYS_CONFIG__",Item:`CFG_${k}`,Note:vendorJson[i],Price:0,Qty:0,Store:k,Options:""}))]; for(const row of rows){const res=await fetch(POST_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(row)});if(!res.ok)throw new Error();} groupConfig.qrUrl=groupConfig.qrUrl||DEFAULT_QR_BASE64; applyConfigToUI(); setTimeout(()=>loadOrders(false,"開團設定已更新並同步至雲端"),3200); }
+    catch {hideLoading();alert("同步設定失敗。請先確認 Excel 與 Power Automate 已加入 Store、Options 欄位。");}
   }
 
   initSystem();

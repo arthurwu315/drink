@@ -121,7 +121,7 @@
       .qr-section img { width: 160px; height: 160px; border: 1px solid #000; }
     }
 
-    /* v13.1 person-centric identity and order cards; v12/v13 visual tokens retained. */
+    /* v13.2 compact person-row layout; v12/v13 visual tokens retained. */
     .identity-bar { border:1px solid var(--border); border-radius:12px; background:#fafafa; padding:14px; margin:0 0 18px; }
     .identity-editor { display:grid; grid-template-columns:minmax(180px,1fr) minmax(180px,1fr) auto; gap:12px; align-items:end; }
     .identity-editor .identity-confirm { width:auto; min-width:112px; }
@@ -132,55 +132,69 @@
     .identity-summary .change-identity { width:auto; padding:7px 10px; background:#fff; color:var(--primary); border-color:#a9cfee; flex:0 0 auto; }
     .identity-bar.is-confirmed .identity-editor { display:none; }
     .identity-bar.is-confirmed .identity-summary { display:flex; }
-    .person-list { display:grid; gap:12px; margin-top:16px; }
-    .person-card { border:1px solid var(--border); border-radius:12px; background:#fff; overflow:hidden; box-shadow:0 1px 2px rgba(15,23,42,.025); break-inside:avoid; }
-    .person-card.is-mine { border-color:#9cc8ec; box-shadow:0 0 0 2px rgba(0,94,184,.07); }
-    .person-card-head { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:14px 16px; background:#fafafa; border-bottom:1px solid var(--border); }
-    .person-card.is-mine .person-card-head { background:var(--primary-soft); }
-    .person-name-row { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
-    .person-name { font-size:16px; font-weight:700; color:var(--text); }
-    .person-dept { color:var(--muted); font-size:13px; margin-top:1px; }
-    .mine-tag { display:inline-flex; align-items:center; padding:2px 7px; border-radius:999px; color:var(--primary); background:#fff; border:1px solid #b9d8f1; font-size:11px; font-weight:700; }
-    .person-total { flex:0 0 auto; text-align:right; font-variant-numeric:tabular-nums; }
-    .person-total span { display:block; color:var(--muted); font-size:11px; font-weight:600; }
-    .person-total strong { display:block; color:var(--text); font-size:20px; line-height:1.25; }
-    .person-items { padding:2px 16px; }
-    .person-item { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:12px; align-items:center; padding:12px 0; }
-    .person-item + .person-item { border-top:1px solid var(--border); }
-    .person-item-main { min-width:0; }
-    .person-item-title { display:flex; align-items:center; flex-wrap:wrap; gap:7px; font-weight:600; color:var(--text); }
-    .person-item-note { color:var(--muted); font-size:13px; margin-top:3px; overflow-wrap:anywhere; }
-    .person-item-amount { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
-    .person-item-amount strong { display:block; }
-    .person-item-amount span { color:var(--muted); font-size:11px; }
-    .item-actions { display:flex; align-items:center; gap:4px; }
-    button.item-action-btn { width:auto; min-width:0; padding:6px 8px; font-size:12px; border-color:transparent; background:transparent; color:var(--muted); }
-    button.item-action-btn:hover:not(:disabled) { background:var(--primary-soft); border-color:#d7e9f8; color:var(--primary); }
-    button.item-action-btn.delete:hover:not(:disabled) { background:#fff2f2; border-color:#f4d4d4; color:var(--danger); }
-    .person-card-foot { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; padding:10px 16px; border-top:1px solid var(--border); background:#fcfcfc; color:var(--muted); font-size:12px; }
-    .person-card-foot strong { color:var(--text); }
+    .person-list { margin-top:16px; }
+    .person-grid-scroll { width:100%; overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:#fff; box-shadow:0 1px 2px rgba(15,23,42,.025); }
+    .person-grid-table { width:100%; margin:0; table-layout:fixed; border-collapse:separate; border-spacing:0; }
+    .person-grid-table th { padding:9px 12px; background:#f8fafc; border-bottom:1px solid var(--border); color:var(--muted); font-size:12px; font-weight:700; letter-spacing:.01em; }
+    .person-grid-table td { padding:9px 12px; vertical-align:top; border-bottom:1px solid var(--border); }
+    .person-grid-table tbody tr:last-child td { border-bottom:0; }
+    .person-grid-table tbody tr.is-mine td { background:var(--primary-soft); }
+    .person-grid-table tbody tr:hover td { background:#f8fbfe; }
+    .person-grid-table tbody tr.is-mine:hover td { background:#e8f3fc; }
+    .person-col { width:155px; }
+    .store-col { width:270px; }
+    .total-col { width:165px; text-align:right; }
+    .person-grid-table th.total-col { text-align:right; }
+    .compact-person-cell { min-width:0; }
+    .person-name-row { display:flex; align-items:center; flex-wrap:wrap; gap:5px; }
+    .person-name { font-size:14px; font-weight:700; color:var(--text); overflow-wrap:anywhere; }
+    .person-dept { color:var(--muted); font-size:12px; margin-top:2px; overflow-wrap:anywhere; }
+    .mine-tag { display:inline-flex; align-items:center; padding:1px 5px; border-radius:999px; color:var(--primary); background:#fff; border:1px solid #b9d8f1; font-size:10px; line-height:1.5; font-weight:700; white-space:nowrap; }
+    .compact-items { display:flex; flex-direction:column; min-width:0; }
+    .compact-item { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:5px; align-items:center; min-width:0; padding:4px 0; }
+    .compact-item + .compact-item { border-top:1px dashed #edf0f3; }
+    .compact-item-copy { min-width:0; line-height:1.35; }
+    .compact-item-name { color:var(--text); font-size:13px; font-weight:600; overflow-wrap:anywhere; }
+    .compact-item-note { color:var(--muted); font-size:11px; overflow-wrap:anywhere; }
+    .compact-item-note::before { content:" · "; color:#9ca3af; }
+    .compact-item-amount { color:var(--text); font-size:12px; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .compact-actions { display:inline-flex; align-items:center; gap:1px; white-space:nowrap; }
+    button.compact-action-btn { width:25px; height:25px; min-width:0; padding:4px; display:inline-grid; place-items:center; border-radius:6px; border-color:transparent; background:transparent; color:#8b95a3; }
+    button.compact-action-btn:hover:not(:disabled) { background:#fff; border-color:#cfe3f4; color:var(--primary); }
+    button.compact-action-btn.delete:hover:not(:disabled) { background:#fff2f2; border-color:#f4d4d4; color:var(--danger); }
+    button.compact-action-btn .icon { width:14px; height:14px; margin:0; }
+    .compact-total { text-align:right; font-variant-numeric:tabular-nums; }
+    .compact-total > strong { display:block; color:var(--text); font-size:18px; line-height:1.25; }
+    .compact-total-meta { color:var(--muted); font-size:10px; line-height:1.45; margin-top:3px; }
+    .compact-split-cell { font-variant-numeric:tabular-nums; }
+    .compact-split-cell strong { display:block; font-size:13px; }
+    .compact-split-cell span { display:block; color:var(--muted); font-size:10px; line-height:1.45; margin-top:2px; }
+    .store-empty { color:#c3c8cf; font-size:12px; }
     .detail-rollup { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px 18px; margin-top:12px; padding:10px 2px 0; color:var(--muted); font-size:13px; }
     .detail-rollup strong { color:var(--text); font-variant-numeric:tabular-nums; }
     .empty-state { padding:28px 16px; text-align:center; color:var(--muted); border:1px dashed #d1d5db; border-radius:12px; background:#fafafa; }
     .legacy-render-targets { display:none !important; }
-    .split-store-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:center; padding:12px 0; }
-    .split-store-row + .split-store-row { border-top:1px solid var(--border); }
-    .split-store-title { font-weight:600; }
-    .split-store-calc { color:var(--muted); font-size:12px; margin-top:2px; }
-    .split-store-due { font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .sr-only { position:absolute !important; width:1px !important; height:1px !important; padding:0 !important; margin:-1px !important; overflow:hidden !important; clip:rect(0,0,0,0) !important; white-space:nowrap !important; border:0 !important; }
     @media (max-width:700px) {
       .identity-editor { grid-template-columns:1fr; }
       .identity-editor .identity-confirm { width:100%; }
-      .person-card-head { align-items:flex-start; }
-      .person-item { grid-template-columns:minmax(0,1fr) auto; gap:8px; }
-      .person-item-amount { grid-column:2; grid-row:1; }
-      .item-actions { grid-column:1 / -1; justify-content:flex-end; }
+      .person-grid-scroll { border-radius:10px; }
+      .person-grid-table th, .person-grid-table td { padding-left:9px; padding-right:9px; }
+      .person-col { width:138px; }
+      .store-col { width:245px; }
+      .total-col { width:150px; }
     }
     @media print {
-      .identity-bar, .item-actions, .detail-rollup { display:none !important; }
-      .person-list { gap:10px; }
-      .person-card, .person-card.is-mine { border:1px solid #777; box-shadow:none; }
-      .person-card-head, .person-card.is-mine .person-card-head { background:#fff !important; border-bottom:1px solid #999; }
+      .identity-bar, .compact-actions, .detail-rollup { display:none !important; }
+      .person-grid-scroll { overflow:visible; border:0; box-shadow:none; }
+      .person-grid-table { min-width:0 !important; table-layout:auto; font-size:10px; }
+      .person-grid-table th, .person-grid-table td { border:1px solid #999; padding:5px 6px; }
+      .person-grid-table tbody tr.is-mine td { background:#fff !important; }
+      .person-col { width:16%; }
+      .store-col { width:auto; }
+      .total-col { width:15%; }
+      .compact-item { grid-template-columns:minmax(0,1fr) auto; }
+      .compact-item-note, .compact-total-meta, .compact-split-cell span { font-size:9px; }
       .mine-tag { border-color:#777; color:#000; }
     }
 
@@ -1114,16 +1128,30 @@
     return {people,storeTotals,storePeople};
   }
   function detailItemHtml(o,closed) {
-    const v=vendorConfigs[o.store]||vendorConfigs[firstVendorKey()], sub=o.price*o.qty;
-    return `<div class="person-item"><div class="person-item-main"><div class="person-item-title"><span class="store-badge">${escHtml(v?.name||o.store)}</span><span>${escHtml(o.item)}</span></div><div class="person-item-note">${escHtml(o.note)||"無客製備註"}</div></div><div class="person-item-amount"><strong>$${sub}</strong><span>$${o.price} × ${o.qty}</span></div><div class="item-actions no-print"><button class="item-action-btn" title="跟單" aria-label="跟單 ${escHtml(o.item)}" onclick="followOrder('${escJs(o.store)}','${escJs(o.item)}','${escJs(o.note)}',${o.price},'${escJs(o.options)}')" ${closed?"disabled":""}>跟單</button><button class="item-action-btn delete" title="刪除" aria-label="刪除 ${escHtml(o.item)}" onclick="deleteOrder('${escJs(o.id)}','${escJs(o.deptName)}','${escJs(o.item)}')">刪除</button></div></div>`;
+    const sub=o.price*o.qty, note=String(o.note||"").trim();
+    return `<div class="compact-item"><div class="compact-item-copy"><span class="compact-item-name">${escHtml(o.item)}</span>${note?`<span class="compact-item-note">${escHtml(note)}</span>`:""}</div><span class="compact-item-amount">$${sub}</span><span class="compact-actions no-print"><button class="compact-action-btn" title="跟單" aria-label="跟單 ${escHtml(o.item)}" onclick="followOrder('${escJs(o.store)}','${escJs(o.item)}','${escJs(o.note)}',${o.price},'${escJs(o.options)}')" ${closed?"disabled":""}><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/><path d="M13.5 11.5v4M11.5 13.5h4"/></svg><span class="sr-only">跟單</span></button><button class="compact-action-btn delete" title="刪除" aria-label="刪除 ${escHtml(o.item)}" onclick="deleteOrder('${escJs(o.id)}','${escJs(o.deptName)}','${escJs(o.item)}')"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M8 10v8M12 10v8M16 10v8M6 7l1 14h10l1-14"/></svg><span class="sr-only">刪除</span></button></span></div>`;
   }
-  function personCardHtml(g,closed) {
-    const p=splitPerson(g.person), fee=Math.round(g.fee), discount=Math.round(g.discount);
-    return `<section class="person-card${g.isMine?" is-mine":""}" data-person="${escHtml(g.person)}"><header class="person-card-head"><div><div class="person-name-row"><span class="person-name">${escHtml(p.name)}</span>${g.isMine?'<span class="mine-tag">我的訂單</span>':""}</div><div class="person-dept">${escHtml(p.dept||"未標示部門")}</div></div><div class="person-total"><span>應付合計</span><strong>$${g.total}</strong></div></header><div class="person-items">${g.items.map(o=>detailItemHtml(o,closed)).join("")}</div><footer class="person-card-foot"><span>${g.items.length} 筆・${g.qty} 份</span><span>商品 <strong>$${g.raw}</strong> ＋ 店家費用分攤 <strong>$${fee}</strong>${discount?` − 優惠 <strong>$${discount}</strong>`:""}</span></footer></section>`;
+  function compactPersonCellHtml(g,labelOverride=null,subLabelOverride=null) {
+    const p=labelOverride===null?splitPerson(g.person):{name:labelOverride,dept:subLabelOverride||""};
+    return `<div class="compact-person-cell"><div class="person-name-row"><span class="person-name">${escHtml(p.name)}</span>${g.isMine?'<span class="mine-tag">我的訂單</span>':""}</div><div class="person-dept">${escHtml(p.dept||"未標示部門")}</div></div>`;
+  }
+  function compactTotalHtml(g) {
+    const fee=Math.round(g.fee||0), discount=Math.round(g.discount||0);
+    return `<div class="compact-total"><strong>$${g.total||0}</strong><div class="compact-total-meta">商品 $${g.raw||0} · 費用 +$${fee}${discount?` · 優惠 −$${discount}`:""}</div></div>`;
+  }
+  function personCardHtml(g,closed,keys=vendorKeys()) {
+    const byStore={}; keys.forEach(k=>byStore[k]=[]); g.items.forEach(o=>{if(!byStore[o.store])byStore[o.store]=[];byStore[o.store].push(o);});
+    const cells=keys.map(k=>`<td>${byStore[k]?.length?`<div class="compact-items">${byStore[k].map(o=>detailItemHtml(o,closed)).join("")}</div>`:'<span class="store-empty">—</span>'}</td>`).join("");
+    return `<tr class="${g.isMine?"is-mine":""}" data-person="${escHtml(g.person)}"><td>${compactPersonCellHtml(g)}</td>${cells}<td class="total-col">${compactTotalHtml(g)}</td></tr>`;
+  }
+  function compactGridShell(keys,rows,firstHeader="人員") {
+    const minWidth=Math.max(640,320+keys.length*270);
+    const storeHeaders=keys.map(k=>`<th scope="col" class="store-col">${escHtml(vendorConfigs[k]?.name||k)}</th>`).join("");
+    return `<div class="person-grid-scroll" role="region" aria-label="${escHtml(firstHeader)}跨店清單" tabindex="0"><table class="person-grid-table" style="min-width:${minWidth}px"><thead><tr><th scope="col" class="person-col">${escHtml(firstHeader)}</th>${storeHeaders}<th scope="col" class="total-col">應付合計</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
   function renderDetailCards() {
-    const host=document.getElementById("detailPeople"), rollup=document.getElementById("detailRollup"), account=buildPersonAccounts(), closed=isOrderClosed();
-    host.innerHTML=account.people.length?account.people.map(g=>personCardHtml(g,closed)).join(""):'<div class="empty-state">目前尚無點餐紀錄</div>';
+    const host=document.getElementById("detailPeople"), rollup=document.getElementById("detailRollup"), account=buildPersonAccounts(), closed=isOrderClosed(), keys=vendorKeys();
+    host.innerHTML=account.people.length?compactGridShell(keys,account.people.map(g=>personCardHtml(g,closed,keys)).join(""),"人員"):'<div class="empty-state">目前尚無點餐紀錄</div>';
     const qty=orders.reduce((n,o)=>n+o.qty,0), raw=orders.reduce((n,o)=>n+o.price*o.qty,0), due=account.people.reduce((n,g)=>n+g.total,0);
     rollup.innerHTML=orders.length?`<span>${account.people.length} 人・${orders.length} 筆・${qty} 份</span><span>商品合計 <strong>$${raw}</strong></span><span>預計應收 <strong>$${due}</strong></span>`:"";
   }
@@ -1141,7 +1169,8 @@
       account.people.forEach(person=>{ const dept=extractDeptOnly(person.person); if(!map.has(dept))map.set(dept,{label:dept,subLabel:"部門彙總",isMine:false,qty:0,raw:0,fee:0,discount:0,total:0,storeBreakdown:{},people:new Set(),peopleByStore:{}}); const g=map.get(dept); g.qty+=person.qty; g.raw+=person.raw; g.people.add(person.person); keys.forEach(k=>{const b=person.storeBreakdown[k];if(!b)return; if(!g.storeBreakdown[k])g.storeBreakdown[k]={raw:0,fee:0,discount:0,due:0}; g.storeBreakdown[k].raw+=b.raw; if(!g.peopleByStore[k])g.peopleByStore[k]=new Set(); g.peopleByStore[k].add(person.person);}); });
       groups=Array.from(map.values()); groups.forEach(g=>{ g.subLabel=`${g.people.size} 人`; keys.forEach(k=>{const b=g.storeBreakdown[k];if(!b)return; const all=account.storePeople[k]?.size||0, people=g.peopleByStore[k]?.size||0; b.fee=all?(Number(vendorConfigs[k].fee)||0)/all*people:0; b.discount=account.storeTotals[k]?b.raw/account.storeTotals[k]*(Number(vendorConfigs[k].discount)||0):0; b.due=Math.round(b.raw+b.fee-b.discount); g.fee+=b.fee; g.discount+=b.discount; g.total+=b.due;}); });
     }
-    host.innerHTML=groups.length?groups.map(g=>{ const p=mode==="person"?splitPerson(g.label):{name:g.label,dept:g.subLabel}; const rows=keys.filter(k=>g.storeBreakdown[k]).map(k=>{const b=g.storeBreakdown[k],v=vendorConfigs[k];return `<div class="split-store-row"><div><div class="split-store-title"><span class="store-badge">${escHtml(v.name)}</span></div><div class="split-store-calc">商品 $${b.raw} ＋ 費用 $${Math.round(b.fee)} − 優惠 $${Math.round(b.discount)}</div></div><div class="split-store-due">$${b.due}</div></div>`;}).join(""); return `<section class="person-card${g.isMine?" is-mine":""}"><header class="person-card-head"><div><div class="person-name-row"><span class="person-name">${escHtml(p.name)}</span>${g.isMine?'<span class="mine-tag">我的訂單</span>':""}</div><div class="person-dept">${escHtml(p.dept||g.subLabel||"")}</div></div><div class="person-total"><span>應付合計</span><strong>$${g.total}</strong></div></header><div class="person-items">${rows}</div><footer class="person-card-foot"><span>${mode==="person"?`${g.qty} 份`:g.subLabel}</span><span>商品 <strong>$${g.raw}</strong> ＋ 店家費用分攤 <strong>$${Math.round(g.fee)}</strong>${Math.round(g.discount)?` − 優惠 <strong>$${Math.round(g.discount)}</strong>`:""}</span></footer></section>`;}).join(""):'<div class="empty-state">目前尚無分帳資料</div>';
+    const rows=groups.map(g=>{ const p=mode==="person"?splitPerson(g.label):{name:g.label,dept:g.subLabel}; const storeCells=keys.map(k=>{const b=g.storeBreakdown[k]; if(!b)return '<td><span class="store-empty">—</span></td>'; return `<td><div class="compact-split-cell"><strong>$${b.due}</strong><span>商品 $${b.raw} · 費用 +$${Math.round(b.fee)}${Math.round(b.discount)?` · 優惠 −$${Math.round(b.discount)}`:""}</span></div></td>`;}).join(""); return `<tr class="${g.isMine?"is-mine":""}"><td>${compactPersonCellHtml(g,p.name,p.dept)}</td>${storeCells}<td class="total-col">${compactTotalHtml(g)}</td></tr>`;}).join("");
+    host.innerHTML=groups.length?compactGridShell(keys,rows,mode==="person"?"人員":"部門"):'<div class="empty-state">目前尚無分帳資料</div>';
     document.getElementById("splitHead").innerHTML=""; document.getElementById("splitBody").innerHTML=""; document.getElementById("splitFoot").innerHTML="";
   }
 

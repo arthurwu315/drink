@@ -261,7 +261,7 @@
     <h3 style="margin-top:0;">我要點餐</h3>
     <div class="identity-bar" id="identityBar">
       <div class="identity-summary" id="identitySummary"><div class="identity-summary-text"><span>目前點餐</span><strong id="identitySummaryValue">尚未設定身分</strong></div><button type="button" class="change-identity" onclick="changeIdentity()">更換</button></div>
-      <div class="identity-editor" id="identityEditor"><div><label>部門 *</label><select id="deptSelect" required onchange="identityInputChanged(true)"></select></div><div><label>姓名 *</label><input type="text" id="userName" placeholder="例：吳翊民" required onblur="identityInputChanged(true)" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmIdentity();}" /></div><button type="button" class="identity-confirm" onclick="confirmIdentity()">確認身分</button></div>
+      <div class="identity-editor" id="identityEditor"><div><label>部門 *</label><select id="deptSelect" required onchange="identityInputChanged(true)"></select></div><div><label>姓名 *</label><input type="text" id="userName" placeholder="例：吳亞瑟" required onblur="identityInputChanged(true)" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmIdentity();}" /></div><button type="button" class="identity-confirm" onclick="confirmIdentity()">確認身分</button></div>
     </div>
     <div class="vendor-tabs" id="vendorTabs" aria-label="店家切換"></div>
     <div class="closed-banner" id="closedBanner">本次團購已截止收單，如需加點或修改請直接聯繫主揪。</div>

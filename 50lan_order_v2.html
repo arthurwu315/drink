@@ -121,6 +121,69 @@
       .qr-section img { width: 160px; height: 160px; border: 1px solid #000; }
     }
 
+    /* v13.1 person-centric identity and order cards; v12/v13 visual tokens retained. */
+    .identity-bar { border:1px solid var(--border); border-radius:12px; background:#fafafa; padding:14px; margin:0 0 18px; }
+    .identity-editor { display:grid; grid-template-columns:minmax(180px,1fr) minmax(180px,1fr) auto; gap:12px; align-items:end; }
+    .identity-editor .identity-confirm { width:auto; min-width:112px; }
+    .identity-summary { display:none; align-items:center; justify-content:space-between; gap:12px; min-height:42px; }
+    .identity-summary-text { min-width:0; }
+    .identity-summary-text span { color:var(--muted); font-size:13px; display:block; }
+    .identity-summary-text strong { display:block; font-size:15px; overflow-wrap:anywhere; }
+    .identity-summary .change-identity { width:auto; padding:7px 10px; background:#fff; color:var(--primary); border-color:#a9cfee; flex:0 0 auto; }
+    .identity-bar.is-confirmed .identity-editor { display:none; }
+    .identity-bar.is-confirmed .identity-summary { display:flex; }
+    .person-list { display:grid; gap:12px; margin-top:16px; }
+    .person-card { border:1px solid var(--border); border-radius:12px; background:#fff; overflow:hidden; box-shadow:0 1px 2px rgba(15,23,42,.025); break-inside:avoid; }
+    .person-card.is-mine { border-color:#9cc8ec; box-shadow:0 0 0 2px rgba(0,94,184,.07); }
+    .person-card-head { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:14px 16px; background:#fafafa; border-bottom:1px solid var(--border); }
+    .person-card.is-mine .person-card-head { background:var(--primary-soft); }
+    .person-name-row { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+    .person-name { font-size:16px; font-weight:700; color:var(--text); }
+    .person-dept { color:var(--muted); font-size:13px; margin-top:1px; }
+    .mine-tag { display:inline-flex; align-items:center; padding:2px 7px; border-radius:999px; color:var(--primary); background:#fff; border:1px solid #b9d8f1; font-size:11px; font-weight:700; }
+    .person-total { flex:0 0 auto; text-align:right; font-variant-numeric:tabular-nums; }
+    .person-total span { display:block; color:var(--muted); font-size:11px; font-weight:600; }
+    .person-total strong { display:block; color:var(--text); font-size:20px; line-height:1.25; }
+    .person-items { padding:2px 16px; }
+    .person-item { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:12px; align-items:center; padding:12px 0; }
+    .person-item + .person-item { border-top:1px solid var(--border); }
+    .person-item-main { min-width:0; }
+    .person-item-title { display:flex; align-items:center; flex-wrap:wrap; gap:7px; font-weight:600; color:var(--text); }
+    .person-item-note { color:var(--muted); font-size:13px; margin-top:3px; overflow-wrap:anywhere; }
+    .person-item-amount { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .person-item-amount strong { display:block; }
+    .person-item-amount span { color:var(--muted); font-size:11px; }
+    .item-actions { display:flex; align-items:center; gap:4px; }
+    button.item-action-btn { width:auto; min-width:0; padding:6px 8px; font-size:12px; border-color:transparent; background:transparent; color:var(--muted); }
+    button.item-action-btn:hover:not(:disabled) { background:var(--primary-soft); border-color:#d7e9f8; color:var(--primary); }
+    button.item-action-btn.delete:hover:not(:disabled) { background:#fff2f2; border-color:#f4d4d4; color:var(--danger); }
+    .person-card-foot { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; padding:10px 16px; border-top:1px solid var(--border); background:#fcfcfc; color:var(--muted); font-size:12px; }
+    .person-card-foot strong { color:var(--text); }
+    .detail-rollup { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px 18px; margin-top:12px; padding:10px 2px 0; color:var(--muted); font-size:13px; }
+    .detail-rollup strong { color:var(--text); font-variant-numeric:tabular-nums; }
+    .empty-state { padding:28px 16px; text-align:center; color:var(--muted); border:1px dashed #d1d5db; border-radius:12px; background:#fafafa; }
+    .legacy-render-targets { display:none !important; }
+    .split-store-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:center; padding:12px 0; }
+    .split-store-row + .split-store-row { border-top:1px solid var(--border); }
+    .split-store-title { font-weight:600; }
+    .split-store-calc { color:var(--muted); font-size:12px; margin-top:2px; }
+    .split-store-due { font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    @media (max-width:700px) {
+      .identity-editor { grid-template-columns:1fr; }
+      .identity-editor .identity-confirm { width:100%; }
+      .person-card-head { align-items:flex-start; }
+      .person-item { grid-template-columns:minmax(0,1fr) auto; gap:8px; }
+      .person-item-amount { grid-column:2; grid-row:1; }
+      .item-actions { grid-column:1 / -1; justify-content:flex-end; }
+    }
+    @media print {
+      .identity-bar, .item-actions, .detail-rollup { display:none !important; }
+      .person-list { gap:10px; }
+      .person-card, .person-card.is-mine { border:1px solid #777; box-shadow:none; }
+      .person-card-head, .person-card.is-mine .person-card-head { background:#fff !important; border-bottom:1px solid #999; }
+      .mine-tag { border-color:#777; color:#000; }
+    }
+
     /* v13 multi-store additions; v12 visual tokens intentionally retained. */
     .vendor-tabs { display:flex; gap:20px; margin:0 0 20px; border-bottom:1px solid var(--border); overflow-x:auto; }
     .vendor-tab { width:auto; flex:0 0 auto; padding:9px 2px; border:0; border-bottom:2px solid transparent; border-radius:0; background:transparent; color:var(--muted); }
@@ -153,7 +216,7 @@
     @media print {
       .vendor-tabs, .store-filter, #storeFeeEditors { display:none !important; }
       body.multi-store #tab-summary { display:block !important; box-shadow:none; padding:0; border:0; }
-      body.multi-store #tab-detail .table-wrap, body.multi-store #tab-detail > .flex-between { display:none !important; }
+      body.multi-store #tab-detail .table-wrap, body.multi-store #tab-detail > .flex-between, body.multi-store #detailPeople, body.multi-store #detailRollup { display:none !important; }
       body.multi-store .vendor-summary { page-break-inside:avoid; margin-bottom:18px; }
       body.multi-store .vendor-summary-title { display:flex !important; }
     }
@@ -182,9 +245,12 @@
 
   <section class="card" id="orderFormCard">
     <h3 style="margin-top:0;">我要點餐</h3>
+    <div class="identity-bar" id="identityBar">
+      <div class="identity-summary" id="identitySummary"><div class="identity-summary-text"><span>目前點餐</span><strong id="identitySummaryValue">尚未設定身分</strong></div><button type="button" class="change-identity" onclick="changeIdentity()">更換</button></div>
+      <div class="identity-editor" id="identityEditor"><div><label>部門 *</label><select id="deptSelect" required onchange="identityInputChanged(true)"></select></div><div><label>姓名 *</label><input type="text" id="userName" placeholder="例：吳翊民" required onblur="identityInputChanged(true)" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmIdentity();}" /></div><button type="button" class="identity-confirm" onclick="confirmIdentity()">確認身分</button></div>
+    </div>
     <div class="vendor-tabs" id="vendorTabs" aria-label="店家切換"></div>
     <div class="closed-banner" id="closedBanner">本次團購已截止收單，如需加點或修改請直接聯繫主揪。</div>
-    <div class="form-section"><div class="section-title">我是誰</div><div class="grid"><div><label>選擇部門 *</label><select id="deptSelect" required></select></div><div><label>訂購人姓名 *</label><input type="text" id="userName" placeholder="例：小王" required /></div></div></div>
     <div class="form-section">
       <div class="section-title">點什麼</div>
       <div class="grid">
@@ -209,8 +275,10 @@
 
   <section id="tab-detail" class="card">
     <div class="flex-between"><h3 style="margin:0;">目前點餐明細</h3><button class="pdf-btn no-print" onclick="downloadDetailPDF()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5M9 15h6M9 18h6"/></svg>下載 PDF</button></div>
-    <div class="store-filter no-print" id="detailStoreFilter"></div>
-    <div class="table-wrap"><table><thead id="detailHead"></thead><tbody id="detailBody"></tbody><tfoot id="detailFoot"></tfoot></table></div>
+    <div class="store-filter no-print" id="detailStoreFilter" style="display:none;"></div>
+    <div id="detailPeople" class="person-list"></div>
+    <div id="detailRollup" class="detail-rollup"></div>
+    <div class="legacy-render-targets" aria-hidden="true"><table><thead id="detailHead"></thead><tbody id="detailBody"></tbody><tfoot id="detailFoot"></tfoot></table></div>
     <div class="qr-section"><img class="qrCodeImg" src="" alt="收款 QR Code" /><div><h4 style="margin:0 0 6px;color:var(--text);font-size:16px;">主揪收款資訊</h4><p class="paymentNoteText" style="margin:0;font-size:14px;line-height:1.6;white-space:pre-line;font-weight:600;"></p><button type="button" class="outline-btn qr-copy-btn no-print" onclick="copyPaymentInfo()"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>複製帳號</button></div></div>
   </section>
 
@@ -221,7 +289,8 @@
     <div class="grid" style="margin:12px 0;"><div><label>分帳檢視模式</label><select id="splitModeSelect" onchange="renderAll()"><option value="person">依個人明細分帳（部門＋姓名）</option><option value="dept">依部門總額彙總</option></select></div></div>
     <div class="notice" style="margin-bottom:12px;">每家店的外送／包裝費只由有點該店的人平均分攤；折扣依該店商品金額比例分配。</div>
     <div class="qr-section" style="margin-top:0;margin-bottom:16px;"><img class="qrCodeImg" src="" alt="收款 QR Code" /><div><h4 style="margin:0 0 6px;color:var(--text);font-size:16px;">主揪收款資訊</h4><p class="paymentNoteText" style="margin:0;font-size:14px;line-height:1.6;white-space:pre-line;font-weight:600;"></p><button type="button" class="outline-btn qr-copy-btn no-print" onclick="copyPaymentInfo()">複製帳號</button></div></div>
-    <div class="table-wrap"><table><thead id="splitHead"></thead><tbody id="splitBody"></tbody><tfoot id="splitFoot"></tfoot></table></div>
+    <div id="splitPeople" class="person-list"></div>
+    <div class="legacy-render-targets" aria-hidden="true"><table><thead id="splitHead"></thead><tbody id="splitBody"></tbody><tfoot id="splitFoot"></tfoot></table></div>
   </section>
 
   <section id="tab-admin" class="card" style="display:none;">
@@ -781,6 +850,7 @@
   let isInitialLoaded = false;
   let isBusy = false;
   let optionSelections = {};
+  const IDENTITY_STORAGE_KEY = "groupOrderIdentityV13_1";
 
   function showLoading(title, sub) {
     isBusy = true;
@@ -875,10 +945,55 @@
     const parts = []; (vendor.optionGroups || []).forEach((g, gi) => { const id = g.id || `${slug(g.label)}_${gi}`; const values = Array.from(optionSelections[id] || []); if (values.length) parts.push(`${g.label}=${values.join("+")}`); }); return parts.join(" / ");
   }
 
+  function normalizePerson(value) { return String(value || "").trim().replace(/\s+/g," "); }
+  function currentIdentity() {
+    const dept = document.getElementById("deptSelect")?.value.trim() || "";
+    const name = document.getElementById("userName")?.value.trim() || "";
+    return { dept, name, full:normalizePerson(dept && name ? `${dept} ${name}` : "") };
+  }
+  function syncIdentityBar(forceEdit = false) {
+    const identity = currentIdentity(), bar = document.getElementById("identityBar"), value = document.getElementById("identitySummaryValue");
+    const confirmed = !forceEdit && !!identity.dept && !!identity.name;
+    bar.classList.toggle("is-confirmed", confirmed);
+    value.textContent = confirmed ? `${identity.dept} ${identity.name}` : "尚未設定身分";
+  }
+  function rememberIdentity() {
+    const identity = currentIdentity();
+    if (!identity.dept || !identity.name) return false;
+    try { localStorage.setItem(IDENTITY_STORAGE_KEY, JSON.stringify({dept:identity.dept,name:identity.name})); } catch {}
+    syncIdentityBar(); renderAll(); return true;
+  }
+  function identityInputChanged(commit = false) {
+    const identity = currentIdentity();
+    if (commit && identity.dept && identity.name) rememberIdentity();
+  }
+  function confirmIdentity() {
+    const identity = currentIdentity();
+    if (!identity.dept || !identity.name) { alert("請先選擇部門並填寫姓名。"); return false; }
+    rememberIdentity();
+    document.getElementById("identityBar").scrollIntoView({block:"nearest",behavior:"smooth"});
+    return true;
+  }
+  function changeIdentity() {
+    syncIdentityBar(true);
+    const dept = document.getElementById("deptSelect");
+    (dept.value ? document.getElementById("userName") : dept).focus();
+  }
+  function restoreIdentity() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(IDENTITY_STORAGE_KEY) || "null");
+      if (saved && saved.dept && saved.name) {
+        const dept = document.getElementById("deptSelect");
+        if (Array.from(dept.options).some(o => o.value === saved.dept)) dept.value = saved.dept;
+        document.getElementById("userName").value = saved.name;
+      }
+    } catch {}
+    syncIdentityBar();
+  }
   function initSystem() {
     const dept = document.getElementById("deptSelect"); dept.innerHTML = `<option value="">-- 請選擇部門 --</option>`;
     ORG_LIST.forEach(org => { const o = document.createElement("option"); o.value = org.name; o.textContent = `${org.id}. ${org.name}`; dept.appendChild(o); });
-    renderChoiceChips(); applyConfigToUI(); loadOrders(); setInterval(updateCountdown,1000);
+    restoreIdentity(); renderChoiceChips(); applyConfigToUI(); loadOrders(); setInterval(updateCountdown,1000);
   }
   function applyConfigToUI() {
     if (!vendorConfigs[activeVendorKey]) activeVendorKey = firstVendorKey();
@@ -957,7 +1072,7 @@
     if (isOrderClosed()) { alert("本次團購已超過統一截止時間，無法再新增訂單。"); return; }
     const vendor = getVendor(); let payload = customData;
     if (!payload) {
-      const dept = document.getElementById("deptSelect").value.trim(), name = document.getElementById("userName").value.trim(); if (!dept || !name) { alert("請先選擇部門並填寫訂購人姓名。"); return; }
+      const dept = document.getElementById("deptSelect").value.trim(), name = document.getElementById("userName").value.trim(); if (!dept || !name) { changeIdentity(); alert("請先選擇部門並填寫訂購人姓名。"); return; } rememberIdentity();
       const isFree = vendor.menuSource === "free", price = Number(document.getElementById("price").value), qty = Number(document.getElementById("qty").value); let item = "", notes = [], options = "";
       if (isFree) { item = document.getElementById("freeItemInput").value.trim(); if (!item) { alert("請輸入品項名稱。"); return; } }
       else { const menu = getActiveMenu(vendor), cat = document.getElementById("categorySelect").value, idx = document.getElementById("drinkSelect").value, obj = menu[cat] && menu[cat][idx]; if (!obj) { alert("本店尚未設定有效菜單。"); return; } item = obj.name; const size = document.getElementById("sizeSelect").value; if (size) notes.push(size); }
@@ -971,31 +1086,63 @@
     try { const res = await fetch(POST_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)}); if (!res.ok) throw new Error(); orders.push({ id:String(payload.ID), deptName:payload.DeptName, item:payload.Item, note:payload.Note || "", options:payload.Options || "", store:payload.Store, price:Number(payload.Price)||0, qty:Number(payload.Qty)||1 }); renderAll(); if (!customData) { document.getElementById("extraNote").value = ""; document.getElementById("freeItemInput").value = ""; document.getElementById("qty").value = 1; if (vendor.menuSource === "free") document.getElementById("price").value = ""; else updateSizeAndPrice(); renderCustomOptions(); } setTimeout(() => loadOrders(false,`已成功送出【${payload.DeptName} - ${payload.Item}】`),3200); }
     catch { hideLoading(); alert("送出失敗，請確認 Power Automate 已加入 Store 與 Options 欄位映射。"); }
   }
-  function followOrder(store,item,note,price,options) { if (isOrderClosed()) { alert("本次團購已截止，無法跟單。"); return; } let dept = document.getElementById("deptSelect").value.trim(), name = document.getElementById("userName").value.trim(), full = dept && name ? `${dept} ${name}` : ""; if (!full) { const p = prompt("請輸入您的「部門 姓名」："); if (!p || !p.trim()) return; full = p.trim(); } submitOrder({ ID:Date.now().toString(), DeptName:full, Item:item, Note:note, Price:price, Qty:1, Store:store, Options:options || "" }); }
+  function followOrder(store,item,note,price,options) { if (isOrderClosed()) { alert("本次團購已截止，無法跟單。"); return; } const identity=currentIdentity(); if(!identity.full){ changeIdentity(); document.getElementById("identityBar").scrollIntoView({block:"center",behavior:"smooth"}); alert("請先在點餐區設定部門與姓名，再使用跟單。"); return; } rememberIdentity(); submitOrder({ ID:Date.now().toString(), DeptName:identity.full, Item:item, Note:note, Price:price, Qty:1, Store:store, Options:options || "" }); }
   async function deleteOrder(id,owner,item) { if (!id) { alert("此筆資料缺少 ID，無法從網頁刪除。"); return; } const closed = isOrderClosed(), input = prompt(closed ? `已截止，請輸入主揪密碼以刪除「${owner}」的【${item}】：` : `請輸入完整訂購人、姓名或主揪密碼以刪除【${item}】：`); if (input === null) return; const short = owner.trim().split(/\s+/).pop(), value = input.trim(); if ((closed && value !== ADMIN_PIN) || (!closed && value !== owner.trim() && value !== short && value !== ADMIN_PIN)) { alert("名稱或密碼不符，已取消刪除。"); return; } showLoading(`正在刪除【${owner} - ${item}】...`,"正在更新 Excel 狀態"); try { const res = await fetch(DEL_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ID:String(id)})}); if (!res.ok) throw new Error(); setTimeout(() => loadOrders(false,`已成功刪除【${owner} - ${item}】`),3000); } catch { hideLoading(); alert("刪除失敗，請確認刪除流程。"); } }
 
-  function formatPersonCell(value) { const parts = String(value || "").trim().split(/\s+/); if (parts.length < 2) return `<div class="person-cell"><strong>${escHtml(value)}</strong></div>`; const name = parts.pop(); return `<div class="person-cell"><strong>${escHtml(name)}</strong><span>${escHtml(parts.join(" "))}</span></div>`; }
-  function extractDeptOnly(value) { const s = String(value || "").trim(); for (const org of ORG_LIST) if (s.startsWith(org.name)) return org.name; const p = s.split(/\s+/); return p.length > 1 ? p[0] : s; }
+  function formatPersonCell(value) { const p=splitPerson(value); return `<div class="person-cell"><strong>${escHtml(p.name)}</strong>${p.dept?`<span>${escHtml(p.dept)}</span>`:""}</div>`; }
+  function extractDeptOnly(value) { const s = normalizePerson(value); for (const org of ORG_LIST) if (s.startsWith(org.name)) return org.name; const p = s.split(/\s+/); return p.length > 1 ? p[0] : s; }
+  function splitPerson(value) { const full=normalizePerson(value), dept=extractDeptOnly(full); let name=full; if(dept && full.startsWith(dept)) name=full.slice(dept.length).trim()||full; else { const parts=full.split(/\s+/); if(parts.length>1) name=parts.slice(1).join(" "); } return {full,dept,name}; }
   function setDetailFilter(key) { detailFilterKey = key; renderAll(); }
-  function renderDetailFilters() { const box = document.getElementById("detailStoreFilter"), keys = vendorKeys(); box.innerHTML = ""; box.style.display = keys.length > 1 ? "flex" : "none"; [{key:"all",name:"全部"},...keys.map(k=>({key:k,name:vendorConfigs[k].name}))].forEach(x => { const b = document.createElement("button"); b.type="button"; b.className="filter-chip"+(detailFilterKey===x.key?" active":""); b.textContent=x.name; b.onclick=()=>setDetailFilter(x.key); box.appendChild(b); }); }
+  function renderDetailFilters() { const box = document.getElementById("detailStoreFilter"); if(box){box.innerHTML="";box.style.display="none";} }
   function renderFeeEditors() { const box = document.getElementById("storeFeeEditors"); if (!box) return; box.innerHTML = vendorKeys().map(k => { const v = vendorConfigs[k]; return `<div class="fee-card"><strong>${escHtml(v.name)}</strong><div class="grid"><div><label>外送＋包裝費</label><input type="number" min="0" value="${Number(v.fee)||0}" oninput="updateVendorCharge('${escJs(k)}','fee',this.value)"></div><div><label>優惠折抵</label><input type="number" min="0" value="${Number(v.discount)||0}" oninput="updateVendorCharge('${escJs(k)}','discount',this.value)"></div></div></div>`; }).join(""); }
   function updateVendorCharge(key,field,value) { if (vendorConfigs[key]) { vendorConfigs[key][field] = Number(value)||0; renderAll(false); } }
 
+  function buildPersonAccounts() {
+    const keys=vendorKeys(), storeTotals={}, storePeople={}; keys.forEach(k=>{storeTotals[k]=0;storePeople[k]=new Set();});
+    const map=new Map();
+    orders.forEach(o=>{
+      const store=vendorConfigs[o.store]?o.store:firstVendorKey(), person=normalizePerson(o.deptName); if(!map.has(person)) map.set(person,{person,items:[],qty:0,rawByStore:{},storeBreakdown:{}});
+      const g=map.get(person), raw=o.price*o.qty; g.items.push({...o,store,raw}); g.qty+=o.qty; g.rawByStore[store]=(g.rawByStore[store]||0)+raw; storeTotals[store]=(storeTotals[store]||0)+raw; if(!storePeople[store])storePeople[store]=new Set(); storePeople[store].add(person);
+    });
+    const mine=currentIdentity().full;
+    const people=Array.from(map.values()).map(g=>{
+      g.raw=0; g.fee=0; g.discount=0; g.total=0;
+      keys.forEach(k=>{ const raw=g.rawByStore[k]||0; if(!raw)return; const all=storePeople[k]?.size||0, fee=all?(Number(vendorConfigs[k].fee)||0)/all:0, discount=storeTotals[k]?raw/storeTotals[k]*(Number(vendorConfigs[k].discount)||0):0, due=Math.round(raw+fee-discount); g.storeBreakdown[k]={raw,fee,discount,due}; g.raw+=raw; g.fee+=fee; g.discount+=discount; g.total+=due; });
+      g.isMine=!!mine && g.person===mine; return g;
+    });
+    people.sort((a,b)=>Number(b.isMine)-Number(a.isMine));
+    return {people,storeTotals,storePeople};
+  }
+  function detailItemHtml(o,closed) {
+    const v=vendorConfigs[o.store]||vendorConfigs[firstVendorKey()], sub=o.price*o.qty;
+    return `<div class="person-item"><div class="person-item-main"><div class="person-item-title"><span class="store-badge">${escHtml(v?.name||o.store)}</span><span>${escHtml(o.item)}</span></div><div class="person-item-note">${escHtml(o.note)||"無客製備註"}</div></div><div class="person-item-amount"><strong>$${sub}</strong><span>$${o.price} × ${o.qty}</span></div><div class="item-actions no-print"><button class="item-action-btn" title="跟單" aria-label="跟單 ${escHtml(o.item)}" onclick="followOrder('${escJs(o.store)}','${escJs(o.item)}','${escJs(o.note)}',${o.price},'${escJs(o.options)}')" ${closed?"disabled":""}>跟單</button><button class="item-action-btn delete" title="刪除" aria-label="刪除 ${escHtml(o.item)}" onclick="deleteOrder('${escJs(o.id)}','${escJs(o.deptName)}','${escJs(o.item)}')">刪除</button></div></div>`;
+  }
+  function personCardHtml(g,closed) {
+    const p=splitPerson(g.person), fee=Math.round(g.fee), discount=Math.round(g.discount);
+    return `<section class="person-card${g.isMine?" is-mine":""}" data-person="${escHtml(g.person)}"><header class="person-card-head"><div><div class="person-name-row"><span class="person-name">${escHtml(p.name)}</span>${g.isMine?'<span class="mine-tag">我的訂單</span>':""}</div><div class="person-dept">${escHtml(p.dept||"未標示部門")}</div></div><div class="person-total"><span>應付合計</span><strong>$${g.total}</strong></div></header><div class="person-items">${g.items.map(o=>detailItemHtml(o,closed)).join("")}</div><footer class="person-card-foot"><span>${g.items.length} 筆・${g.qty} 份</span><span>商品 <strong>$${g.raw}</strong> ＋ 店家費用分攤 <strong>$${fee}</strong>${discount?` − 優惠 <strong>$${discount}</strong>`:""}</span></footer></section>`;
+  }
+  function renderDetailCards() {
+    const host=document.getElementById("detailPeople"), rollup=document.getElementById("detailRollup"), account=buildPersonAccounts(), closed=isOrderClosed();
+    host.innerHTML=account.people.length?account.people.map(g=>personCardHtml(g,closed)).join(""):'<div class="empty-state">目前尚無點餐紀錄</div>';
+    const qty=orders.reduce((n,o)=>n+o.qty,0), raw=orders.reduce((n,o)=>n+o.price*o.qty,0), due=account.people.reduce((n,g)=>n+g.total,0);
+    rollup.innerHTML=orders.length?`<span>${account.people.length} 人・${orders.length} 筆・${qty} 份</span><span>商品合計 <strong>$${raw}</strong></span><span>預計應收 <strong>$${due}</strong></span>`:"";
+  }
   function renderAll() {
-    if (!document.getElementById("detailBody")) return; const keys = vendorKeys(), multi = keys.length > 1, closed = isOrderClosed(); renderDetailFilters();
-    document.getElementById("detailHead").innerHTML = `<tr><th>編號</th>${multi?"<th>店家</th>":""}<th>訂購人</th><th>品項名稱</th><th>規格備註</th><th style="text-align:right;">單價</th><th style="text-align:right;">數量</th><th style="text-align:right;">小計</th><th class="action-col no-print">操作</th></tr>`;
-    const visible = detailFilterKey === "all" ? orders : orders.filter(o => o.store === detailFilterKey); let cups=0,money=0;
-    document.getElementById("detailBody").innerHTML = visible.map((o,i) => { const sub=o.price*o.qty; cups+=o.qty; money+=sub; const v=vendorConfigs[o.store] || vendorConfigs[firstVendorKey()]; return `<tr><td><b>#${i+1}</b></td>${multi?`<td><span class="store-badge">${escHtml(v?.name || o.store)}</span></td>`:""}<td>${formatPersonCell(o.deptName)}</td><td>${escHtml(o.item)}</td><td>${escHtml(o.note)||"-"}</td><td class="num" style="text-align:right;">$${o.price}</td><td class="num" style="text-align:right;">${o.qty}</td><td class="num" style="text-align:right;">$${sub}</td><td class="action-col no-print"><div class="action-btns"><button class="copy-btn" title="跟單" onclick="followOrder('${escJs(o.store)}','${escJs(o.item)}','${escJs(o.note)}',${o.price},'${escJs(o.options)}')" ${closed?"disabled":""}><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="del-btn" title="刪除" onclick="deleteOrder('${escJs(o.id)}','${escJs(o.deptName)}','${escJs(o.item)}')"><svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg></button></div></td></tr>`; }).join("");
-    const span = multi ? 6 : 5; document.getElementById("detailFoot").innerHTML = visible.length ? `<tr><td colspan="${span}" style="text-align:right;">明細總計（${visible.length} 筆）</td><td style="text-align:right;"><span class="total-value">${cups} 份</span></td><td style="text-align:right;"><span class="badge-total">$${money}</span></td><td class="action-col no-print"></td></tr>` : `<tr><td colspan="${multi?9:8}" style="text-align:center;color:#888;">目前尚無點餐紀錄</td></tr>`;
+    if (!document.getElementById("detailPeople")) return; renderDetailFilters(); renderDetailCards();
+    document.getElementById("detailHead").innerHTML=""; document.getElementById("detailBody").innerHTML=""; document.getElementById("detailFoot").innerHTML="";
     renderSummary(); renderSplit();
   }
   function renderSummary() { const host = document.getElementById("summarySections"), keys = vendorKeys(); host.innerHTML = keys.map(k => { const v=vendorConfigs[k], map={}; let totalQty=0,total=0; orders.filter(o=>o.store===k).forEach(o=>{ const id=`${o.item}__${o.note}__${o.price}`; if(!map[id]) map[id]={item:o.item,note:o.note,price:o.price,qty:0}; map[id].qty+=o.qty; totalQty+=o.qty; total+=o.price*o.qty; }); const list=Object.values(map); return `<div class="vendor-summary"><div class="vendor-summary-title"><h4>${escHtml(v.name)}</h4><span>${list.length} 種品項</span></div><div class="table-wrap"><table><thead><tr><th>編號</th><th>品項名稱</th><th>規格備註</th><th style="text-align:right;">總數量</th><th style="text-align:right;">單價</th><th style="text-align:right;">小計</th></tr></thead><tbody>${list.map((s,i)=>`<tr><td><b>#${i+1}</b></td><td><b>${escHtml(s.item)}</b></td><td>${escHtml(s.note)||"-"}</td><td style="text-align:right;"><span class="badge">${s.qty} 份</span></td><td style="text-align:right;">$${s.price}</td><td style="text-align:right;">$${s.price*s.qty}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="3" style="text-align:right;">${list.length?"本店下單小計":"本店尚無訂單"}</td><td style="text-align:right;">${totalQty} 份</td><td></td><td style="text-align:right;"><span class="badge-total">$${total}</span></td></tr></tfoot></table></div></div>`; }).join(""); }
   function renderSplit() {
-    const mode = document.getElementById("splitModeSelect").value, keys = vendorKeys(), groups={}, storeTotals={}, storePeople={}; keys.forEach(k=>{storeTotals[k]=0;storePeople[k]=new Set();});
-    orders.forEach(o=>{ const store=vendorConfigs[o.store]?o.store:firstVendorKey(), groupKey=mode==="dept"?extractDeptOnly(o.deptName):o.deptName; if(!groups[groupKey]) groups[groupKey]={qty:0,raw:{},peopleByStore:{}}; const g=groups[groupKey]; g.qty+=o.qty; g.raw[store]=(g.raw[store]||0)+o.price*o.qty; if(!g.peopleByStore[store]) g.peopleByStore[store]=new Set(); g.peopleByStore[store].add(o.deptName); storeTotals[store]=(storeTotals[store]||0)+o.price*o.qty; if(!storePeople[store]) storePeople[store]=new Set(); storePeople[store].add(o.deptName); });
-    document.getElementById("splitHead").innerHTML=`<tr><th>編號</th><th>部門／對象</th><th style="text-align:right;">總數量</th>${keys.map(k=>`<th style="text-align:right;">${escHtml(vendorConfigs[k].name)}<br><span class="th-sub">含費用／折扣</span></th>`).join("")}<th style="text-align:right;">應付總額</th></tr>`;
-    const rows=Object.keys(groups); let grand=0; document.getElementById("splitBody").innerHTML=rows.map((name,i)=>{ const g=groups[name]; let final=0; const cells=keys.map(k=>{ const raw=g.raw[k]||0, people=g.peopleByStore[k]?.size||0, all=storePeople[k]?.size||0, fee=all?(Number(vendorConfigs[k].fee)||0)/all*people:0, disc=storeTotals[k]?raw/storeTotals[k]*(Number(vendorConfigs[k].discount)||0):0, due=Math.round(raw+fee-disc); final+=due; return `<td style="text-align:right;"><div class="split-store-total">$${due}</div><div class="split-store-meta">$${raw} + ${Math.round(fee)} − ${Math.round(disc)}</div></td>`; }).join(""); grand+=final; const label=mode==="dept"?`${name} (${new Set(Object.values(g.peopleByStore).flatMap(s=>Array.from(s))).size}人)`:name; return `<tr><td><b>#${i+1}</b></td><td><b>${escHtml(label)}</b></td><td style="text-align:right;">${g.qty} 份</td>${cells}<td style="text-align:right;"><span class="badge">$${final}</span></td></tr>`; }).join("");
-    const col=3+keys.length; document.getElementById("splitFoot").innerHTML=rows.length?`<tr><td colspan="${col}" style="text-align:right;">全團應收總額</td><td style="text-align:right;"><span class="badge-total">$${grand}</span></td></tr>`:`<tr><td colspan="${col+1}" style="text-align:center;color:#888;">目前尚無分帳資料</td></tr>`;
+    const mode=document.getElementById("splitModeSelect").value, keys=vendorKeys(), host=document.getElementById("splitPeople"), account=buildPersonAccounts(); let groups=[];
+    if(mode==="person") groups=account.people.map(g=>({...g,label:g.person,subLabel:splitPerson(g.person).dept,isMine:g.isMine}));
+    else {
+      const map=new Map();
+      account.people.forEach(person=>{ const dept=extractDeptOnly(person.person); if(!map.has(dept))map.set(dept,{label:dept,subLabel:"部門彙總",isMine:false,qty:0,raw:0,fee:0,discount:0,total:0,storeBreakdown:{},people:new Set(),peopleByStore:{}}); const g=map.get(dept); g.qty+=person.qty; g.raw+=person.raw; g.people.add(person.person); keys.forEach(k=>{const b=person.storeBreakdown[k];if(!b)return; if(!g.storeBreakdown[k])g.storeBreakdown[k]={raw:0,fee:0,discount:0,due:0}; g.storeBreakdown[k].raw+=b.raw; if(!g.peopleByStore[k])g.peopleByStore[k]=new Set(); g.peopleByStore[k].add(person.person);}); });
+      groups=Array.from(map.values()); groups.forEach(g=>{ g.subLabel=`${g.people.size} 人`; keys.forEach(k=>{const b=g.storeBreakdown[k];if(!b)return; const all=account.storePeople[k]?.size||0, people=g.peopleByStore[k]?.size||0; b.fee=all?(Number(vendorConfigs[k].fee)||0)/all*people:0; b.discount=account.storeTotals[k]?b.raw/account.storeTotals[k]*(Number(vendorConfigs[k].discount)||0):0; b.due=Math.round(b.raw+b.fee-b.discount); g.fee+=b.fee; g.discount+=b.discount; g.total+=b.due;}); });
+    }
+    host.innerHTML=groups.length?groups.map(g=>{ const p=mode==="person"?splitPerson(g.label):{name:g.label,dept:g.subLabel}; const rows=keys.filter(k=>g.storeBreakdown[k]).map(k=>{const b=g.storeBreakdown[k],v=vendorConfigs[k];return `<div class="split-store-row"><div><div class="split-store-title"><span class="store-badge">${escHtml(v.name)}</span></div><div class="split-store-calc">商品 $${b.raw} ＋ 費用 $${Math.round(b.fee)} − 優惠 $${Math.round(b.discount)}</div></div><div class="split-store-due">$${b.due}</div></div>`;}).join(""); return `<section class="person-card${g.isMine?" is-mine":""}"><header class="person-card-head"><div><div class="person-name-row"><span class="person-name">${escHtml(p.name)}</span>${g.isMine?'<span class="mine-tag">我的訂單</span>':""}</div><div class="person-dept">${escHtml(p.dept||g.subLabel||"")}</div></div><div class="person-total"><span>應付合計</span><strong>$${g.total}</strong></div></header><div class="person-items">${rows}</div><footer class="person-card-foot"><span>${mode==="person"?`${g.qty} 份`:g.subLabel}</span><span>商品 <strong>$${g.raw}</strong> ＋ 店家費用分攤 <strong>$${Math.round(g.fee)}</strong>${Math.round(g.discount)?` − 優惠 <strong>$${Math.round(g.discount)}</strong>`:""}</span></footer></section>`;}).join(""):'<div class="empty-state">目前尚無分帳資料</div>';
+    document.getElementById("splitHead").innerHTML=""; document.getElementById("splitBody").innerHTML=""; document.getElementById("splitFoot").innerHTML="";
   }
 
   function downloadDetailPDF() { window.print(); }

@@ -16,7 +16,8 @@
     body { font-family: "Segoe UI", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 24px; font-size: 14px; line-height: 1.5; }
     .container { max-width: 1080px; margin: auto; }
     .header { background: #fff; color: var(--text); padding: 24px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(15,23,42,.04); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .header h1 { margin: 0 0 4px; font-size: 22px; line-height: 1.3; letter-spacing: -.01em; }
+    .header h1 { margin: 0 0 4px; font-size: 22px; line-height: 1.3; letter-spacing: -.01em; display:flex; align-items:stretch; }
+    .header h1::before { content:""; flex:0 0 4px; width:4px; margin-right:10px; border-radius:99px; background:var(--store-accent); }
     .header p { margin: 0; color: var(--muted); font-size: 13px; }
     .deadline-box { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 999px; background: #fff; color: var(--text); white-space: nowrap; }
     .deadline-box .status-tag { display: inline-flex; align-items: center; gap: 8px; padding: 0; font-size: 13px; font-weight: 600; background: none; color: var(--text); }
@@ -140,8 +141,8 @@
     .person-grid-table td { padding:9px 12px; vertical-align:top; border-bottom:1px solid var(--border); }
     .person-grid-table tbody tr:last-child td { border-bottom:0; }
     .person-grid-table tbody tr.is-mine td { background:var(--primary-soft); }
-    .person-grid-table tbody tr:hover td { background:#f8fbfe; }
-    .person-grid-table tbody tr.is-mine:hover td { background:#e8f3fc; }
+    .person-grid-table tbody tr:hover td { background:var(--active-store-tint, var(--store-tint, #f8fbfe)); }
+    .person-grid-table tbody tr.is-mine:hover td { background:var(--active-store-tint, var(--store-tint, #f8fbfe)); }
     .person-col { width:155px; }
     .store-col { width:270px; }
     .total-col { width:165px; text-align:right; }
@@ -230,14 +231,19 @@
     .va-options-wrap label { margin-bottom:6px; }
     @media (max-width:700px) { .vendor-admin-head { align-items:flex-start; flex-direction:column; } .custom-options-host { grid-template-columns:1fr; } }
 
-    /* v13.3 restrained per-store Morandi accents. The page remains white-dominant. */
+    /* v13.4 restrained per-store Morandi accents. The page remains white-dominant. */
     .order-card-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
     .order-card-heading h3 { margin:0; }
     .order-card-store { display:inline-flex; align-items:center; gap:8px; color:var(--muted); font-size:12px; font-weight:700; white-space:nowrap; }
     .order-card-store::before { content:""; display:block; width:28px; height:3px; border-radius:99px; background:var(--store-accent); }
     #orderFormCard .chip:hover:not(:disabled) { color:var(--store-accent); background:var(--store-tint); border-color:var(--store-accent); }
-    #orderFormCard .chip.active { color:var(--store-accent); background:var(--store-tint); border-color:var(--store-accent); box-shadow:inset 0 0 0 1px var(--store-accent); }
-    .person-grid-table th.store-col { border-top:2px solid var(--vendor-accent, var(--border)); background:var(--vendor-tint, #f8fafc); }
+    #orderFormCard .chip.active { color:var(--text); font-weight:700; background:var(--store-tint); border-color:var(--store-accent); box-shadow:inset 0 0 0 1px var(--store-accent); }
+    #orderFormCard .section-title { display:flex; align-items:center; gap:7px; }
+    #orderFormCard .section-title::before { content:""; width:7px; height:7px; flex:0 0 7px; border-radius:50%; background:var(--store-accent); }
+    .person-grid-table th.store-col { border-top:0; background:#f8fafc; }
+    .store-head-label { display:inline-flex; align-items:center; gap:7px; }
+    .store-head-dot { width:7px; height:7px; flex:0 0 7px; border-radius:50%; background:var(--vendor-accent, var(--primary)); }
+    .store-head-name { display:inline-block; padding-bottom:3px; border-bottom:2px solid var(--vendor-accent, var(--primary)); color:var(--muted); }
     .vendor-summary { --vendor-accent:var(--primary); --vendor-tint:var(--primary-soft); }
     .vendor-summary-title { border-left:3px solid var(--vendor-accent); padding:8px 10px; background:var(--vendor-tint); border-radius:0 8px 8px 0; }
     .color-field { grid-column:1 / -1; }
@@ -247,7 +253,7 @@
     button.color-swatch.is-selected { background:var(--swatch); border-color:#fff; box-shadow:0 0 0 2px var(--swatch); }
     button.color-swatch.is-selected::after { content:""; position:absolute; inset:8px; border:2px solid #fff; border-radius:50%; box-shadow:0 0 0 1px rgba(31,41,55,.18); }
     @media print {
-      .person-grid-table th.store-col { -webkit-print-color-adjust:exact; print-color-adjust:exact; border-top-width:3px; }
+      .store-head-dot, .store-head-name { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
       .vendor-summary-title { -webkit-print-color-adjust:exact; print-color-adjust:exact; border-left-width:4px; background:#fff !important; }
     }
     @media print {
@@ -936,6 +942,9 @@
     ensureVendorColors();
     const vendor = getVendor(); if (!vendor) return;
     const entry = vendorPalette(vendor.key);
+    document.documentElement.style.setProperty("--store-accent", entry.color);
+    document.documentElement.style.setProperty("--store-tint", entry.tint);
+    document.documentElement.style.setProperty("--active-store-tint", entry.tint);
     const card = document.getElementById("orderFormCard");
     if (card) { card.style.setProperty("--store-accent", entry.color); card.style.setProperty("--store-tint", entry.tint); }
     const name = document.getElementById("activeVendorName"); if (name) name.textContent = vendor.name;
@@ -1160,8 +1169,8 @@
     else { const h = Math.floor(diff/3600000), m = Math.floor((diff%3600000)/60000), s = Math.floor((diff%60000)/1000); box.classList.remove("closed"); tag.textContent = `開放中・剩 ${h}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`; timer.textContent = `截止：${formatted}`; btn.disabled = isBusy; btn.textContent = "送出訂單"; banner.style.display = "none"; }
   }
 
-  function initMenu() { const menu = getActiveMenu(), cat = document.getElementById("categorySelect"); cat.innerHTML = ""; Object.keys(menu).forEach(name => { const o = document.createElement("option"); o.value = name; o.textContent = name; cat.appendChild(o); }); updateDrinkList(); }
-  function updateDrinkList() { const menu = getActiveMenu(), cat = document.getElementById("categorySelect").value, sel = document.getElementById("drinkSelect"); sel.innerHTML = ""; (menu[cat] || []).forEach((d,i) => { const o = document.createElement("option"); o.value = i; let p = d.m !== null && d.l !== null ? `中$${d.m} / 大$${d.l}` : `$${d.l ?? d.m ?? 0}`; o.textContent = `${d.name} (${p})`; sel.appendChild(o); }); updateSizeAndPrice(); }
+  function initMenu() { const menu = getActiveMenu(), cat = document.getElementById("categorySelect"); cat.innerHTML = ""; Object.keys(menu).forEach(name => { const o = document.createElement("option"); o.value = name; o.textContent = stripDecorativeEmoji(name); cat.appendChild(o); }); updateDrinkList(); }
+  function updateDrinkList() { const menu = getActiveMenu(), cat = document.getElementById("categorySelect").value, sel = document.getElementById("drinkSelect"); sel.innerHTML = ""; (menu[cat] || []).forEach((d,i) => { const o = document.createElement("option"); o.value = i; let p = d.m !== null && d.l !== null ? `中$${d.m} / 大$${d.l}` : `$${d.l ?? d.m ?? 0}`; o.textContent = `${stripDecorativeEmoji(d.name)} (${p})`; sel.appendChild(o); }); updateSizeAndPrice(); }
   function updateSizeAndPrice() {
     const vendor = getVendor(), menu = getActiveMenu(vendor), cat = document.getElementById("categorySelect").value, idx = document.getElementById("drinkSelect").value, item = menu[cat] && menu[cat][idx]; if (!item) { document.getElementById("price").value = ""; return; }
     const size = document.getElementById("sizeSelect"), previous = size.value; size.innerHTML = "";
@@ -1258,7 +1267,7 @@
   }
   function compactGridShell(keys,rows,firstHeader="人員") {
     const minWidth=Math.max(640,320+keys.length*270);
-    const storeHeaders=keys.map(k=>`<th scope="col" class="store-col" style="${vendorStyleVars(k)}">${escHtml(vendorConfigs[k]?.name||k)}</th>`).join("");
+    const storeHeaders=keys.map(k=>`<th scope="col" class="store-col" style="${vendorStyleVars(k)}"><span class="store-head-label"><span class="store-head-dot" aria-hidden="true"></span><span class="store-head-name">${escHtml(vendorConfigs[k]?.name||k)}</span></span></th>`).join("");
     return `<div class="person-grid-scroll" role="region" aria-label="${escHtml(firstHeader)}跨店清單" tabindex="0"><table class="person-grid-table" style="min-width:${minWidth}px"><thead><tr><th scope="col" class="person-col">${escHtml(firstHeader)}</th>${storeHeaders}<th scope="col" class="total-col">應付合計</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
   function renderDetailCards() {
